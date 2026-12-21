@@ -4437,19 +4437,23 @@ P.home=()=>{if(!me||(me.role!=='hr_admin'&&me.role!=='gm'))return prevD2();
   const me1=(WF.base&&WF.base.full_name)||me.full_name||'',first=escH(String(me1).split(' ')[0]),gr=new Date().getHours()<12?'صباح الخير':'مساء الخير',dn=HX.F.dept==='all'?'كل الإدارات':(depts.find(d=>d.id===HX.F.dept)||{}).name_ar||'';
   const risks=A.filter(a=>a.t==='risk').length,opps=A.length-risks,hiS=X.filter(x=>x.sev==='h').length;
   const D=HX.scope(()=>EX.depts());
-  return`<div class="d2 ex">${top}
-<header class="ex-hd"><div><span class="ex-eb">Integrated HR + Intelligence</span><h1>${gr}، ${first} 👋</h1><p>اللوحة التنفيذية · ${escH(dn)} · ${escH(HX.rangeLbl())}</p></div>${EX.filters()}</header>
-<div class="ex-brief" role="status"><span class="ex-bi">${svg(IC.bulb,20)}</span><p><b>الخلاصة:</b> ${hiS?`عندك <b>${hiS}</b> ${hiS>1?'قضايا':'قضية'} بأولوية عالية تحتاج قرار، و`:''}<b>${risks}</b> ${risks===1?'خطر':'مخاطر'} و<b>${opps}</b> ${opps===1?'فرصة':'فرص'} مرصودة. ${X[0]?'أهمها: '+escH(X[0].ti)+'.':''}</p><a href="#si" data-exgo="ex-si">الرؤى الاستراتيجية ↓</a></div>
-<div class="ex-sh"><h2>المؤشرات الرئيسية</h2>${stamp('HR Core')}</div>
-<div class="ex-ks">${K.map(kCard).join('')}</div>
+  const K4=K.filter(k=>['hc','turn','sp','cost'].includes(k.id));
+  const hiA=A.filter(a=>a.t==='risk'&&a.sev==='h'&&!X.some(x=>(x.k==='taw'&&/توطين/.test(a.ti))||(x.k==='att'&&/مغادرة/.test(a.ti))||(x.k==='ctr'&&/عقود/.test(a.ti))));
+  const rest=A.length-hiA.slice(0,Math.max(0,3-X.slice(0,3).length)).length;
+  return`<div class="d2 ex exh">${top}
+<header class="ex-hd"><div><span class="ex-eb">Integrated HR + Intelligence</span><h1>${gr}، ${first} 👋</h1><p>${escH(dn)} · ${escH(HX.rangeLbl())}</p></div>${EX.filters()}</header>
+<div class="ex-brief" role="status"><span class="ex-bi">${svg(IC.bulb,20)}</span><p><b>الخلاصة:</b> ${X.length?`عندك <b>${Math.min(3,X.length)}</b> ${Math.min(3,X.length)>1?'قضايا':'قضية'} تحتاج قرارك، أهمها: ${escH(X[0].ti)}.`:'ما فيه قضايا تحتاج قرارك اليوم.'} ${risks?`و<b>${risks}</b> ${risks===1?'خطر':'مخاطر'} و<b>${opps}</b> ${opps===1?'فرصة':'فرص'} مرصودة.`:''}</p></div>
+<div class="ex-sh"><h2>وضعنا</h2>${stamp('HR Core')}</div>
+<div class="ex-ks ex-k4">${K4.map(kCard).join('')}</div>
+<section class="ex-c ex-dec" id="ex-si"><div class="ex-ch"><h2>${svg(IC.bulb,19)} يحتاج قرارك</h2><a class="ex-ln" href="#intelligence">كل الرؤى والتنبيهات (${X.length+rest}) ←</a></div>
+<div class="ex-dl">${X.slice(0,3).map(x=>`<details class="ex-dc s-${x.sev}"><summary><span class="ex-sev s-${x.sev}">${SEV[x.sev][0]}</span><b>${escH(x.ti)}</b>${x.iv?`<span class="ex-div"><b class="num">${sar(x.iv)}</b><small>${escH(x.ivl)}</small></span>`:'<span class="ex-div"></span>'}<span class="ex-dch" aria-hidden="true">${svg('<path d="m6 9 6 6 6-6"/>',18)}</span></summary>
+<dl><div><dt>المشكلة</dt><dd>${escH(x.pr)}</dd></div><div><dt>الأسباب</dt><dd><ul>${x.ca.map(c=>`<li>${escH(c)}</li>`).join('')}</ul></dd></div><div><dt>الأثر</dt><dd>${escH(x.im)}</dd></div><div class="rc"><dt>التوصية</dt><dd>${escH(x.rc)}</dd></div></dl>
+<footer><span>المسؤول: <b>${escH(x.ow)}</b></span><span>المدى: <b>${escH(x.hz)}</b></span><span>الثقة: <b>${escH(x.cf)}</b></span><a class="btn p" href="${x.link}">اتخذ القرار ←</a></footer></details>`).join('')}
+${hiA.slice(0,Math.max(0,3-X.slice(0,3).length)).map(a=>`<a class="ex-dc ex-da s-h" href="${a.link}"><span class="ex-sev s-h">تنبيه</span><b>${escH(a.ti)}</b><span class="ex-div"><small>${escH(a.d)}</small></span><span class="ex-dch">←</span></a>`).join('')}
+${!X.length&&!hiA.length?'<p class="muted">ما فيه شي يحتاج قرارك اليوم 👌</p>':''}</div><div class="ex-cf">${stamp('HR Core · التوطين · الرواتب')}<span class="ex-up">الأثر المالي تقديري · اضغط البطاقة للتفاصيل</span></div></section>
 <div class="ex-r2">${card('الاتجاهات والمقارنة التاريخية',IC.chart,`${seg('exm',EXM,MET)}<div class="ex-lg"><span><i class="c"></i>آخر 12 شهر</span><span><i class="p"></i>نفس الأشهر السنة الماضية</span></div>${lineChart(cur,prv,lb,M[2],M[3])}
-  ${TR.length?`<div class="ex-tr">${TR.map(t=>t[3]!=null?`<div><small>${t[0]}</small><b>${lb[t[3]]} · ${M[2](cur[t[3]])}</b></div>`:`<div class="${t[2]==null?'':t[2]?'g':'b'}"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}</div>`:''}`,srcN(KD(EXM==='cost'?'cost':EXM).src))}
-  ${card('تنبيهات ذكية',IC.alert,EX.alertList(A,4),'HR Core · نماذج HUMIQ','<a class="ex-ln" href="#intelligence">الكل ←</a>','ex-alr')}</div>
-<section class="ex-c ex-sic" id="ex-si"><div class="ex-ch"><h2>${svg(IC.bulb,19)} الرؤى الاستراتيجية</h2><span class="ex-sub">المشكلة ← الأسباب ← الأثر ← التوصية</span></div>${EX.siCards(X,4)}<div class="ex-cf">${stamp('HR Core · التوطين · الرواتب')}<span class="ex-up">الأرقام المالية تقديرية وموضح افتراضها في كل بطاقة</span></div></section>
-<div class="ex-r2">${card('حركة القوى العاملة',IC.users,`<div class="ex-lg"><span><i class="c"></i>تعيينات</span><span><i class="x"></i>مغادرات</span><b class="ex-net">الصافي آخر 12 شهر: ${(()=>{const n=c12.reduce((t,m)=>t+m.hires-(m.exits||0),0);return(n>0?'+':'')+n})()}</b></div>${barChart(c12.map(m=>m.hires),c12.map(m=>m.exits),lb)}`,'الموظفون · تواريخ نهاية الخدمة')}
-  ${card('مقارنة الإدارات',IC.target,`${seg('exd',EXD,DM)}${deptBars(D,EXD)}`,'الموظفون · الإدارات · آخر 12 شهر')}</div>
-<div class="ex-r3">${wc?`<section class="d2-dark ex-wc">${wc}</section>`:''}${qa}</div>
-${r3}
+  ${TR.length?`<div class="ex-tr">${TR.slice(0,2).map(t=>`<div class="${t[2]==null?'':t[2]?'g':'b'}"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}</div>`:''}`,srcN(KD(EXM).src))}
+  ${qa}</div>
 </div>`};
 
 /* ---------- الأثر المالي (Financial Impact) ---------- */
@@ -4484,6 +4488,10 @@ const enhance=()=>{const h=location.hash.slice(1);
     const R=HX.scope(()=>{const S=EX.series();return{A:EX.alerts(S),X:EX.strategic(S)}});
     k.insertAdjacentHTML('afterend',`<section class="ex-c ex-sic ex-in" data-exsi="1"><div class="ex-ch"><h2>${svg(IC.bulb,19)} Strategic Insights · الرؤى الاستراتيجية</h2><span class="ex-sub">المشكلة ← الأسباب ← الأثر ← التوصية</span></div>${EX.siCards(R.X,4)}<div class="ex-cf">${stamp('HR Core · التوطين · الرواتب')}</div></section>
     <section class="ex-c ex-in" data-exal="1"><div class="ex-ch"><h2>${svg(IC.alert,19)} تنبيهات ذكية · مخاطر وفرص</h2></div>${EX.alertList(R.A,6)}<div class="ex-cf">${stamp('HR Core · نماذج HUMIQ')}</div></section>`);
+    {const R2=HX.scope(()=>{const S=EX.series();return{S,K:EX.kpis(S),D:EX.depts()}}),c12=R2.S.slice(-12),lb=c12.map(m=>m.lbl);
+     const al=V0.querySelector('[data-exal]');if(al)al.insertAdjacentHTML('afterend',`<div class="ex" data-exmv="1"><div class="ex-sh ex-in"><h2>مؤشرات وتحليلات إضافية</h2>${stamp('HR Core')}</div><div class="ex-ks" style="margin-top:14px">${R2.K.map(kCard).join('')}</div>
+     <div class="ex-r2 ex-in">${card('حركة القوى العاملة',IC.users,`<div class="ex-lg"><span><i class="c"></i>تعيينات</span><span><i class="x"></i>مغادرات</span><b class="ex-net">الصافي آخر 12 شهر: ${(()=>{const n=c12.reduce((t,m)=>t+m.hires-(m.exits||0),0);return(n>0?'+':'')+n})()}</b></div>${barChart(c12.map(m=>m.hires),c12.map(m=>m.exits),lb)}`,'الموظفون · تواريخ نهاية الخدمة')}
+     ${card('مقارنة الإدارات',IC.target,`${seg('exd',EXD,DM)}${deptBars(R2.D,EXD)}`,'الموظفون · الإدارات · آخر 12 شهر')}</div></div>`)}
     const g=V0.querySelector('.icx-grid');if(g)g.classList.add('ex6');
     V0.querySelectorAll('.icx-hero .icx-tag,.icx-hero p').forEach(x=>{x.innerHTML=x.innerHTML.replace('خمس وحدات','ست وحدات')});
     const h2=[...V0.querySelectorAll('.icx-st')].find(x=>x.textContent.trim()==='وحدات الذكاء');if(h2)h2.innerHTML='وحدات الذكاء الست <small class="ex-sub">Organizational Health · People Analytics · Workforce Intelligence · Predictive Intelligence · Financial Impact · Executive Insights</small>'}};
@@ -4588,6 +4596,27 @@ html body:not(#z) :is(.ex,.ex-c) li{color:var(--tx)!important;background:transpa
 html body:not(#z) :is(.ex,.ex-c) li::before{display:none!important}
 .ex-r1{display:flex;flex-direction:column;gap:16px}
 html body:not(#z) .ex .ex-brief a,html body:not(#z) .ex .ex-brief a:visited{color:#fff!important}
+
+.exh{gap:18px}
+.ex-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ex-dl{display:flex;flex-direction:column;gap:10px}
+.ex-dc{border:1px solid var(--ln);border-radius:14px;background:#FCFDFF;border-inline-start:4px solid #94A3B8;text-decoration:none;color:inherit}
+.ex-dc.s-h{border-inline-start-color:#DC2626}.ex-dc.s-m{border-inline-start-color:#F59E0B}.ex-dc.s-l{border-inline-start-color:#2563EB}
+.ex-dc>summary,.ex-da{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto 24px;align-items:center;gap:12px;padding:14px 16px}
+.ex-dc>summary::-webkit-details-marker{display:none}
+.ex-dc>summary>b,.ex-da>b{font-size:15px;color:var(--ink);line-height:1.5}
+.ex-div{display:flex;flex-direction:column;align-items:flex-end;text-align:end}.ex-div b{font-size:16px;color:#B42318}.ex-div small{font-size:11.5px;color:var(--mu);max-width:240px;line-height:1.5}
+.ex-dch{color:#8A9AB8;transition:transform .2s;display:grid;place-items:center}.ex-dc[open] .ex-dch{transform:rotate(180deg)}
+.ex-dc dl{margin:0;padding:0 16px 4px;display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--ln);padding-top:12px}
+.ex-dc dl>div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px}
+.ex-dc dt{font-size:12.5px;font-weight:700;color:var(--bl)}.ex-dc dd{margin:0;font-size:13.5px;line-height:1.75;color:var(--tx)}.ex-dc dd ul{margin:0;padding-inline-start:16px}
+.ex-dc .rc dd{background:#EEF5FF;border-radius:10px;padding:8px 10px;color:#0B1D55;font-weight:500}
+.ex-dc footer{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mu);padding:12px 16px 14px}.ex-dc footer b{color:var(--tx)}
+.ex-dc footer .btn{margin-inline-start:auto;text-decoration:none;font-size:13px}
+.exh .ex-r2 .d2-card{margin:0}
+@media (max-width:1100px){.ex-k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ex-dc>summary,.ex-da{grid-template-columns:minmax(0,1fr) 24px}.ex-dc>summary .ex-sev,.ex-da .ex-sev{grid-column:1/-1}.ex-div{grid-column:1;align-items:flex-start;text-align:start}.ex-dc dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (max-width:560px){.ex-k4{grid-template-columns:minmax(0,1fr)}}
 .ex-in{margin-top:16px}
 .icx-grid.ex6{grid-template-columns:repeat(3,minmax(0,1fr))!important}.icx-grid.ex6 .icx-card.wide{grid-column:auto!important}
 .icx-st .ex-sub{display:block;font-size:12px;margin-top:4px;font-weight:500}
