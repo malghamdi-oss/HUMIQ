@@ -2196,7 +2196,7 @@ function empForm(e){const isNew=!e;e=e||{nationality:'سعودي',status:'على
   ${fld('e11','نهاية العقد',I('e11','contract_end',e.contract_end,'date'))}${fld('e12','الراتب الأساسي',I('e12','basic_salary',e.basic_salary,'number','min="0" step="0.01" inputmode="decimal"'))}
   ${fld('e13','الجوال',I('e13','phone',e.phone,'tel','dir="ltr"'))}${fld('e14','إيميل العمل <b class="ne-rq">*</b>',I('e14','email',e.email,'email','dir="ltr" placeholder="name@company.com"'))}${fld('e_pem','الإيميل الشخصي',I('e_pem','personal_email',e.personal_email,'email','dir="ltr" placeholder="name@gmail.com"'))}
   ${fld('e16','الإدارة',`<select id="e16" name="department_id" class="fin"><option value="">—</option>${depts.map(x=>`<option value="${escH(x.id)}"${x.id===e.department_id?' selected':''}>${escH(x.name_ar)}</option>`).join('')}</select>`)}${fld('e17','القسم',I('e17','section',e.section,'text','list="e_secs"')+`<datalist id="e_secs">${(((WF.SEC||{})[(depts.find(x=>x.id===e.department_id)||{}).name_ar])||[]).map(x=>`<option value="${escH(x)}">`).join('')}</datalist>`)}${fld('e_iban','رقم الآيبان (IBAN)',I('e_iban','iban',e.iban,'text','dir="ltr" maxlength="34" placeholder="SA00 0000 0000 0000 0000 0000"'))}${fld('e_bank','البنك (يتعبّى تلقائياً)',I('e_bank','bank',e.bank))}${fld('e_swift','رمز السويفت (SWIFT)',I('e_swift','swift',e.swift,'text','dir="ltr"'))}${WF.ibanBox(e.iban)}${fld('e15','الحالة',`<select id="e15" name="status" class="fin">${opt(STATUS,e.status)}</select>`)}</div>
-  <div class="pfoot"><button class="btn p">حفظ</button>${isNew?'':`<button type="button" class="btn bad" data-act="delEmp" data-id="${escH(e.id)}">حذف</button>`}</div><div id="eMsg" class="amsg hide"></div></form>
+  <div class="pfoot"><button class="btn p">حفظ</button>${isNew?'':`<a class="btn" href="#obx-${encodeURIComponent(e.id)}" style="display:inline-flex;align-items:center;text-decoration:none">إجراءات الانضمام</a>`}${isNew?'':`<button type="button" class="btn bad" data-act="delEmp" data-id="${escH(e.id)}">حذف</button>`}</div><div id="eMsg" class="amsg hide"></div></form>
   ${isNew||me.role!=='hr_admin'?'':`<div class="card" style="padding:14px"><b>حساب دخول للموظف</b><p class="muted" style="margin:4px 0 8px">خلّ الموظف يسوي حساب في HUMIQ بإيميله، بعدها اكتب إيميله هنا واضغط ربط.</p><form id="fLink" data-id="${escH(e.id)}" style="display:flex;gap:8px;flex-wrap:wrap" novalidate><input id="lE" class="fin" type="email" dir="ltr" placeholder="email@company.com" value="${escH(e.email||'')}" aria-label="إيميل الحساب" style="flex:2;min-width:160px"><select id="lR" class="fin" aria-label="الصلاحية" style="flex:1;min-width:120px"><option value="employee">موظف</option><option value="manager">مدير</option><option value="hr_admin">موارد بشرية</option></select><button class="btn p">ربط</button></form></div>`}`}
 async function saveEmp(f){const fd=new FormData(f),o={};for(const [k,v] of fd)o[k]=String(v).trim()||null;const m=$('#eMsg');
   if(!o.full_name_ar||!o.hire_date||!o.nationality){m.textContent='عبّ الاسم والجنسية وتاريخ الانضمام';m.classList.remove('hide');return}
@@ -3720,13 +3720,14 @@ const oneed=s=>{const d=OF.d;
 const oerr=(k,t)=>{const m=document.getElementById('ofMsg');if(m){m.textContent=t;m.classList.remove('hide')}const el=document.getElementById('of_'+k);el&&el.focus()};
 const ost=o=>o.st==='offer'?(o.exp&&o.exp<today()?['انتهت مدة العرض','ba']:['بانتظار رد المرشح'+(o.exp?' · ينتهي '+fD(o.exp):''),'wa']):(WF.OBS[o.st]||['—','vi']);
 const acts=id=>`<button type="button" class="btn p" data-of="pdf" data-id="${escH(id)}">⬇ تحميل PDF</button><button type="button" class="btn" data-of="mail" data-id="${escH(id)}">✉ إرسال للمرشح بالإيميل</button><button type="button" class="btn" data-of="print" data-id="${escH(id)}">🖨 طباعة</button>`;
-const tabs=(n1,n2)=>`<div class="of-tabs" role="tablist">${[['new','عرض وظيفي جديد'],['sent','العروض المرسلة',n1],['prob','فترة التجربة',n2]].map(t=>`<button type="button" role="tab" class="of-tab${OF.tab===t[0]?' on':''}" data-of="tab" data-t="${t[0]}" aria-selected="${OF.tab===t[0]}">${t[1]}${t[2]!=null?` <span>${t[2]}</span>`:''}</button>`).join('')}</div>`;
-const onb0=WF.PG.onb;
+const tabs=(n1,n2)=>`<div class="of-tabs" role="tablist">${[['new','عرض وظيفي جديد'],['sent','العروض المرسلة',n1],['obx','إجراءات الانضمام',Object.keys(WF.OBX||{}).filter(id=>WF.emp(id)).length],['prob','فترة التجربة',n2]].map(t=>`<button type="button" role="tab" class="of-tab${OF.tab===t[0]?' on':''}" data-of="tab" data-t="${t[0]}" aria-selected="${OF.tab===t[0]}">${t[1]}${t[2]!=null?` <span>${t[2]}</span>`:''}</button>`).join('')}</div>`;
+window.OF_TAB=t=>{OF.tab=t};const onb0=WF.PG.onb;
 WF.PG.onb=()=>{if(me.role!=='hr_admin'||WF.obMine())return onb0();
   const O=Object.values(WF.OB).sort((a,b)=>a.at<b.at?1:-1),PL=WF.prList(),due=WF.prDue().filter(x=>WF.prCan(x.e)),J=Object.values(WF.R).filter(w=>w.type==='join'&&!w.gone).sort((a,b)=>a.at<b.at?1:-1);
-  const sub=OF.tab==='new'?(OF.done?'تم إصدار العرض':'الخطوة '+(OF.step+1)+' من '+OST.length+': '+OST[OF.step][0]):OF.tab==='sent'?'كل العروض اللي أرسلتها وحالتها':'الموظفين في فترة التجربة';
+  const sub=OF.tab==='obx'?'رسالة الترحيب، وإشعار المدير وتقنية المعلومات، ومتابعة الموظف الجديد':OF.tab==='new'?(OF.done?'تم إصدار العرض':'الخطوة '+(OF.step+1)+' من '+OST.length+': '+OST[OF.step][0]):OF.tab==='sent'?'كل العروض اللي أرسلتها وحالتها':'الموظفين في فترة التجربة';
   const head=`<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <span>العروض الوظيفية والانضمام</span></nav><div class="head"><div><h1>العروض الوظيفية والانضمام</h1><p class="sub">${sub}</p></div></div>${WF.asBar()}${tabs(O.length,PL.length)}`;
   if(OF.tab==='sent')return head+`<div class="card"><h2>العروض المرسلة</h2>${O.length?O.map(o=>{const id=escH(o.id),st=ost(o);return`<div class="row" style="flex-wrap:wrap"><span class="av2">${escH(ini(o.d.fa))}</span><div class="grow" style="min-width:200px"><b>${escH(o.d.fa)}</b><span class="muted" style="display:block">${escH(o.title||'')} · ${escH(WF.dn(o.dep))}${o.section?' · '+escH(o.section):''}${o.grade?' · الدرجة '+escH(o.grade):''}${o.no?' · '+escH(o.no):''}</span></div><div class="wfa">${pill(escH(st[0]),st[1])}${o.sent?pill('أُرسل بالإيميل','ok'):''}<button type="button" class="btn" data-ofv="${id}">الخطاب</button>${o.st==='offer'?`<button type="button" class="btn" data-obas="${id}">جرّبي كموظف جديد</button>`:''}</div></div>`}).join(''):'<p class="muted">ما أرسلت أي عرض للحين. ابدأ من «عرض وظيفي جديد».</p>'}</div>${J.length?`<div class="card" style="margin-top:16px"><h2>نماذج المباشرة</h2>${J.map(WF.row).join('')}</div>`:''}`;
+  if(OF.tab==='obx')return head+(WF.obxList?WF.obxList():'');
   if(OF.tab==='prob')return head+`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">فترة التجربة${due.length?' · '+due.length+' تحتاج قرار':''}</h2><label class="pbdef" for="prAl">تنبيه المدير قبل <select id="prAl" class="fin" style="width:auto;height:40px">${[14,21,30].map(d=>`<option value="${d}"${d===WF.PROB.alert?' selected':''}>${d} يوم</option>`).join('')}</select></label></div>${PL.length?PL.map(WF.prRow).join(''):'<p class="muted">ما فيه موظفين في فترة التجربة.</p>'}<p class="note" style="margin-top:8px">التمديد بحد أقصى 180 يوم من المباشرة. الإنهاء يروح لمسار الإنهاء من المنشأة (مدير الموارد البشرية ← المدير العام).</p></div>`;
   if(OF.done&&WF.OB[OF.done]){const ob=WF.OB[OF.done];return head+obar()+`<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم إصدار العرض لـ ${escH(ob.d.fa)}</h2><p class="muted">رقم العرض ${escH(ob.no||'')} · ينتهي ${fdl(ob.exp)}${ob.sent?' · أُرسل بالإيميل':''}</p><div class="of-acts">${acts(ob.id)}<button type="button" class="btn" data-of="again">عرض وظيفي جديد</button></div><p class="muted" style="font-size:13px;margin:0">نزّل الخطاب PDF أول، وبعدها اضغط «إرسال للمرشح بالإيميل» وأرفق الملف في الرسالة.</p></div><div class="ofl-wrap" style="margin-top:16px">${WF.ofLetter(ofData(ob))}</div>`}
   return head+obar()+`<form id="ofF" class="card ne-f" novalidate>${obody()}<div id="ofMsg" class="amsg hide" role="alert"></div><div class="ne-nav">${OF.step<OST.length-1?'<button type="button" class="btn p" data-of="next">التالي ←</button>':'<button type="button" class="btn p" data-of="issue">إصدار العرض ✓</button>'}${OF.step?'<button type="button" class="btn" data-of="prev">→ السابق</button>':''}</div></form>`};
@@ -3874,7 +3875,7 @@ const need=s=>{const d=NE.d;
  return null};
 const crumb='<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <a href="#affairs-files">ملفات الموظفين</a> ‹ <span>فتح ملف موظف</span></nav>';
 WF.PG.newemp=()=>{if(me.role!=='hr_admin')return crumb+'<div class="card"><b>فتح ملفات الموظفين للموارد البشرية بس.</b></div>';
- if(NE.done){const e=NE.done;return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">اكتملت كل الخطوات</p></div></div>${bar()}<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم فتح ملف ${escH(e.full_name_ar)}</h2><p class="muted">الرقم الوظيفي ${escH(e.employee_no||'—')} · ${escH(dName(e.department_id))}${e.section?' · '+escH(e.section):''}</p><div class="pfoot" style="justify-content:center"><a class="btn p" href="#affairs-files" style="display:inline-flex;align-items:center;text-decoration:none">ملفات الموظفين</a><button type="button" class="btn" data-ne="again">فتح ملف موظف آخر</button></div></div>`}
+ if(NE.done){const e=NE.done;return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">اكتملت كل الخطوات</p></div></div>${bar()}<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم فتح ملف ${escH(e.full_name_ar)}</h2><p class="muted">الرقم الوظيفي ${escH(e.employee_no||'—')} · ${escH(dName(e.department_id))}${e.section?' · '+escH(e.section):''}</p><div class="pfoot" style="justify-content:center">${NE.doneId?`<a class="btn p" href="#obx-${encodeURIComponent(NE.doneId)}" style="display:inline-flex;align-items:center;text-decoration:none">ابدأ إجراءات الانضمام ←</a>`:''}<a class="btn" href="#affairs-files" style="display:inline-flex;align-items:center;text-decoration:none">ملفات الموظفين</a><button type="button" class="btn" data-ne="again">فتح ملف موظف آخر</button></div></div>`}
  return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">الخطوة ${NE.step+1} من ${ST.length}: ${ST[NE.step][0]}</p></div></div>${bar()}<form id="neF" class="card ne-f" novalidate>${body()}<div id="neMsg" class="amsg hide" role="alert"></div><div class="ne-nav">${NE.step<ST.length-1?'<button type="button" class="btn p" data-ne="next">التالي ←</button>':'<button type="button" class="btn p" data-ne="save">حفظ وفتح الملف ✓</button>'}${NE.step?'<button type="button" class="btn" data-ne="prev">→ السابق</button>':''}</div></form>`};
 const err=(k,t)=>{const m=document.getElementById('neMsg');if(m){m.textContent=t;m.classList.remove('hide')}const el=document.getElementById('ne_'+k);el&&el.focus()};
 const go=i=>{NE.step=i;NE.max=Math.max(NE.max,i);render()};
@@ -3886,7 +3887,7 @@ const neSave=async()=>{const d=NE.d,o={};
  if(!o.employee_no)o.employee_no=String(Math.max(1000,...emps.map(e=>Number(e.employee_no)||0))+1);
  o.is_saudi=isSaudi(o.nationality);o.end_date=null;
  const r=await sb.from('employees').insert({...o,company_id:me.company_id});if(r.error){toast(arErr(r.error));return false}
- NE.done=o;NE.step=ST.length-1;toast('تم فتح ملف '+o.full_name_ar);await refresh();return true};
+ NE.done=o;NE.step=ST.length-1;toast('تم فتح ملف '+o.full_name_ar);await refresh();const ne=emps.find(x=>x.employee_no===o.employee_no&&x.full_name_ar===o.full_name_ar);NE.doneId=ne&&ne.id;render();return true};
 document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#neF')&&t.name){NE.d[t.name]=t.value.trim();if(t.name==='iban')WF.ibanFill(t.closest('form'),t.value,'ne_',NE.d)}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='ne_photo'&&t.files&&t.files[0]){pic(t.files[0],u=>{NE.d.photo=u;render()});return}
@@ -3971,6 +3972,102 @@ html body:not(#z) .fin.ne-af{background:#F0FBF4!important;border-color:#86D3A3!i
 body:not(.locked) #view{padding-bottom:150px}
 html body:not(#z) .aiR.b .aiBu{background:#fff!important;color:#0F1E3D!important;border-color:#E3EAF6!important}
 @media(max-width:640px){.ne-bar small{display:none}.ne-bar b{font-size:12px}.ne-bar i{width:34px;height:34px}.ne-bar li:not(:last-child)::after{top:16px;inset-inline-start:calc(50% + 22px);width:calc(100% - 44px)}.ne-rv dl{grid-template-columns:minmax(0,1fr)}.ne-ph{flex-direction:column;text-align:center}}
+</style>`);
+}
+
+/* ===== إجراءات الانضمام بعد فتح الملف: ترحيب ← إشعار المدير ← إشعار التقنية ← المتابعة ===== */
+{
+const KEY='humiq-obx';let X={};try{X=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){X={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(X))}catch(_){}};
+WF.OBX=X;
+const XS=[['رسالة الترحيب','على إيميل الموظف'],['إشعار المدير','وصله ملف الموظف'],['إشعار تقنية المعلومات','الحسابات والجهاز'],['المتابعة','تأكد إن كل شي خلص']];
+const ITL=[['mail','إنشاء إيميل العمل'],['acct','حساب في منصة HUMIQ'],['pc','جهاز لابتوب'],['card','بطاقة دخول المبنى'],['perm','صلاحيات الأنظمة حسب القسم'],['phone','خط جوال العمل']];
+const get=id=>X[id]||(X[id]={step:0,max:0,at:WF.now(),w:null,m:null,it:null,items:{mail:true,acct:true,pc:true,card:true},doneIt:{},empDone:false,done:null});
+const fdl=d=>d?new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(pD(d)):'—';
+const cn=()=>(typeof co!=='undefined'&&co&&co.name_ar)||'الشركة';
+const me1=()=>(WF.base&&WF.base.full_name)||me.full_name||'الموارد البشرية';
+const link=()=>location.href.split('#')[0].split('?')[0];
+const itId=()=>{if(WF.P&&WF.P.it&&WF.P.it.employee_id)return WF.P.it.employee_id;const d=depts.find(x=>x.name_ar==='التقنية'),h=d&&WF.head(d.id);return h?h.id:null};
+const mailto=(to,sub,body)=>{const a=document.createElement('a');a.href='mailto:'+(to||'')+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+const wTpl=e=>{const m=e.manager_id&&WF.emp(e.manager_id),first=String(e.full_name_ar||'').split(' ')[0];
+  return`هلا والله ${first} 👋\n\nنوّرت ${cn()}! يسعدنا انضمامك لفريق ${WF.dn(e.department_id)}${e.section?' - '+e.section:''} بوظيفة ${e.job_title||''}.\n\nأول يوم لك: ${fdl(e.hire_date)}${m?'\nمديرك المباشر: '+m.full_name_ar:''}\n\nعشان تكمل إجراءات انضمامك، افتح حسابك في منصة HUMIQ من هذا الرابط:\n${link()}\n\nبعدها عبّي بياناتك، وارفع مستنداتك، ووقّع النماذج قبل أول يوم.\n\nإذا عندك أي سؤال، الموارد البشرية في خدمتك.\n\nمع التحية،\n${me1()}\n${cn()}`};
+const mTpl=e=>`وصلك ملف موظف جديد في فريقك: ${e.full_name_ar} (${e.job_title||'—'})، ويباشر ${fdl(e.hire_date)}. جهّز له مكانه وخطة أول أسبوع.`;
+const xbar=(o)=>`<ol class="ne-bar" aria-label="مراحل الانضمام">${XS.map((s,i)=>{const c=o.done||i<o.step?'nd':i===o.step?'nc':'';const can=!o.done&&i<=o.max&&i!==o.step;return`<li class="${c}"${c==='nc'?' aria-current="step"':''}><button type="button" ${can?`data-x="go" data-i="${i}"`:'disabled'}><i>${c==='nd'?'✓':i+1}</i><b>${s[0]}</b><small>${c==='nd'?'تم ✓':c==='nc'?'الخطوة الحالية':s[1]}</small></button></li>`}).join('')}</ol>`;
+const tick=(ok,t,sub)=>`<div class="ox-r ${ok?'ok':''}"><i>${ok?'✓':'•'}</i><div><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
+const step=(e,o)=>{const id=escH(e.id),m=e.manager_id&&WF.emp(e.manager_id),it=itId()&&WF.emp(itId());
+  if(o.step===0){const to=o.wTo||(e.email?'work':'personal'),addr=to==='work'?e.email:e.personal_email;
+    return`<h2>رسالة الترحيب</h2><p class="muted" style="margin:-8px 0 14px">اكتب ترحيب للموظف، يوصله على إيميله ومعه رابط يفتح منه حسابه ويكمل إجراءاته.</p>
+<div class="f2"><div><label class="fl" for="ox_to">يوصل على</label><select id="ox_to" class="fin"><option value="work"${to==='work'?' selected':''}${e.email?'':' disabled'}>إيميل العمل${e.email?' · '+escH(e.email):' (ما فيه)'}</option><option value="personal"${to==='personal'?' selected':''}${e.personal_email?'':' disabled'}>الإيميل الشخصي${e.personal_email?' · '+escH(e.personal_email):' (ما فيه)'}</option></select></div><div><label class="fl" for="ox_sub">عنوان الرسالة</label><input id="ox_sub" class="fin" value="${escH(o.wSub||('حياك الله في '+cn()+' 🎉'))}"></div></div>
+<label class="fl" for="ox_msg" style="margin-top:16px">نص الترحيب</label><textarea id="ox_msg" class="fin ox-ta" rows="14">${escH(o.wMsg||wTpl(e))}</textarea>
+${o.w?`<p class="ne-cts ok">✓ أرسلت الترحيب ${WF.ft(o.w.at)} على ${escH(o.w.to||'')}</p>`:''}${addr?'':'<p class="ne-cts bad">ما فيه إيميل للموظف. أضفه من ملف الموظف أول.</p>'}
+<div class="ne-nav"><button type="button" class="btn p" data-x="welcome"${addr?'':' disabled'}>✉ إرسال الترحيب</button><button type="button" class="btn" data-x="next">${o.w?'التالي ←':'تخطّي ←'}</button></div>`}
+  if(o.step===1)return`<h2>إشعار المدير المباشر</h2>${m?`<div class="ox-who"><span class="av2">${escH(ini(m.full_name_ar))}</span><div><b>${escH(m.full_name_ar)}</b><small>${escH(m.job_title||'')}${m.email?' · '+escH(m.email):''}</small></div></div>
+<label class="fl" for="ox_mn">نص الإشعار</label><textarea id="ox_mn" class="fin ox-ta" rows="4">${escH(o.mMsg||mTpl(e))}</textarea>
+${o.m?`<p class="ne-cts ok">✓ وصل الإشعار للمدير ${WF.ft(o.m.at)}</p>`:''}
+<div class="ne-nav"><button type="button" class="btn p" data-x="mgr">🔔 إرسال الإشعار للمدير</button>${m.email?'<button type="button" class="btn" data-x="mgrmail">✉ وإرساله بالإيميل</button>':''}<button type="button" class="btn" data-x="next">${o.m?'التالي ←':'تخطّي ←'}</button><button type="button" class="btn" data-x="prev">→ السابق</button></div>`:`<p class="ne-cts wa">${escH(e.full_name_ar)} ما له مدير مباشر في ملفه. تقدر تحدده من ملف الموظف، أو تتخطى هذي الخطوة.</p><div class="ne-nav"><button type="button" class="btn p" data-x="next">تخطّي ←</button><button type="button" class="btn" data-x="prev">→ السابق</button></div>`}`;
+  if(o.step===2)return`<h2>إشعار تقنية المعلومات</h2><p class="muted" style="margin:-8px 0 14px">حدد وش يحتاج الموظف، ويوصل طلب لتقنية المعلومات${it?' ('+escH(it.full_name_ar)+')':''}.</p>
+<div class="ox-ck">${ITL.map(([k,t])=>`<label class="ox-c"><input type="checkbox" data-xit="${k}"${o.items[k]?' checked':''}><span>${t}</span></label>`).join('')}</div>
+<label class="fl" for="ox_itn" style="margin-top:14px">ملاحظات لتقنية المعلومات (اختياري)</label><textarea id="ox_itn" class="fin ox-ta" rows="3" placeholder="مثلاً: يحتاج برنامج Power BI">${escH(o.itNote||'')}</textarea>
+${o.it?`<p class="ne-cts ok">✓ أرسلت الطلب لتقنية المعلومات ${WF.ft(o.it.at)}</p>`:''}
+<div class="ne-nav"><button type="button" class="btn p" data-x="it"${it?'':' disabled'}>🔔 إرسال الطلب لتقنية المعلومات</button><button type="button" class="btn" data-x="next">${o.it?'التالي ←':'تخطّي ←'}</button><button type="button" class="btn" data-x="prev">→ السابق</button></div>`;
+  const items=ITL.filter(([k])=>o.items[k]);
+  return`<h2>المتابعة</h2><p class="muted" style="margin:-8px 0 14px">علّم على اللي خلص. لما يخلص كل شي، اضغط إنهاء.</p>
+<div class="ox-list">${tick(!!o.w,'رسالة الترحيب',o.w?'أُرسلت '+WF.ft(o.w.at):'ما أُرسلت')}${tick(!!o.m,'إشعار المدير المباشر',o.m?'وصل '+WF.ft(o.m.at):m?'ما أُرسل':'ما له مدير مباشر')}${tick(!!o.it,'طلب تقنية المعلومات',o.it?'أُرسل '+WF.ft(o.it.at):'ما أُرسل')}</div>
+${items.length?`<h3 class="ox-h3">تجهيزات تقنية المعلومات</h3><div class="ox-ck">${items.map(([k,t])=>`<label class="ox-c"><input type="checkbox" data-xdone="${k}"${o.doneIt[k]?' checked':''}><span>${t}</span></label>`).join('')}</div>`:''}
+<h3 class="ox-h3">الموظف</h3><div class="ox-ck"><label class="ox-c"><input type="checkbox" data-xemp="1"${o.empDone?' checked':''}><span>فتح حسابه وكمّل بياناته ومستنداته</span></label></div>
+${o.done?`<p class="ne-cts ok">✓ اكتملت إجراءات الانضمام ${WF.ft(o.done)}</p>`:''}
+<div class="ne-nav">${o.done?'':'<button type="button" class="btn p" data-x="finish">إنهاء إجراءات الانضمام ✓</button>'}<a class="btn" href="#onb" data-x="list" style="display:inline-flex;align-items:center;text-decoration:none">كل إجراءات الانضمام</a><button type="button" class="btn" data-x="prev">→ السابق</button></div>`};
+WF.PG.obx=()=>{const id=decodeURIComponent(location.hash.slice(1).split('-').slice(1).join('-')),e=WF.emp(id);
+  const crumb=`<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <a href="#onb" data-x="list">العروض والانضمام</a> ‹ <span>إجراءات الانضمام</span></nav>`;
+  if(me.role!=='hr_admin')return crumb+'<div class="card"><b>إجراءات الانضمام للموارد البشرية بس.</b></div>';
+  if(!e)return crumb+'<div class="card"><b>ما لقينا الموظف.</b><p class="muted">ارجع لملفات الموظفين واختره من هناك.</p></div>';
+  const o=get(id);save();
+  return`${crumb}<div class="head"><div><h1>إجراءات الانضمام</h1><p class="sub">${o.done?'اكتملت':'الخطوة '+(o.step+1)+' من '+XS.length+': '+XS[o.step][0]}</p></div></div>
+<div class="ox-emp">${e.photo?`<img src="${escH(e.photo)}" alt="">`:`<span>${escH(ini(e.full_name_ar))}</span>`}<div><b>${escH(e.full_name_ar)}</b><small>${escH(e.job_title||'')} · ${escH(WF.dn(e.department_id))}${e.section?' · '+escH(e.section):''} · يباشر ${fdl(e.hire_date)}</small></div></div>
+<div data-xid="${escH(id)}">${xbar(o)}<div class="card ne-f">${step(e,o)}</div></div>`};
+WF.obxList=()=>{const ids=Object.keys(X).filter(id=>WF.emp(id)).sort((a,b)=>X[a].at<X[b].at?1:-1),cand=act().filter(e=>!X[e.id]).sort((a,b)=>String(b.hire_date).localeCompare(String(a.hire_date))).slice(0,30);
+  return`<div class="card"><h2>ابدأ إجراءات انضمام</h2><div class="ox-start"><select id="ox_new" class="fin"><option value="">اختر الموظف</option>${cand.map(e=>`<option value="${escH(e.id)}">${escH(e.full_name_ar)} · ${escH(e.job_title||'')} · ${escH(e.hire_date||'')}</option>`).join('')}</select><button type="button" class="btn p" data-x="start">ابدأ ←</button></div></div>
+<div class="card" style="margin-top:16px"><h2>إجراءات الانضمام</h2>${ids.length?ids.map(id=>{const e=WF.emp(id),o=X[id],n=[o.w,o.m,o.it].filter(Boolean).length+(o.done?1:0);return`<div class="row" style="flex-wrap:wrap"><span class="av2">${escH(ini(e.full_name_ar))}</span><div class="grow" style="min-width:200px"><b>${escH(e.full_name_ar)}</b><span class="muted" style="display:block">${escH(e.job_title||'')} · ${escH(WF.dn(e.department_id))} · يباشر ${fdl(e.hire_date)}</span><div class="meter" style="margin-top:8px;max-width:260px"><i style="width:${n/4*100}%"></i></div></div><div class="wfa">${pill(o.done?'اكتمل الانضمام':n+' من 4',o.done?'ok':'wa')}<a class="btn" href="#obx-${encodeURIComponent(id)}" style="display:inline-flex;align-items:center;text-decoration:none">${o.done?'عرض':'متابعة ←'}</a></div></div>`}).join(''):'<p class="muted">ما بدأت أي إجراءات انضمام للحين.</p>'}</div>`};
+const cur=b=>{const c=b.closest('[data-xid]');return c?c.dataset.xid:null};
+const go=(o,i)=>{o.step=i;o.max=Math.max(o.max,i);save();render()};
+document.addEventListener('input',e=>{const t=e.target,id=cur(t);if(!id)return;const o=get(id);
+  if(t.id==='ox_msg')o.wMsg=t.value;if(t.id==='ox_sub')o.wSub=t.value;if(t.id==='ox_mn')o.mMsg=t.value;if(t.id==='ox_itn')o.itNote=t.value;save()});
+document.addEventListener('change',e=>{const t=e.target,id=cur(t);if(!id)return;const o=get(id);
+  if(t.id==='ox_to'){o.wTo=t.value;save();return}
+  if(t.dataset.xit){o.items[t.dataset.xit]=t.checked;save();return}
+  if(t.dataset.xdone){o.doneIt[t.dataset.xdone]=t.checked;save();return}
+  if(t.dataset.xemp){o.empDone=t.checked;save()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;
+  if(k==='list'){if(typeof OF_TAB==='function')OF_TAB('obx');return}
+  if(k==='start'){const v=document.getElementById('ox_new');if(!v||!v.value)return toast('اختر الموظف');get(v.value);save();location.hash='#obx-'+encodeURIComponent(v.value);return}
+  const id=cur(b);if(!id)return;const o=get(id),em=WF.emp(id);if(!em)return;
+  if(k==='go')return go(o,Number(b.dataset.i));
+  if(k==='prev')return go(o,Math.max(0,o.step-1));
+  if(k==='next')return go(o,Math.min(XS.length-1,o.step+1));
+  if(k==='welcome'){const to=(o.wTo||(em.email?'work':'personal'))==='work'?em.email:em.personal_email;if(!to)return toast('ما فيه إيميل للموظف');const sub=o.wSub||('حياك الله في '+cn()+' 🎉'),msg=o.wMsg||wTpl(em);
+    mailto(to,sub,msg);o.w={at:WF.now(),to};WF.note(em.id,'رسالة ترحيب: '+sub,{id:'obx'+em.id});save();toast('فتحنا برنامج الإيميل برسالة الترحيب. اضغط إرسال فيه');return go(o,1)}
+  if(k==='mgr'||k==='mgrmail'){const m=em.manager_id&&WF.emp(em.manager_id);if(!m)return;const msg=o.mMsg||mTpl(em);if(!o.m){WF.note(m.id,msg,{id:'obx'+em.id});o.m={at:WF.now()}}
+    if(k==='mgrmail'&&m.email)mailto(m.email,'موظف جديد في فريقك: '+em.full_name_ar,msg);save();toast(k==='mgrmail'?'وصل الإشعار في النظام، وفتحنا الإيميل':'وصل الإشعار للمدير في النظام');return go(o,2)}
+  if(k==='it'){const itx=itId();if(!itx)return toast('ما لقينا مسؤول تقنية المعلومات');const items=ITL.filter(([q])=>o.items[q]).map(x=>x[1]);if(!items.length)return toast('حدد شي واحد على الأقل');
+    WF.note(itx,'طلب تجهيز موظف جديد: '+em.full_name_ar+' ('+(em.job_title||'')+') يباشر '+fdl(em.hire_date)+' · المطلوب: '+items.join('، ')+(o.itNote?' · ملاحظة: '+o.itNote:''),{id:'obx'+em.id});o.it={at:WF.now(),items};save();toast('وصل الطلب لتقنية المعلومات');return go(o,3)}
+  if(k==='finish'){o.done=WF.now();save();if(em.manager_id)WF.note(em.manager_id,'اكتملت إجراءات انضمام '+em.full_name_ar,{id:'obx'+em.id});toast('اكتملت إجراءات انضمام '+em.full_name_ar);render();return}});
+addEventListener('hashchange',()=>{try{closeP()}catch(_){}});
+document.head.insertAdjacentHTML('beforeend',`<style id="ox-style">
+.ox-emp{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:14px;background:#fff;border:1px solid #E3EAF6;border-radius:18px;box-shadow:0 4px 18px rgba(30,58,138,.05)}
+.ox-emp img,.ox-emp>span{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#EAF1FE;color:#2563EB;font-weight:700;font-size:18px}
+.ox-emp b{display:block;font-size:18px}.ox-emp small{color:#5B6B85}
+.ox-ta{font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif!important;letter-spacing:0;height:auto!important;line-height:1.9;padding:12px 14px!important;font-size:15px;resize:vertical}
+.ox-who{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F8FAFE;border:1px solid #E3EAF6;margin-bottom:14px}.ox-who b{display:block}.ox-who small{color:#5B6B85}
+.ox-ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.ox-c{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #E3EAF6;border-radius:12px;background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.ox-c input{width:18px;height:18px;flex:none}.ox-c:has(input:checked){border-color:#93B4F0;background:#EEF4FF}
+.ox-list{display:grid;gap:8px}
+.ox-r{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#F8FAFE;border:1px solid #E3EAF6}
+.ox-r i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#E2E8F0;color:#64748B}
+.ox-r.ok i{background:#16A34A;color:#fff}.ox-r b{display:block;font-size:14.5px}.ox-r small{color:#5B6B85;font-size:12.5px}
+.ox-h3{font-size:15px;margin:20px 0 10px}
+.ox-start{display:flex;gap:10px;flex-wrap:wrap}.ox-start select{flex:1;min-width:220px}
+.ne-nav{flex-wrap:wrap}
 </style>`);
 }
 
