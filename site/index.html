@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1D55;--navy2:#081642;--blue:#2563EB;--blue2:#1D4ED8;--sky:#38BDF8;--sky2:#BAE6FD;--ice:#EEF4FF;--bg:#F7F9FE;--ink:#0B1D55;--tx:#1E293B;--mu:#55657F;--ln:#E3EAF6;--ok:#15803D;--r:20px;--sh:0 10px 30px rgba(11,29,85,.08);--sh2:0 24px 60px rgba(11,29,85,.16);--max:1200px;
+:root{--navy:#0B1D55;--navy2:#081642;--blue:#2563EB;--blue2:#1D4ED8;--sky:#60A5FA;--sky2:#BFDBFE;--ice:#EAF1FE;--bg:#EEF3FC;--ink:#0B1D55;--tx:#1E293B;--mu:#55657F;--ln:#E3EAF6;--ok:#15803D;--r:20px;--sh:0 10px 30px rgba(11,29,85,.08);--sh2:0 24px 60px rgba(11,29,85,.16);--max:1200px;
 --fa:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--fe:Inter,'Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--fa);color:var(--tx);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;font-family:var(--fa);color:var(--tx);background:radial-gradient(900px 520px at 0% 0%,rgba(59,130,246,.12),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(59,130,246,.07),transparent 60%),#EEF3FC;background-attachment:fixed;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html[lang=en] body{font-family:var(--fe)}
 .en,.num{font-family:var(--fe)}
 a{color:var(--blue);text-decoration:none}
@@ -58,14 +58,14 @@ main{display:block;min-height:60vh}
 .sec{padding:96px 0}
 .sec.alt{background:#fff}
 .eyb{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--fe);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--ice);border:1px solid #D6E4FF;border-radius:999px;padding:6px 14px}
-.eyb i{width:6px;height:6px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(56,189,248,.2)}
+.eyb i{width:6px;height:6px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(96,165,250,.2)}
 .sh{max-width:760px;margin:0 auto 52px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .sh h2{font-size:clamp(28px,3.4vw,42px);font-weight:700}
 .sh p{font-size:18px;color:var(--mu)}
-.grad{background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(90deg,#2563EB,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(56,189,248,.22),transparent 60%),radial-gradient(800px 500px at 0% 20%,rgba(37,99,235,.14),transparent 60%),linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:72px 0 96px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(800px 500px at 0% 20%,rgba(37,99,235,.10),transparent 60%),linear-gradient(180deg,#fff 0%,#EEF3FC 100%);padding:72px 0 96px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
 .hero h1{font-family:var(--fe);font-size:clamp(36px,4.6vw,60px);font-weight:800;line-height:1.08;margin:18px 0 14px;direction:ltr;text-align:start;letter-spacing:-.03em}
 html[dir=rtl] .hero h1{text-align:right}
@@ -97,7 +97,7 @@ html[dir=rtl] .hero h1{text-align:right}
 /* Stats */
 .stats{background:var(--navy);color:#fff;padding:34px 0}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.stat{display:flex;flex-direction:column;gap:4px;padding-inline-start:18px;border-inline-start:2px solid rgba(56,189,248,.5)}
+.stat{display:flex;flex-direction:column;gap:4px;padding-inline-start:18px;border-inline-start:2px solid rgba(96,165,250,.5)}
 .stat b{font:800 28px var(--fe);color:#fff}.stat span{font-size:14.5px;color:#C7D6F7}
 
 /* Cards */
@@ -108,7 +108,7 @@ html[dir=rtl] .hero h1{text-align:right}
 .card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:#C9DAFB}
 .card h3{font-size:20px;font-weight:700}
 .card p{color:var(--mu);font-size:15.5px}
-.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#EAF1FE,#DDF3FE);color:var(--blue);flex:none}
+.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#EAF1FE,#E3EDFF);color:var(--blue);flex:none}
 .ico.dk{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
 .tag{display:inline-block;font:600 11.5px var(--fe);color:var(--blue);letter-spacing:.04em}
 .lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;margin-top:auto}
@@ -119,12 +119,12 @@ html[dir=rtl] .hero h1{text-align:right}
 .pillar .n{position:absolute;inset-inline-end:22px;top:14px;font:800 54px var(--fe);color:#EEF3FC;line-height:1}
 
 /* Intelligence modules */
-.mods{background:linear-gradient(180deg,var(--navy) 0%,#0E2468 100%);color:#fff;position:relative;overflow:hidden}
-.mods::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 10% 0%,rgba(56,189,248,.18),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(37,99,235,.3),transparent 60%);pointer-events:none}
+.mods{background:linear-gradient(180deg,#0B1D55 0%,#081642 100%);color:#fff;position:relative;overflow:hidden}
+.mods::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 10% 0%,rgba(96,165,250,.18),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(37,99,235,.3),transparent 60%);pointer-events:none}
 .mods .sh h2{color:#fff}.mods .sh p{color:#C7D6F7}.mods .eyb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--sky2)}
 .mod{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:background .2s,transform .2s,border-color .2s}
-.mod:hover{background:rgba(255,255,255,.09);transform:translateY(-4px);border-color:rgba(56,189,248,.5)}
-.mod .ico{background:rgba(56,189,248,.14);color:var(--sky)}
+.mod:hover{background:rgba(255,255,255,.09);transform:translateY(-4px);border-color:rgba(96,165,250,.5)}
+.mod .ico{background:rgba(96,165,250,.14);color:var(--sky)}
 .mod h3{color:#fff;font-size:18px}.mod .en{font-size:12.5px;color:var(--sky2);font-weight:600}.mod p{color:#C7D6F7;font-size:14.5px}
 
 /* Insight demo */
@@ -145,18 +145,18 @@ html[dir=rtl] .hero h1{text-align:right}
 
 /* CTA band */
 .band{background:linear-gradient(120deg,var(--navy),var(--blue));border-radius:28px;padding:56px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;position:relative;overflow:hidden}
-.band::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%);inset-inline-end:-120px;top:-160px}
+.band::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.35),transparent 70%);inset-inline-end:-120px;top:-160px}
 .band h2{color:#fff;font-size:clamp(26px,3vw,36px)}.band p{color:#D6E2FF;font-size:17px;margin-top:10px}
 .band .ctas{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 
 /* Page hero */
-.phero{background:radial-gradient(800px 400px at 80% -20%,rgba(56,189,248,.18),transparent 60%),linear-gradient(180deg,#fff,var(--bg));padding:72px 0 56px;text-align:center}
+.phero{background:radial-gradient(800px 400px at 80% -20%,rgba(96,165,250,.18),transparent 60%),linear-gradient(180deg,#fff,var(--bg));padding:72px 0 56px;text-align:center}
 .phero .wrap{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:820px}
 .phero h1{font-size:clamp(32px,4vw,50px);font-weight:700}
 .phero p{font-size:18.5px;color:var(--mu)}
 
 /* Solutions */
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:72px;z-index:20;background:rgba(247,249,254,.92);backdrop-filter:blur(10px);padding:14px 0;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:72px;z-index:20;background:rgba(238,243,252,.92);backdrop-filter:blur(10px);padding:14px 0;margin-bottom:12px}
 .chips a{font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--ln);border-radius:999px;padding:7px 14px}
 .chips a:hover{border-color:var(--blue);color:var(--blue)}
 .sol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;background:#fff;border:1px solid var(--ln);border-radius:26px;padding:40px;box-shadow:var(--sh);scroll-margin-top:150px}
@@ -285,9 +285,9 @@ html[dir=rtl] .fld input[type=tel],html[dir=rtl] .fld input[type=email]{text-ali
 html[dir=rtl] .ask-fab{padding:8px 8px 8px 18px}
 .ask-fab:hover{transform:translateY(-2px)}
 .ask-fab .bot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1E3A8A,var(--blue));display:grid;place-items:center}
-.ask-fab .pulse{position:absolute;top:6px;inset-inline-start:40px;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(56,189,248,.6);animation:pl 2s infinite}
+.ask-fab .pulse{position:absolute;top:6px;inset-inline-start:40px;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(96,165,250,.6);animation:pl 2s infinite}
 html[dir=rtl] .ask-fab .pulse{inset-inline-start:auto;inset-inline-end:40px}
-@keyframes pl{70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(96,165,250,0)}100%{box-shadow:0 0 0 0 rgba(96,165,250,0)}}
 .ask{position:fixed;inset-inline-end:22px;bottom:22px;z-index:70;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 44px));background:#fff;border:1px solid var(--ln);border-radius:24px;box-shadow:0 30px 80px rgba(11,29,85,.3);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:askin .25s ease}
 html[dir=rtl] .ask{transform-origin:bottom left}
 .ask[hidden]{display:none}
@@ -402,8 +402,8 @@ const I={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',layers:'<path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/>'
 };
 const ic=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]||''}</svg>`;
-const BOT=(s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="10" stroke="#BAE6FD" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="4" r="3" fill="#38BDF8"/><rect x="7" y="10" width="34" height="28" rx="11" fill="#fff"/><rect x="11" y="16" width="26" height="14" rx="7" fill="#0B1D55"/><circle cx="18.5" cy="23" r="3" fill="#38BDF8"><animate attributeName="r" values="3;3;.6;3;3" keyTimes="0;.45;.5;.55;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="29.5" cy="23" r="3" fill="#38BDF8"><animate attributeName="r" values="3;3;.6;3;3" keyTimes="0;.45;.5;.55;1" dur="4s" repeatCount="indefinite"/></circle><rect x="3" y="20" width="4" height="9" rx="2" fill="#BAE6FD"/><rect x="41" y="20" width="4" height="9" rx="2" fill="#BAE6FD"/><path d="M17 43h14" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/></svg>`;
-const LOGO=(c='#0B1D55')=>`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="7" cy="6" r="4" fill="${c}"/><rect x="3" y="13" width="8" height="18" rx="4" fill="${c}"/><rect x="13" y="8" width="8" height="23" rx="4" fill="#2563EB"/><rect x="23" y="3" width="8" height="28" rx="4" fill="#38BDF8"/></svg>`;
+const BOT=(s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="10" stroke="#BFDBFE" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="4" r="3" fill="#60A5FA"/><rect x="7" y="10" width="34" height="28" rx="11" fill="#fff"/><rect x="11" y="16" width="26" height="14" rx="7" fill="#0B1D55"/><circle cx="18.5" cy="23" r="3" fill="#60A5FA"><animate attributeName="r" values="3;3;.6;3;3" keyTimes="0;.45;.5;.55;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="29.5" cy="23" r="3" fill="#60A5FA"><animate attributeName="r" values="3;3;.6;3;3" keyTimes="0;.45;.5;.55;1" dur="4s" repeatCount="indefinite"/></circle><rect x="3" y="20" width="4" height="9" rx="2" fill="#BFDBFE"/><rect x="41" y="20" width="4" height="9" rx="2" fill="#BFDBFE"/><path d="M17 43h14" stroke="#BFDBFE" stroke-width="3" stroke-linecap="round"/></svg>`;
+const LOGO=(c='#0B1D55')=>`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="7" cy="6" r="4" fill="${c}"/><rect x="3" y="13" width="8" height="18" rx="4" fill="${c}"/><rect x="13" y="8" width="8" height="23" rx="4" fill="#2563EB"/><rect x="23" y="3" width="8" height="28" rx="4" fill="#60A5FA"/></svg>`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>new Intl.NumberFormat('en-US').format(n);
 
@@ -441,7 +441,7 @@ ar:{
  price:{eyb:'الأسعار',h:'باقات واضحة بأسعار ثابتة',p:'اختر الباقة المناسبة لحجم منشأتك، وانتقل لباقة أعلى متى ما احتجت.',m:'شهري',y:'سنوي',save:'وفّر',per:'/ شهرياً',billedY:'يُدفع سنوياً',billedM:'يُدفع شهرياً',custom:'حسب الاحتياج',customSub:'تسعير مخصّص لمنشأتك',cta:'ابدأ الآن',ctaE:'تواصل مع المبيعات',hot:'الأكثر اختياراً',cmpH:'مقارنة الباقات',cmpF:'الميزة',
   rows:[['ملفات الموظفين والطلبات',[1,1,1,1]],['مسارات الموافقات',[1,1,1,1]],['التوظيف والانضمام',[0,1,1,1]],['العقود وفترة التجربة',[0,1,1,1]],['التوطين',[0,1,1,1]],['People Analytics',[0,1,1,1]],['Organizational Health',[0,1,1,1]],['Workforce Intelligence',[0,0,1,1]],['Predictive Intelligence',[0,0,1,1]],['Financial Impact',[0,0,1,1]],['Executive Insights',[0,0,1,1]],['التكامل مع أنظمة أخرى',[0,0,0,1]]],
   faqH:'أسئلة شائعة',faq:[['هل فيه عقد طويل؟','تقدر تختار الدفع الشهري أو السنوي. الدفع السنوي يعطيك خصماً على السعر الشهري.'],['هل أقدر أغيّر الباقة لاحقاً؟','نعم، تقدر تنتقل لباقة أعلى متى ما زاد عدد موظفيك أو احتجت وحدات ذكاء إضافية.'],['هل أقدر أجرّب المنصة قبل الاشتراك؟','نعم، فيه نسخة تجريبية ببيانات شركة افتراضية تقدر تفتحها من زر "جرّب المنصة"، وتقدر تطلب عرضاً توضيحياً مع الفريق.'],['هل الأسعار تشمل الضريبة؟','لا، الأسعار المعروضة لا تشمل ضريبة القيمة المضافة.']]},
- about:{eyb:'من نحن',h:'نبني مستقبل الموارد البشرية القائم على الذكاء',p:'HUMIQ وُلدت من سؤال بسيط: ليش بيانات الموظفين موجودة، لكن القرارات ما زالت تعتمد على التخمين؟',v:['الرؤية','أن تكون HUMIQ المنصة المرجعية لذكاء الموارد البشرية في المنطقة، حيث يُبنى كل قرار يخص الناس على فهم واضح وبيانات موثوقة.'],m:['الرسالة','تمكين فرق الموارد البشرية والإدارات التنفيذية من تحويل بيانات موظفيهم إلى رؤى وتوصيات عملية، عبر منصة متكاملة سهلة وعربية أولاً.'],
+ about:{eyb:'من نحن',h:'نبني مستقبل رأس المال البشري القائم على القرارات المدروسة',p:'HUMIQ وُلدت من سؤال بسيط: ليش بيانات الموظفين موجودة، لكن القرارات ما زالت تعتمد على التخمين؟',v:['الرؤية','أن تكون HUMIQ المنصة المرجعية لذكاء الموارد البشرية في المنطقة، حيث يُبنى كل قرار يخص الناس على فهم واضح وبيانات موثوقة.'],m:['الرسالة','تمكين فرق الموارد البشرية والإدارات التنفيذية من تحويل بيانات موظفيهم إلى رؤى وتوصيات عملية، عبر منصة متكاملة سهلة وعربية أولاً.'],
   st:{h:'من التشغيل إلى رأس المال البشري',p1:'فرق الموارد البشرية تقضي وقتها في إدخال البيانات ومتابعة الطلبات، بينما الإدارة تحتاج إجابات: ليش يغادر الموظفون؟ كم يكلّفنا ذلك؟ وش نسوي الحين؟',p2:'جمعنا العمليات اليومية والتحليلات في منصة واحدة، عشان تصير البيانات اللي يدخلها الفريق كل يوم هي نفسها اللي تجاوب أسئلة الإدارة.',q:'الموارد البشرية ما تحتاج بيانات أكثر. تحتاج فهماً أعمق، وقرارات أسرع.'},
   valH:'قيمنا',vals:[['compass','الوضوح','نعرض الأرقام بلغة الأعمال، ونشرح وش وراها.'],['shield','الثقة','ما نعرض رقم ما نعرف مصدره، ولا نخترع إجابة.'],['users','الإنسان أولاً','التقنية وسيلة لقرارات أعدل وتجربة أفضل للموظف.'],['layers','التكامل','منصة واحدة مترابطة بدل أدوات متفرقة.']]},
  ct:{eyb:'تواصل معنا',h:'خلّنا نتكلّم عن احتياج منشأتك',p:'عبّ النموذج وبيتواصل معك فريق HUMIQ.',f:{name:'الاسم',email:'البريد الإلكتروني',company:'اسم الشركة',phone:'رقم التواصل',type:'نوع الاستفسار',msg:'تفاصيل الرسالة',pick:'اختر نوع الاستفسار',cons:'أوافق على استخدام بياناتي للتواصل معي بخصوص هذا الطلب فقط.',send:'إرسال الطلب',sending:'جارٍ الإرسال…',req:'الحقول المعلّمة بـ * مطلوبة.'},
@@ -490,7 +490,7 @@ en:{
  price:{eyb:'Pricing',h:'Clear plans with fixed prices',p:'Choose the plan that fits your organization, and upgrade whenever you need.',m:'Monthly',y:'Annual',save:'Save',per:'/ month',billedY:'Billed annually',billedM:'Billed monthly',custom:'Custom',customSub:'Pricing tailored to you',cta:'Get started',ctaE:'Contact sales',hot:'Most popular',cmpH:'Compare plans',cmpF:'Feature',
   rows:[['Employee files & requests',[1,1,1,1]],['Approval workflows',[1,1,1,1]],['Hiring & onboarding',[0,1,1,1]],['Contracts & probation',[0,1,1,1]],['Saudization',[0,1,1,1]],['People Analytics',[0,1,1,1]],['Organizational Health',[0,1,1,1]],['Workforce Intelligence',[0,0,1,1]],['Predictive Intelligence',[0,0,1,1]],['Financial Impact',[0,0,1,1]],['Executive Insights',[0,0,1,1]],['Integrations with other systems',[0,0,0,1]]],
   faqH:'Frequently asked questions',faq:[['Is there a long-term contract?','You can choose monthly or annual billing. Annual billing gives you a discount on the monthly price.'],['Can I change plans later?','Yes. You can upgrade whenever your headcount grows or you need more intelligence modules.'],['Can I try the platform before subscribing?','Yes. A demo with a fictional company’s data is available from the "Explore the platform" button, and you can book a demo with our team.'],['Do prices include VAT?','No. Displayed prices exclude VAT.']]},
- about:{eyb:'About',h:'Building the intelligence-driven future of HR',p:'HUMIQ was born from a simple question: why does employee data exist, yet decisions still rely on guesswork?',v:['Vision','To be the reference platform for HR intelligence in the region, where every people decision is built on clear understanding and trusted data.'],m:['Mission','To empower HR teams and leadership to turn workforce data into practical insights and recommendations, through an integrated, easy, Arabic-first platform.'],
+ about:{eyb:'About',h:'Building the future of human capital on well-informed decisions',p:'HUMIQ was born from a simple question: why does employee data exist, yet decisions still rely on guesswork?',v:['Vision','To be the reference platform for HR intelligence in the region, where every people decision is built on clear understanding and trusted data.'],m:['Mission','To empower HR teams and leadership to turn workforce data into practical insights and recommendations, through an integrated, easy, Arabic-first platform.'],
   st:{h:'From operations to human capital',p1:'HR teams spend their time entering data and chasing requests, while leadership needs answers: why are people leaving? What does it cost? What should we do now?',p2:'We brought daily operations and analytics into one platform, so the data your team enters every day is the same data that answers leadership’s questions.',q:'HR doesn’t need more data. It needs deeper understanding and faster decisions.'},
   valH:'Our values',vals:[['compass','Clarity','We present numbers in business language and explain what’s behind them.'],['shield','Trust','We never show a number without a known source, and never make up an answer.'],['users','People first','Technology is a means to fairer decisions and a better employee experience.'],['layers','Integration','One connected platform instead of scattered tools.']]},
  ct:{eyb:'Contact us',h:'Let’s talk about your organization’s needs',p:'Fill in the form and the HUMIQ team will get back to you.',f:{name:'Name',email:'Email',company:'Company name',phone:'Phone number',type:'Inquiry type',msg:'Message details',pick:'Choose an inquiry type',cons:'I agree to my data being used only to contact me about this request.',send:'Send request',sending:'Sending…',req:'Fields marked * are required.'},
@@ -575,11 +575,11 @@ function pHome(){const t=T(),h=t.hero,hv=t.hv,MODS=t.sol.items.filter(s=>['peopl
   <div class="note">${h.n.map(x=>`<span>${ic('check',16)}${x}</span>`).join('')}</div></div>
   <div class="hv rv" aria-hidden="true"><div class="hv-card"><div class="hv-top"><b>${hv.t}</b><span class="hv-dots"><i></i><i></i><i></i></span></div>
    <div class="hv-k">${hv.k.map((k,i)=>`<div><small>${k[0]}</small><b>${k[1]}</b><em class="${i===1?'':''}">${k[2]}</em></div>`).join('')}</div>
-   <div class="hv-ch"><small>${hv.ch}</small><svg viewBox="0 0 320 120" style="direction:ltr"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38BDF8" stop-opacity=".45"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></linearGradient></defs>
+   <div class="hv-ch"><small>${hv.ch}</small><svg viewBox="0 0 320 120" style="direction:ltr"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#60A5FA" stop-opacity=".45"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></linearGradient></defs>
     ${[0,1,2,3].map(i=>`<line x1="10" x2="310" y1="${14+i*32}" y2="${14+i*32}" stroke="rgba(255,255,255,.08)"/>`).join('')}
     <path d="${path(prv)}" fill="none" stroke="#7B8DB8" stroke-width="2" stroke-dasharray="5 5"/>
-    <path d="${path(pts)} L${X(11)} 112 L${X(0)} 112Z" fill="url(#hg)"/><path d="${path(pts)}" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="${X(11)}" cy="${Y(45)}" r="5" fill="#fff" stroke="#38BDF8" stroke-width="3"/></svg></div></div>
+    <path d="${path(pts)} L${X(11)} 112 L${X(0)} 112Z" fill="url(#hg)"/><path d="${path(pts)}" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="${X(11)}" cy="${Y(45)}" r="5" fill="#fff" stroke="#60A5FA" stroke-width="3"/></svg></div></div>
    <div class="hv-float a"><span class="ic" style="background:#FDECEA;color:#B42318">${ic('flag',18)}</span><div><b>${hv.f1[0]}</b><small>${hv.f1[1]}</small></div></div>
    <div class="hv-float b"><span class="ic" style="background:#EAF1FE;color:#2563EB">${ic('bulb',18)}</span><div><b>${hv.f2[0]}</b><small>${hv.f2[1]}</small></div></div></div></div></section>
  <section class="stats"><div class="wrap">${t.stats.map(s=>`<div class="stat rv"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></section>
