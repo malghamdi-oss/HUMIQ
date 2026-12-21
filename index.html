@@ -3875,7 +3875,7 @@ const need=s=>{const d=NE.d;
  return null};
 const crumb='<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <a href="#affairs-files">ملفات الموظفين</a> ‹ <span>فتح ملف موظف</span></nav>';
 WF.PG.newemp=()=>{if(me.role!=='hr_admin')return crumb+'<div class="card"><b>فتح ملفات الموظفين للموارد البشرية بس.</b></div>';
- if(NE.done){const e=NE.done;return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">اكتملت كل الخطوات</p></div></div>${bar()}<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم فتح ملف ${escH(e.full_name_ar)}</h2><p class="muted">الرقم الوظيفي ${escH(e.employee_no||'—')} · ${escH(dName(e.department_id))}${e.section?' · '+escH(e.section):''}</p><div class="pfoot" style="justify-content:center">${NE.doneId?`<a class="btn p" href="#obx-${encodeURIComponent(NE.doneId)}" style="display:inline-flex;align-items:center;text-decoration:none">ابدأ إجراءات الانضمام ←</a>`:''}<a class="btn" href="#affairs-files" style="display:inline-flex;align-items:center;text-decoration:none">ملفات الموظفين</a><button type="button" class="btn" data-ne="again">فتح ملف موظف آخر</button></div></div>`}
+ if(NE.done){const e=NE.done;return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">اكتملت كل الخطوات</p></div></div>${bar()}<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم فتح ملف ${escH(e.full_name_ar)}</h2><p class="muted">الرقم الوظيفي ${escH(e.employee_no||'—')} · ${escH(dName(e.department_id))}${e.section?' · '+escH(e.section):''}</p><div class="pfoot" style="justify-content:center">${NE.doneId?`<a class="btn p" href="#obx-${encodeURIComponent(NE.doneId)}" style="display:inline-flex;align-items:center;text-decoration:none">✉ أرسل له رسالة «حياك الله» وابدأ الانضمام ←</a>`:''}<a class="btn" href="#affairs-files" style="display:inline-flex;align-items:center;text-decoration:none">ملفات الموظفين</a><button type="button" class="btn" data-ne="again">فتح ملف موظف آخر</button></div></div>`}
  return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">الخطوة ${NE.step+1} من ${ST.length}: ${ST[NE.step][0]}</p></div></div>${bar()}<form id="neF" class="card ne-f" novalidate>${body()}<div id="neMsg" class="amsg hide" role="alert"></div><div class="ne-nav">${NE.step<ST.length-1?'<button type="button" class="btn p" data-ne="next">التالي ←</button>':'<button type="button" class="btn p" data-ne="save">حفظ وفتح الملف ✓</button>'}${NE.step?'<button type="button" class="btn" data-ne="prev">→ السابق</button>':''}</div></form>`};
 const err=(k,t)=>{const m=document.getElementById('neMsg');if(m){m.textContent=t;m.classList.remove('hide')}const el=document.getElementById('ne_'+k);el&&el.focus()};
 const go=i=>{NE.step=i;NE.max=Math.max(NE.max,i);render()};
@@ -3990,17 +3990,17 @@ const link=()=>location.href.split('#')[0].split('?')[0];
 const itId=()=>{if(WF.P&&WF.P.it&&WF.P.it.employee_id)return WF.P.it.employee_id;const d=depts.find(x=>x.name_ar==='التقنية'),h=d&&WF.head(d.id);return h?h.id:null};
 const mailto=(to,sub,body)=>{const a=document.createElement('a');a.href='mailto:'+(to||'')+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 const wTpl=e=>{const m=e.manager_id&&WF.emp(e.manager_id),first=String(e.full_name_ar||'').split(' ')[0];
-  return`هلا والله ${first} 👋\n\nنوّرت ${cn()}! يسعدنا انضمامك لفريق ${WF.dn(e.department_id)}${e.section?' - '+e.section:''} بوظيفة ${e.job_title||''}.\n\nأول يوم لك: ${fdl(e.hire_date)}${m?'\nمديرك المباشر: '+m.full_name_ar:''}\n\nعشان تكمل إجراءات انضمامك، افتح حسابك في منصة HUMIQ من هذا الرابط:\n${link()}\n\nبعدها عبّي بياناتك، وارفع مستنداتك، ووقّع النماذج قبل أول يوم.\n\nإذا عندك أي سؤال، الموارد البشرية في خدمتك.\n\nمع التحية،\n${me1()}\n${cn()}`};
-const mTpl=e=>`وصلك ملف موظف جديد في فريقك: ${e.full_name_ar} (${e.job_title||'—'})، ويباشر ${fdl(e.hire_date)}. جهّز له مكانه وخطة أول أسبوع.`;
+  return`هلا والله ${first} 👋\n\nنوّرت ${cn()}! يسعدنا انضمامك لفريق ${WF.dn(e.department_id)}${e.section?' - '+e.section:''} بوظيفة ${e.job_title||''}.\n\nأول يوم لك: ${fdl(e.hire_date)}${m?'\nمديرك المباشر: '+m.full_name_ar:''}\n\nعشان تكمل إجراءات انضمامك، افتح حسابك في منصة HUMIQ من هذا الرابط:\n${WF.joinLink?WF.joinLink(e.id):link()}\n\nبعدها عبّي بياناتك، وارفع مستنداتك، ووقّع النماذج قبل أول يوم.\n\nإذا عندك أي سؤال، الموارد البشرية في خدمتك.\n\nمع التحية،\n${me1()}\n${cn()}`};
+WF.wTpl=wTpl;const mTpl=e=>`وصلك ملف موظف جديد في فريقك: ${e.full_name_ar} (${e.job_title||'—'})، ويباشر ${fdl(e.hire_date)}. جهّز له مكانه وخطة أول أسبوع.`;
 const xbar=(o)=>`<ol class="ne-bar" aria-label="مراحل الانضمام">${XS.map((s,i)=>{const c=o.done||i<o.step?'nd':i===o.step?'nc':'';const can=!o.done&&i<=o.max&&i!==o.step;return`<li class="${c}"${c==='nc'?' aria-current="step"':''}><button type="button" ${can?`data-x="go" data-i="${i}"`:'disabled'}><i>${c==='nd'?'✓':i+1}</i><b>${s[0]}</b><small>${c==='nd'?'تم ✓':c==='nc'?'الخطوة الحالية':s[1]}</small></button></li>`}).join('')}</ol>`;
 const tick=(ok,t,sub)=>`<div class="ox-r ${ok?'ok':''}"><i>${ok?'✓':'•'}</i><div><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
 const step=(e,o)=>{const id=escH(e.id),m=e.manager_id&&WF.emp(e.manager_id),it=itId()&&WF.emp(itId());
-  if(o.step===0){const to=o.wTo||(e.email?'work':'personal'),addr=to==='work'?e.email:e.personal_email;
+  if(o.step===0){const to=o.wTo||(e.personal_email?'personal':'work'),addr=to==='work'?e.email:e.personal_email;
     return`<h2>رسالة الترحيب</h2><p class="muted" style="margin:-8px 0 14px">اكتب ترحيب للموظف، يوصله على إيميله ومعه رابط يفتح منه حسابه ويكمل إجراءاته.</p>
-<div class="f2"><div><label class="fl" for="ox_to">يوصل على</label><select id="ox_to" class="fin"><option value="work"${to==='work'?' selected':''}${e.email?'':' disabled'}>إيميل العمل${e.email?' · '+escH(e.email):' (ما فيه)'}</option><option value="personal"${to==='personal'?' selected':''}${e.personal_email?'':' disabled'}>الإيميل الشخصي${e.personal_email?' · '+escH(e.personal_email):' (ما فيه)'}</option></select></div><div><label class="fl" for="ox_sub">عنوان الرسالة</label><input id="ox_sub" class="fin" value="${escH(o.wSub||('حياك الله في '+cn()+' 🎉'))}"></div></div>
+<div class="f2"><div><label class="fl" for="ox_to">يوصل على</label><select id="ox_to" class="fin"><option value="personal"${to==='personal'?' selected':''}${e.personal_email?'':' disabled'}>الإيميل الشخصي${e.personal_email?' · '+escH(e.personal_email):' (ما فيه)'}</option><option value="work"${to==='work'?' selected':''}${e.email?'':' disabled'}>إيميل العمل${e.email?' · '+escH(e.email):' (ما فيه)'}</option></select></div><div><label class="fl" for="ox_sub">عنوان الرسالة</label><input id="ox_sub" class="fin" value="${escH(o.wSub||('حياك الله في '+cn()+' 🎉'))}"></div></div>
 <label class="fl" for="ox_msg" style="margin-top:16px">نص الترحيب</label><textarea id="ox_msg" class="fin ox-ta" rows="14">${escH(o.wMsg||wTpl(e))}</textarea>
 ${o.w?`<p class="ne-cts ok">✓ أرسلت الترحيب ${WF.ft(o.w.at)} على ${escH(o.w.to||'')}</p>`:''}${addr?'':'<p class="ne-cts bad">ما فيه إيميل للموظف. أضفه من ملف الموظف أول.</p>'}
-<div class="ne-nav"><button type="button" class="btn p" data-x="welcome"${addr?'':' disabled'}>✉ إرسال الترحيب</button><button type="button" class="btn" data-x="next">${o.w?'التالي ←':'تخطّي ←'}</button></div>`}
+<div class="wl-link"><b>🔗 رابط الموظف</b><small>الموظف يفتح هذا الرابط من إيميله، ويدخل على صفحة «حياك الله» يكمّل فيها بياناته وبنكه ومستنداته ويوقّع.</small><code dir="ltr">${escH(WF.joinLink?WF.joinLink(e.id):'')}</code><a class="btn" href="${escH(WF.joinLink?WF.joinLink(e.id):'#')}" style="display:inline-flex;align-items:center;text-decoration:none;align-self:flex-start">👀 جرّب كأنك الموظف</a></div><div class="ne-nav"><button type="button" class="btn p" data-x="welcome"${addr?'':' disabled'}>✉ إرسال الترحيب</button><button type="button" class="btn" data-x="next">${o.w?'التالي ←':'تخطّي ←'}</button></div>`}
   if(o.step===1)return`<h2>إشعار المدير المباشر</h2>${m?`<div class="ox-who"><span class="av2">${escH(ini(m.full_name_ar))}</span><div><b>${escH(m.full_name_ar)}</b><small>${escH(m.job_title||'')}${m.email?' · '+escH(m.email):''}</small></div></div>
 <label class="fl" for="ox_mn">نص الإشعار</label><textarea id="ox_mn" class="fin ox-ta" rows="4">${escH(o.mMsg||mTpl(e))}</textarea>
 ${o.m?`<p class="ne-cts ok">✓ وصل الإشعار للمدير ${WF.ft(o.m.at)}</p>`:''}
@@ -4014,7 +4014,7 @@ ${o.it?`<p class="ne-cts ok">✓ أرسلت الطلب لتقنية المعلو
   return`<h2>المتابعة</h2><p class="muted" style="margin:-8px 0 14px">علّم على اللي خلص. لما يخلص كل شي، اضغط إنهاء.</p>
 <div class="ox-list">${tick(!!o.w,'رسالة الترحيب',o.w?'أُرسلت '+WF.ft(o.w.at):'ما أُرسلت')}${tick(!!o.m,'إشعار المدير المباشر',o.m?'وصل '+WF.ft(o.m.at):m?'ما أُرسل':'ما له مدير مباشر')}${tick(!!o.it,'طلب تقنية المعلومات',o.it?'أُرسل '+WF.ft(o.it.at):'ما أُرسل')}</div>
 ${items.length?`<h3 class="ox-h3">تجهيزات تقنية المعلومات</h3><div class="ox-ck">${items.map(([k,t])=>`<label class="ox-c"><input type="checkbox" data-xdone="${k}"${o.doneIt[k]?' checked':''}><span>${t}</span></label>`).join('')}</div>`:''}
-<h3 class="ox-h3">الموظف</h3><div class="ox-ck"><label class="ox-c"><input type="checkbox" data-xemp="1"${o.empDone?' checked':''}><span>فتح حسابه وكمّل بياناته ومستنداته</span></label></div>
+<h3 class="ox-h3">الموظف</h3><div class="ox-ck"><label class="ox-c"><input type="checkbox" data-xemp="1"${o.empDone?' checked':''}><span>فتح حسابه وكمّل بياناته ومستنداته${o.self&&o.self.done?' · كمّلها '+WF.ft(o.self.done):''}</span></label></div>
 ${o.done?`<p class="ne-cts ok">✓ اكتملت إجراءات الانضمام ${WF.ft(o.done)}</p>`:''}
 <div class="ne-nav">${o.done?'':'<button type="button" class="btn p" data-x="finish">إنهاء إجراءات الانضمام ✓</button>'}<a class="btn" href="#onb" data-x="list" style="display:inline-flex;align-items:center;text-decoration:none">كل إجراءات الانضمام</a><button type="button" class="btn" data-x="prev">→ السابق</button></div>`};
 WF.PG.obx=()=>{const id=decodeURIComponent(location.hash.slice(1).split('-').slice(1).join('-')),e=WF.emp(id);
@@ -4044,7 +4044,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
   if(k==='go')return go(o,Number(b.dataset.i));
   if(k==='prev')return go(o,Math.max(0,o.step-1));
   if(k==='next')return go(o,Math.min(XS.length-1,o.step+1));
-  if(k==='welcome'){const to=(o.wTo||(em.email?'work':'personal'))==='work'?em.email:em.personal_email;if(!to)return toast('ما فيه إيميل للموظف');const sub=o.wSub||('حياك الله في '+cn()+' 🎉'),msg=o.wMsg||wTpl(em);
+  if(k==='welcome'){const to=(o.wTo||(em.personal_email?'personal':'work'))==='work'?em.email:em.personal_email;if(!to)return toast('ما فيه إيميل للموظف');const sub=o.wSub||('حياك الله في '+cn()+' 🎉'),msg=o.wMsg||wTpl(em);
     mailto(to,sub,msg);o.w={at:WF.now(),to};WF.note(em.id,'رسالة ترحيب: '+sub,{id:'obx'+em.id});save();toast('فتحنا برنامج الإيميل برسالة الترحيب. اضغط إرسال فيه');return go(o,1)}
   if(k==='mgr'||k==='mgrmail'){const m=em.manager_id&&WF.emp(em.manager_id);if(!m)return;const msg=o.mMsg||mTpl(em);if(!o.m){WF.note(m.id,msg,{id:'obx'+em.id});o.m={at:WF.now()}}
     if(k==='mgrmail'&&m.email)mailto(m.email,'موظف جديد في فريقك: '+em.full_name_ar,msg);save();toast(k==='mgrmail'?'وصل الإشعار في النظام، وفتحنا الإيميل':'وصل الإشعار للمدير في النظام');return go(o,2)}
@@ -4052,6 +4052,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
     WF.note(itx,'طلب تجهيز موظف جديد: '+em.full_name_ar+' ('+(em.job_title||'')+') يباشر '+fdl(em.hire_date)+' · المطلوب: '+items.join('، ')+(o.itNote?' · ملاحظة: '+o.itNote:''),{id:'obx'+em.id});o.it={at:WF.now(),items};save();toast('وصل الطلب لتقنية المعلومات');return go(o,3)}
   if(k==='finish'){o.done=WF.now();save();if(em.manager_id)WF.note(em.manager_id,'اكتملت إجراءات انضمام '+em.full_name_ar,{id:'obx'+em.id});toast('اكتملت إجراءات انضمام '+em.full_name_ar);render();return}});
 addEventListener('hashchange',()=>{try{closeP()}catch(_){}});
+{const f=document.querySelector('#tabs a[data-k="affairs-files"]');if(f&&!document.querySelector('#tabs a[data-k="onb-af"]')){f.insertAdjacentHTML('afterend','<a class="sl" href="#onb" data-k="onb-af">العروض الوظيفية والانضمام</a><a class="sl" href="#onb" data-k="obx-af" data-obxtab="1">إجراءات الانضمام</a>')}
+ const t=document.querySelector('#tabs a[href="#talent-onboarding"]');if(t){t.setAttribute('href','#onb');t.dataset.obxtab='1';t.textContent='إجراءات الانضمام'}
+ document.getElementById('tabs').addEventListener('click',e=>{const a=e.target.closest('a[href="#onb"]');if(!a||typeof OF_TAB!=='function')return;OF_TAB(a.dataset.obxtab?'obx':'new');if(location.hash==='#onb')render()});}
 document.head.insertAdjacentHTML('beforeend',`<style id="ox-style">
 .ox-emp{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:14px;background:#fff;border:1px solid #E3EAF6;border-radius:18px;box-shadow:0 4px 18px rgba(30,58,138,.05)}
 .ox-emp img,.ox-emp>span{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#EAF1FE;color:#2563EB;font-weight:700;font-size:18px}
@@ -4066,8 +4069,70 @@ document.head.insertAdjacentHTML('beforeend',`<style id="ox-style">
 .ox-r i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#E2E8F0;color:#64748B}
 .ox-r.ok i{background:#16A34A;color:#fff}.ox-r b{display:block;font-size:14.5px}.ox-r small{color:#5B6B85;font-size:12.5px}
 .ox-h3{font-size:15px;margin:20px 0 10px}
+.wl-link{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:14px;border-radius:14px;background:#F8FAFE;border:1px dashed #BFD4FB}.wl-link small{color:#5B6B85}.wl-link code{font-size:12.5px;background:#fff;border:1px solid #E3EAF6;border-radius:8px;padding:6px 10px;overflow:auto;white-space:nowrap}
 .ox-start{display:flex;gap:10px;flex-wrap:wrap}.ox-start select{flex:1;min-width:220px}
 .ne-nav{flex-wrap:wrap}
+</style>`);
+}
+
+/* ===== الموظف الجديد يفتح رابط الترحيب ويكمل إجراءاته بنفسه ===== */
+{
+const X=WF.OBX,KEY='humiq-obx',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(X))}catch(_){}};
+const fdl=d=>d?new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(pD(d)):'—';
+const WS=[['بياناتي','التواصل والطوارئ'],['البنك','الآيبان'],['المستندات','الهوية والمؤهل والصورة'],['التوقيع','النماذج والإقرار']];
+const DOCS=[['id','صورة الهوية أو الإقامة'],['edu','آخر مؤهل دراسي'],['cv','السيرة الذاتية']];
+WF.joinLink=id=>location.href.split('#')[0].split('?')[0]+'?join='+encodeURIComponent(id)+'#welcome';
+const J=new URLSearchParams(location.search).get('join');
+if(J){let n=0;const tm=setInterval(()=>{n++;if(n>80){clearInterval(tm);return}if(typeof ready==='undefined'||!ready||!WF.P)return;const e=WF.emp(J);clearInterval(tm);if(!e)return;
+  setTimeout(()=>{WF.P['j'+J]={role:'employee',employee_id:J,full_name:e.full_name_ar,lbl:'موظف جديد'};WF.setAs('j'+J);try{history.replaceState(null,'',location.pathname+'#welcome')}catch(_){}location.hash='#welcome';render()},700)},250)}
+const pic=(file,cb)=>{if(!/^image\//.test(file.type))return toast('اختر ملف صورة');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);cb(c.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(file)};
+const S=id=>{const o=X[id]||(X[id]={step:0,max:0,at:WF.now(),items:{},doneIt:{}});if(!o.self){const e=WF.emp(id)||{};o.self={step:0,max:0,d:{phone:e.phone||'',personal_email:e.personal_email||'',iban:e.iban||''},docs:{},done:null}}return o.self};
+const wi=(s,k,lab,t,x,req)=>`<div><label class="fl" for="wl_${k}">${lab}${req?' <b class="ne-rq">*</b>':''}</label><input id="wl_${k}" name="${k}" class="fin" type="${t||'text'}" value="${escH(s.d[k]??'')}" ${x||''}></div>`;
+const wbar=s=>`<ol class="ne-bar" aria-label="مراحل إكمال بياناتك">${WS.map((x,i)=>{const c=s.done||i<s.step?'nd':i===s.step?'nc':'';const can=!s.done&&i<=s.max&&i!==s.step;return`<li class="${c}"${c==='nc'?' aria-current="step"':''}><button type="button" ${can?`data-wl="go" data-i="${i}"`:'disabled'}><i>${c==='nd'?'✓':i+1}</i><b>${x[0]}</b><small>${c==='nd'?'تم ✓':c==='nc'?'الخطوة الحالية':x[1]}</small></button></li>`}).join('')}</ol>`;
+const wbody=(e,s)=>{const st=s.step;
+  if(st===0)return`<h2>بياناتي</h2><div class="f2">${wi(s,'phone','رقم الجوال','tel','dir="ltr" placeholder="05xxxxxxxx"',1)}${wi(s,'personal_email','الإيميل الشخصي','email','dir="ltr"',1)}${wi(s,'city','المدينة','text','',1)}${wi(s,'address','العنوان (الحي والشارع)','text')}<div><label class="fl" for="wl_marital">الحالة الاجتماعية</label><select id="wl_marital" name="marital" class="fin">${['','أعزب','متزوج','أخرى'].map(v=>`<option${(s.d.marital||'')===v?' selected':''}>${v||'—'}</option>`).join('')}</select></div>${wi(s,'emg_name','اسم شخص للطوارئ','text','',1)}${wi(s,'emg_phone','جوال الطوارئ','tel','dir="ltr"',1)}${wi(s,'emg_rel','صلة القرابة','text')}</div>`;
+  if(st===1)return`<h2>البنك</h2><p class="muted" style="margin:-8px 0 14px">راتبك بيتحول على هذا الحساب. اكتب الآيبان، ويطلع لك اسم البنك تلقائياً.</p><div class="f2">${wi(s,'iban','رقم الآيبان (IBAN)','text','dir="ltr" maxlength="34" placeholder="SA00 0000 0000 0000 0000 0000"',1)}${wi(s,'acct_name','اسم صاحب الحساب','text','',1)}${wi(s,'bank','البنك','text','readonly')}${wi(s,'swift','رمز السويفت','text','dir="ltr" readonly')}${WF.ibanBox(s.d.iban)}</div>`;
+  if(st===2)return`<h2>المستندات</h2><p class="muted" style="margin:-8px 0 14px">ارفع مستنداتك، وصورتك الشخصية تطلع في ملفك.</p><div class="ne-ph"><label class="ne-pic" for="wl_photo">${e.photo||s.d.photo?`<img src="${escH(s.d.photo||e.photo)}" alt="صورتك">`:'<span><small>صورتك</small></span>'}</label><div><b>صورتك الشخصية</b><input id="wl_photo" type="file" accept="image/*" class="ne-file"><div class="ne-phb" style="margin-top:8px"><label for="wl_photo" class="btn">${s.d.photo?'تغيير الصورة':'رفع صورة'}</label></div></div></div>
+<div class="wl-docs">${DOCS.map(([k,t])=>`<div class="wl-doc${s.docs[k]?' ok':''}"><span>${s.docs[k]?'✓':'📄'}</span><div><b>${t}${k!=='cv'?' <b class="ne-rq">*</b>':''}</b><small>${s.docs[k]?escH(s.docs[k]):'PDF أو صورة'}</small></div><input id="wl_d_${k}" type="file" accept=".pdf,image/*" class="ne-file" data-wldoc="${k}"><label for="wl_d_${k}" class="btn">${s.docs[k]?'تغيير':'رفع'}</label></div>`).join('')}</div>`;
+  return`<h2>التوقيع</h2><p class="muted" style="margin:-8px 0 14px">اقرأ كل نموذج وأشّر عليه، وبعدها اكتب اسمك للتوقيع.</p>${(WF.OBF||[]).map(([k,t,x])=>`<label class="wl-f"><input type="checkbox" data-wlf="${k}"${s.d['f_'+k]?' checked':''}><div><b>${t}</b><small>${x}</small></div></label>`).join('')}<div class="f2" style="margin-top:12px">${wi(s,'sig','التوقيع: اكتب اسمك الكامل','text','autocomplete="off"',1)}</div>`};
+const wneed=s=>{const d=s.d;
+  if(s.step===0){if(!/^05\d{8}$/.test(String(d.phone||'').replace(/\s/g,'')))return['phone','رقم الجوال يبدأ بـ 05 وفيه 10 أرقام'];if(!/^\S+@\S+\.\S+$/.test(d.personal_email||''))return['personal_email','اكتب إيميلك الشخصي صحيح'];if(!d.city)return['city','اكتب مدينتك'];if(!d.emg_name)return['emg_name','اكتب اسم شخص للطوارئ'];if(!/^0?5\d{8}$/.test(String(d.emg_phone||'').replace(/\s/g,'')))return['emg_phone','اكتب جوال الطوارئ صحيح']}
+  if(s.step===1){if(!WF.ibanOk(d.iban))return['iban','رقم الآيبان غير صحيح'];if(!d.acct_name)return['acct_name','اكتب اسم صاحب الحساب']}
+  if(s.step===2){if(!s.docs.id)return['','ارفع صورة الهوية أو الإقامة'];if(!s.docs.edu)return['','ارفع آخر مؤهل دراسي']}
+  if(s.step===3){if((WF.OBF||[]).some(([k])=>!d['f_'+k]))return['','لازم توافق على كل النماذج'];if(!d.sig)return['sig','اكتب اسمك الكامل للتوقيع']}
+  return null};
+WF.PG.welcome=()=>{const id=me.employee_id,e=id&&WF.emp(id);
+  if(!e)return`<div class="card"><h2>رابط الترحيب</h2><p class="muted">هذي الصفحة يفتحها الموظف الجديد من رابط الترحيب اللي يوصله على إيميله.</p></div>`;
+  const o=X[id]||{},s=S(id),first=String(e.full_name_ar||'').split(' ')[0],m=e.manager_id&&WF.emp(e.manager_id),msg=o.wMsg||(WF.wTpl?WF.wTpl(e):'');save();
+  const hero=`<section class="wl-hero"><div><small>${escH((typeof co!=='undefined'&&co&&co.name_ar)||'')}</small><h1>حياك الله، ${escH(first)} 🎉</h1><p>${escH(e.job_title||'')} · ${escH(WF.dn(e.department_id))} · أول يوم لك ${fdl(e.hire_date)}${m?' · مديرك: '+escH(m.full_name_ar):''}</p></div></section>`;
+  const note=msg?`<details class="card wl-msg"${s.step||s.done?'':' open'}><summary>💌 رسالة الترحيب من الموارد البشرية</summary><p>${escH(msg).replace(/\n/g,'<br>')}</p></details>`:'';
+  if(s.done)return hero+note+`<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم، كمّلت إجراءات انضمامك 👏</h2><p class="muted">وصل للموارد البشرية ومديرك إنك خلصت. نشوفك ${fdl(e.hire_date)}!</p><div class="pfoot" style="justify-content:center"><a class="btn p" href="#home" style="display:inline-flex;align-items:center;text-decoration:none">بوابتي</a></div></div>`;
+  return hero+note+wbar(s)+`<form id="wlF" class="card ne-f" novalidate>${wbody(e,s)}<div id="wlMsg" class="amsg hide" role="alert"></div><div class="ne-nav">${s.step<WS.length-1?'<button type="button" class="btn p" data-wl="next">التالي ←</button>':'<button type="button" class="btn p" data-wl="finish">توقيع وإرسال ✓</button>'}${s.step?'<button type="button" class="btn" data-wl="prev">→ السابق</button>':''}</div></form>`};
+const werr=(k,t)=>{const m=document.getElementById('wlMsg');if(m){m.textContent='⚠️ '+t;m.classList.remove('hide')}toast(t);const el=k&&document.getElementById('wl_'+k);if(el){el.classList.add('wl-bad');el.focus();el.addEventListener('input',()=>el.classList.remove('wl-bad'),{once:true})}};
+document.addEventListener('input',e=>{const t=e.target;if(!(t.closest&&t.closest('#wlF'))||!t.name||!me.employee_id)return;const s=S(me.employee_id);s.d[t.name]=t.value.trim();if(t.name==='iban')WF.ibanFill(t.closest('form'),t.value,'wl_',s.d);save()});
+document.addEventListener('change',e=>{const t=e.target;if(!(t.closest&&t.closest('#wlF'))||!me.employee_id)return;const s=S(me.employee_id);
+  if(t.id==='wl_photo'&&t.files&&t.files[0]){pic(t.files[0],u=>{s.d.photo=u;save();render()});return}
+  if(t.dataset.wldoc&&t.files&&t.files[0]){s.docs[t.dataset.wldoc]=t.files[0].name;save();render();return}
+  if(t.dataset.wlf){s.d['f_'+t.dataset.wlf]=t.checked;save();return}
+  if(t.name){s.d[t.name]=t.value.trim();save()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-wl]');if(!b||!me.employee_id)return;const id=me.employee_id,s=S(id),k=b.dataset.wl;
+  if(k==='go'){s.step=Number(b.dataset.i);save();return render()}
+  if(k==='prev'){s.step=Math.max(0,s.step-1);save();return render()}
+  if(k==='next'){const n=wneed(s);if(n)return werr(...n);s.step++;s.max=Math.max(s.max,s.step);save();return render()}
+  if(k==='finish'){for(let i=0;i<4;i++){const c={...s,step:i},n=wneed(c);if(n){s.step=i;render();setTimeout(()=>werr(...n),0);return}}b.disabled=true;const d=s.d,em=WF.emp(id);
+    const up={phone:String(d.phone).replace(/\s/g,''),personal_email:d.personal_email,city:d.city,address:d.address||null,marital:d.marital||null,emg_name:d.emg_name,emg_phone:d.emg_phone,emg_rel:d.emg_rel||null,iban:WF.ibanClean(d.iban),bank:d.bank||null,swift:d.swift||null,acct_name:d.acct_name,docs:{...s.docs},signed:{at:WF.now(),sig:d.sig}};if(d.photo)up.photo=d.photo;
+    await sb.from('employees').update(up).eq('id',id);s.done=WF.now();const o=X[id];if(o){o.empDone=true}save();
+    WF.note('hr',(em?em.full_name_ar:'الموظف الجديد')+' كمّل بياناته ومستنداته ووقّع النماذج',{id:'obx'+id});if(em&&em.manager_id)WF.note(em.manager_id,em.full_name_ar+' كمّل إجراءات انضمامه',{id:'obx'+id});
+    toast('تم إرسال بياناتك 👏');await refresh()}});
+document.head.insertAdjacentHTML('beforeend',`<style id="wl-style">
+.wl-hero{border-radius:22px;padding:30px 30px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#1E3A8A 0%,#2563EB 65%,#60A5FA 115%);box-shadow:0 12px 36px rgba(30,64,175,.22)}
+html body:not(#z) .wl-hero h1{color:#fff!important;font-size:32px;margin:6px 0}.wl-hero small{color:#DBE7FF}.wl-hero p{margin:0;color:#E6EEFF}
+.wl-msg{margin-bottom:16px}.wl-msg summary{cursor:pointer;font-weight:700;font-size:16px}.wl-msg p{margin:12px 0 0;line-height:2;color:#334155}
+.wl-docs{display:grid;gap:10px}
+html body:not(#z) .fin.wl-bad{border-color:#E0564D!important;background:#FFF5F5!important;box-shadow:0 0 0 3px rgba(224,86,77,.15)}
+.wl-doc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #E3EAF6;border-radius:14px;background:#fff}.wl-doc>span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#EAF1FE;font-size:18px}.wl-doc>div{flex:1}.wl-doc b{display:block}.wl-doc small{color:#5B6B85}.wl-doc .btn{display:inline-flex;align-items:center;cursor:pointer;height:38px}
+.wl-doc.ok{border-color:#86D3A3;background:#F0FBF4}.wl-doc.ok>span{background:#16A34A;color:#fff}
+.wl-f{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #E3EAF6;border-radius:14px;margin-bottom:10px;cursor:pointer;background:#fff}.wl-f input{width:20px;height:20px;margin-top:3px;flex:none}.wl-f b{display:block}.wl-f small{color:#5B6B85;line-height:1.8}.wl-f:has(input:checked){border-color:#93B4F0;background:#EEF4FF}
 </style>`);
 }
 
@@ -4295,7 +4360,7 @@ if(document.body)aiMount();else addEventListener('DOMContentLoaded',aiMount);
    أي صفحة غيرها تتحوّل تلقائياً للبوابة، وما تنكتب في الصفحة أصلاً. */
 {
 const isEmp=()=>!!me&&me.role==='employee';
-const OK=h=>{const g=(h||'home').split('-')[0];return['home','myfile','myreq','svc','onb'].includes(g)||h==='affairs-return'};
+const OK=h=>{const g=(h||'home').split('-')[0];return['home','myfile','myreq','svc','onb','welcome'].includes(g)||h==='affairs-return'};
 const curH=()=>location.hash.slice(1)||'home';
 const ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
 const syncMode=()=>{const on=isEmp();document.body.classList.toggle('empm',on);const a=document.querySelector('#tabs a[href="#home"]');if(a&&a.lastChild&&a.lastChild.nodeType===3)a.lastChild.textContent=on?'الرئيسية':'لوحة القيادة'};
