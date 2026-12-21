@@ -4443,14 +4443,10 @@ P.home=()=>{if(!me||(me.role!=='hr_admin'&&me.role!=='gm'))return prevD2();
   return`<div class="d2 ex exh">${top}
 <header class="ex-hd"><div><span class="ex-eb">Integrated HR + Intelligence</span><h1>${gr}، ${first} 👋</h1><p>${escH(dn)} · ${escH(HX.rangeLbl())}</p></div>${EX.filters()}</header>
 <div class="ex-brief" role="status"><span class="ex-bi">${svg(IC.bulb,20)}</span><p><b>الخلاصة:</b> ${X.length?`عندك <b>${Math.min(3,X.length)}</b> ${Math.min(3,X.length)>1?'قضايا':'قضية'} تحتاج قرارك، أهمها: ${escH(X[0].ti)}.`:'ما فيه قضايا تحتاج قرارك اليوم.'} ${risks?`و<b>${risks}</b> ${risks===1?'خطر':'مخاطر'} و<b>${opps}</b> ${opps===1?'فرصة':'فرص'} مرصودة.`:''}</p></div>
-<div class="ex-sh"><h2>وضعنا</h2>${stamp('HR Core')}</div>
+<div class="ex-sh ex-sh0">${stamp('HR Core')}</div>
 <div class="ex-ks ex-k4">${K4.map(kCard).join('')}</div>
-<section class="ex-c ex-dec" id="ex-si"><div class="ex-ch"><h2>${svg(IC.bulb,19)} يحتاج قرارك</h2><a class="ex-ln" href="#intelligence">كل الرؤى والتنبيهات (${X.length+rest}) ←</a></div>
-<div class="ex-dl">${X.slice(0,3).map(x=>`<details class="ex-dc s-${x.sev}"><summary><span class="ex-sev s-${x.sev}">${SEV[x.sev][0]}</span><b>${escH(x.ti)}</b>${x.iv?`<span class="ex-div"><b class="num">${sar(x.iv)}</b><small>${escH(x.ivl)}</small></span>`:'<span class="ex-div"></span>'}<span class="ex-dch" aria-hidden="true">${svg('<path d="m6 9 6 6 6-6"/>',18)}</span></summary>
-<dl><div><dt>المشكلة</dt><dd>${escH(x.pr)}</dd></div><div><dt>الأسباب</dt><dd><ul>${x.ca.map(c=>`<li>${escH(c)}</li>`).join('')}</ul></dd></div><div><dt>الأثر</dt><dd>${escH(x.im)}</dd></div><div class="rc"><dt>التوصية</dt><dd>${escH(x.rc)}</dd></div></dl>
-<footer><span>المسؤول: <b>${escH(x.ow)}</b></span><span>المدى: <b>${escH(x.hz)}</b></span><span>الثقة: <b>${escH(x.cf)}</b></span><a class="btn p" href="${x.link}">اتخذ القرار ←</a></footer></details>`).join('')}
-${hiA.slice(0,Math.max(0,3-X.slice(0,3).length)).map(a=>`<a class="ex-dc ex-da s-h" href="${a.link}"><span class="ex-sev s-h">تنبيه</span><b>${escH(a.ti)}</b><span class="ex-div"><small>${escH(a.d)}</small></span><span class="ex-dch">←</span></a>`).join('')}
-${!X.length&&!hiA.length?'<p class="muted">ما فيه شي يحتاج قرارك اليوم 👌</p>':''}</div><div class="ex-cf">${stamp('HR Core · التوطين · الرواتب')}<span class="ex-up">الأثر المالي تقديري · اضغط البطاقة للتفاصيل</span></div></section>
+<div class="ex-r2 ex-dist">${card('توزيع الموظفين على الإدارات',IC.target,`${seg('exd',EXD,DM)}${deptBars(D,EXD)}`,'الموظفون · الإدارات · آخر 12 شهر')}
+${wc?`<section class="d2-dark ex-wc">${wc}</section>`:''}</div>
 <div class="ex-r2">${card('الاتجاهات والمقارنة التاريخية',IC.chart,`${seg('exm',EXM,MET)}<div class="ex-lg"><span><i class="c"></i>آخر 12 شهر</span><span><i class="p"></i>نفس الأشهر السنة الماضية</span></div>${lineChart(cur,prv,lb,M[2],M[3])}
   ${TR.length?`<div class="ex-tr">${TR.slice(0,2).map(t=>`<div class="${t[2]==null?'':t[2]?'g':'b'}"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}</div>`:''}`,srcN(KD(EXM).src))}
   ${qa}</div>
@@ -4598,6 +4594,12 @@ html body:not(#z) :is(.ex,.ex-c) li::before{display:none!important}
 html body:not(#z) .ex .ex-brief a,html body:not(#z) .ex .ex-brief a:visited{color:#fff!important}
 
 .exh{gap:18px}
+.ex-sh0{justify-content:flex-end}
+html body:not(#z) .ex .ex-wc h2{color:#fff!important;font-size:18px;margin:0 0 14px}
+html body:not(#z) .ex .ex-wc li{color:#DCE6FF!important}
+html body:not(#z) .ex .ex-wc li b{color:#fff!important}
+.ex-dist .ex-wc .d2-wcb{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;min-height:260px}
+.ex-dist .ex-wc{border-radius:20px;padding:22px}
 .ex-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ex-dl{display:flex;flex-direction:column;gap:10px}
 .ex-dc{border:1px solid var(--ln);border-radius:14px;background:#FCFDFF;border-inline-start:4px solid #94A3B8;text-decoration:none;color:inherit}
