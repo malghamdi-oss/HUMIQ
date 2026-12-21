@@ -981,7 +981,7 @@ ${ENG.map(e=>`<div class="epanel${e[0]===engTab?'':' hide'}" data-eng="${e[0]}" 
 
 employees(){const deps=['الكل',...new Set(E.map(x=>x.d))];const list=E.filter(x=>dep==='الكل'||x.d===dep);
 return `<div class="head"><div><h1>ملفات الموظفين</h1><p class="sub">${act().length} على رأس العمل · ${E.length} إجمالي</p></div><div class="filters"><input id="eq" class="fsearch" type="search" placeholder="ابحث بالاسم أو المسمى" aria-label="بحث" value="${escH(q)}"><label for="dep" class="muted" style="align-self:center">المهنة</label><select id="dep">${deps.map(d=>`<option ${d===dep?'selected':''}>${escH(d)}</option>`).join('')}</select><button class="btn p" data-act="addEmp">+ موظف جديد</button><button class="btn" data-act="import">استيراد Excel</button></div></div>
-<div class="card">${list.length?`<div class="scroll"><table class="stack"><thead><tr><th>الموظف</th><th>المسمى</th><th>المهنة</th><th>الجنسية</th><th>تاريخ الانضمام</th><th>الحالة</th></tr></thead><tbody>${list.map(x=>`<tr class="click${q&&!(x.n+' '+x.t).includes(q)?' hide':''}" data-id="${escH(x.id)}" tabindex="0"><td><div style="display:flex;align-items:center;gap:10px"><span class="av2">${escH(ini(x.n))}</span><b>${escH(x.n)}</b></div></td><td>${escH(x.t)}</td><td>${escH(x.d)}</td><td>${escH(x.s)}</td><td class="num">${escH(x.j)}</td><td>${pill(escH(x.st),stC[x.st]||'')}</td></tr>`).join('')}</tbody></table></div>`:`<div style="text-align:center;padding:30px"><b style="font-size:18px">ما فيه موظفين للحين</b><p class="muted">أضف أول موظف أو ارفع ملف Excel.</p></div>`}</div>`},
+<div class="card">${list.length?`<div class="scroll"><table class="stack"><thead><tr><th>الموظف</th><th>المسمى</th><th>الإدارة / القسم</th><th>الجنسية</th><th>تاريخ الانضمام</th><th>الحالة</th></tr></thead><tbody>${list.map(x=>`<tr class="click${q&&!(x.n+' '+x.t).includes(q)?' hide':''}" data-id="${escH(x.id)}" tabindex="0"><td><div style="display:flex;align-items:center;gap:10px">${x.raw&&x.raw.photo?`<img class="av2 avp" src="${escH(x.raw.photo)}" alt="">`:`<span class="av2">${escH(ini(x.n))}</span>`}<b>${escH(x.n)}</b></div></td><td>${escH(x.t)}</td><td>${escH(WF.dn(x.raw&&x.raw.department_id))}${x.raw&&x.raw.section?`<small class="muted" style="display:block">${escH(x.raw.section)}</small>`:''}</td><td>${escH(x.s)}</td><td class="num">${escH(x.j)}</td><td>${pill(escH(x.st),stC[x.st]||'')}</td></tr>`).join('')}</tbody></table></div>`:`<div style="text-align:center;padding:30px"><b style="font-size:18px">ما فيه موظفين للحين</b><p class="muted">أضف أول موظف أو ارفع ملف Excel.</p></div>`}</div>`},
 
 leaves(){const F=[['p','معلّقة'],['a','معتمدة'],['r','مرفوضة'],['all','الكل']];const list=L.map((x,i)=>[x,i]).filter(([x])=>lf==='all'||x.st===lf);
 const avg=bal.length?(bal.reduce((s,b)=>s+(b.accrued-b.taken),0)/bal.length).toFixed(1):'—';
@@ -2187,7 +2187,7 @@ function empForm(e){const isNew=!e;e=e||{nationality:'سعودي',status:'على
   const groups=[...new Set(rules.map(r=>r.occupation_group))];
   const I=(id,n,v,t,x)=>`<input id="${id}" name="${n}" class="fin" type="${t||'text'}" value="${escH(v??'')}" ${x||''}>`;
   return`<h2 style="margin:0;font-size:22px">${isNew?'موظف جديد':escH(e.full_name_ar)}</h2>${isNew?'':pill(escH(e.status),stC[e.status]||'')}
-  <form id="fEmp" data-id="${isNew?'':escH(e.id)}" novalidate><div class="f2">
+  <form id="fEmp" data-id="${isNew?'':escH(e.id)}" novalidate><div class="ne-ph ne-ph2"><label class="ne-pic" for="ePh">${e.photo?`<img src="${escH(e.photo)}" alt="صورة الموظف">`:`<span><small>صورة</small></span>`}</label><div><b>صورة الموظف</b><input id="ePh" type="file" accept="image/*" class="ne-file"><input type="hidden" name="photo" value="${escH(e.photo||'')}"><div class="ne-phb" style="margin-top:8px"><label for="ePh" class="btn">${e.photo?'تغيير الصورة':'رفع صورة'}</label></div></div></div><div class="f2">
   ${fld('e1','الاسم بالعربي *',I('e1','full_name_ar',e.full_name_ar))}${fld('e2','الاسم بالإنجليزي',I('e2','full_name_en',e.full_name_en,'text','dir="ltr"'))}
   ${fld('e3','الرقم الوظيفي',I('e3','employee_no',e.employee_no))}${fld('e4','الجنسية *',I('e4','nationality',e.nationality,'text','list="nats"')+`<datalist id="nats">${['سعودي','مصري','هندي','باكستاني','فلبيني','أردني','سوداني','يمني','بنغلاديشي','سوري'].map(x=>`<option value="${x}">`).join('')}</datalist>`)}
   ${fld('e5','الجنس',`<select id="e5" name="gender" class="fin"><option value="">—</option>${opt(['ذكر','أنثى'],e.gender)}</select>`)}${fld('e6','رقم الهوية / الإقامة',I('e6','national_id',e.national_id,'text','dir="ltr" inputmode="numeric"'))}
@@ -2195,7 +2195,7 @@ function empForm(e){const isNew=!e;e=e||{nationality:'سعودي',status:'على
   ${fld('e9','المهنة (للتوطين)',`<select id="e9" name="occupation_group" class="fin"><option value="">أخرى / بدون</option>${opt(groups,e.occupation_group)}</select>`)}${fld('e10','تاريخ الانضمام *',I('e10','hire_date',e.hire_date,'date'))}
   ${fld('e11','نهاية العقد',I('e11','contract_end',e.contract_end,'date'))}${fld('e12','الراتب الأساسي',I('e12','basic_salary',e.basic_salary,'number','min="0" step="0.01" inputmode="decimal"'))}
   ${fld('e13','الجوال',I('e13','phone',e.phone,'tel','dir="ltr"'))}${fld('e14','الإيميل',I('e14','email',e.email,'email','dir="ltr"'))}
-  ${fld('e15','الحالة',`<select id="e15" name="status" class="fin">${opt(STATUS,e.status)}</select>`)}</div>
+  ${fld('e16','الإدارة',`<select id="e16" name="department_id" class="fin"><option value="">—</option>${depts.map(x=>`<option value="${escH(x.id)}"${x.id===e.department_id?' selected':''}>${escH(x.name_ar)}</option>`).join('')}</select>`)}${fld('e17','القسم',I('e17','section',e.section,'text','list="e_secs"')+`<datalist id="e_secs">${(((WF.SEC||{})[(depts.find(x=>x.id===e.department_id)||{}).name_ar])||[]).map(x=>`<option value="${escH(x)}">`).join('')}</datalist>`)}${fld('e15','الحالة',`<select id="e15" name="status" class="fin">${opt(STATUS,e.status)}</select>`)}</div>
   <div class="pfoot"><button class="btn p">حفظ</button>${isNew?'':`<button type="button" class="btn bad" data-act="delEmp" data-id="${escH(e.id)}">حذف</button>`}</div><div id="eMsg" class="amsg hide"></div></form>
   ${isNew||me.role!=='hr_admin'?'':`<div class="card" style="padding:14px"><b>حساب دخول للموظف</b><p class="muted" style="margin:4px 0 8px">خلّ الموظف يسوي حساب في HUMIQ بإيميله، بعدها اكتب إيميله هنا واضغط ربط.</p><form id="fLink" data-id="${escH(e.id)}" style="display:flex;gap:8px;flex-wrap:wrap" novalidate><input id="lE" class="fin" type="email" dir="ltr" placeholder="email@company.com" value="${escH(e.email||'')}" aria-label="إيميل الحساب" style="flex:2;min-width:160px"><select id="lR" class="fin" aria-label="الصلاحية" style="flex:1;min-width:120px"><option value="employee">موظف</option><option value="manager">مدير</option><option value="hr_admin">موارد بشرية</option></select><button class="btn p">ربط</button></form></div>`}`}
 async function saveEmp(f){const fd=new FormData(f),o={};for(const [k,v] of fd)o[k]=String(v).trim()||null;const m=$('#eMsg');
@@ -3488,7 +3488,7 @@ P.home=()=>{if(me.role!=='hr_admin'&&me.role!=='gm')return old();
   const req=saud.filter(r=>r.required_pct!=null),reqAvg=req.length?req.reduce((s,r)=>s+r.required_pct,0)/req.length:0;
   const HI=H&&H.I?H.I.filter(x=>x.v!=null).slice(0,4):[],hicons=[[C.tq,'heart'],[C.am,'star'],[C.vi,'users'],[C.bl,'chart']];
   const EV=WF.hqEvents(),pend=WF.inbox().length,me1=WF.base&&WF.base.full_name||me.full_name;
-  const QA=[['add','إضافة موظف','#onb'],['inbox','مركز الطلبات','#svc'],['plane','طلب إجازة','#affairs-leaves'],['chart','إنشاء تقرير','#report'],['check','بانتظار اعتمادي','#approvals'],['doc','طلبات الدفع','#finreq']];
+  const QA=[['add','إضافة موظف','#newemp'],['inbox','مركز الطلبات','#svc'],['plane','طلب إجازة','#affairs-leaves'],['chart','إنشاء تقرير','#report'],['check','بانتظار اعتمادي','#approvals'],['doc','طلبات الدفع','#finreq']];
   return`<div class="hq">
 <div class="hq-top"><label class="hq-search">${ic('search',18)}<input id="hqS" type="search" placeholder="ابحث عن موظف أو تقرير أو خدمة..." autocomplete="off" aria-label="بحث"><div id="hqR" class="hq-res" hidden></div></label><div class="hq-me"><a href="#approvals" class="hq-bell" aria-label="الإشعارات">${ic('bell',20)}${pend?`<i>${pend}</i>`:''}</a><span class="hq-av">${escH(ini(me1||'م'))}</span><span><b>${escH(me1||'')}</b><small>${me.role==='gm'?'المدير العام':'قائدة الموارد البشرية'}</small></span></div></div>
 <div class="hq-r1"><section class="hq-hero"><div class="hq-ht"><h1>أهلاً بعودتك، ${escH(name)} 👋</h1><p>نمكّن الناس. نرفع الأداء.</p><span class="hq-chip">${ic('chart',16)} نسبة التوطين ${saP.toFixed(1)}% · ${n} موظف على رأس العمل</span></div>${skyline()}</section>
@@ -3572,7 +3572,7 @@ P.home=()=>{if(!me||(me.role!=='hr_admin'&&me.role!=='gm'))return prevHome();
   const h3=D.hires.slice(-3).reduce((s,x)=>s+x,0),hp3=D.hires.slice(-6,-3).reduce((s,x)=>s+x,0),x12=D.exits.reduce((s,x)=>s+x,0),pend=WF.inbox().length;
   const fmtR=d=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short',year:'numeric'}).format(pD(d));
   const kp=(i,v,l,dl,cls,s,id,h)=>`<a class="d2-k" href="${h}"><span class="d2-ki">${ic2(I2[i],24)}</span><div class="d2-kt"><b class="num">${v}</b><small>${l}</small><em class="${cls}">${cls==='up'?ic2(I2.up,13):cls==='dn'?ic2(I2.down,13):''} ${dl}</em></div>${sp2(s,id)}</a>`;
-  const QA=[['add','إضافة موظف','#onb'],['inbox','مركز الطلبات','#svc'],['plane','طلب إجازة','#affairs-leaves'],['doc','إنشاء تقرير','#report']];
+  const QA=[['add','إضافة موظف','#newemp'],['inbox','مركز الطلبات','#svc'],['plane','طلب إجازة','#affairs-leaves'],['doc','إنشاء تقرير','#report']];
   const HI=H&&H.I?H.I.filter(x=>x.v!=null).slice(0,4):[];
   const INS=(HX.insights?HX.insights():[]).slice(0,3),insI=[['chart','#2563EB','#EAF1FE'],['users','#2563EB','#EAF1FE'],['star','#D97706','#FEF3E2']];
   const ACT=[...(WF.N||[]).filter(x=>x.to==='hr').slice(0,3).map(x=>({t:x.t,at:x.at,i:'bell'})),...a.filter(e=>e.hire_date&&e.hire_date<=t).sort((x,y)=>x.hire_date<y.hire_date?1:-1).slice(0,3).map(e=>({t:'موظف جديد: '+e.full_name_ar,at:e.hire_date+'T09:00:00',i:'add'}))].sort((x,y)=>x.at<y.at?1:-1).slice(0,3);
@@ -3653,6 +3653,106 @@ html body:not(#z) .d2-card h2{font-size:18px;margin:0;display:flex;align-items:c
 @media(max-width:1250px){.d2-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.d2-r2{grid-template-columns:minmax(0,1fr)}.d2-r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:900px){.d2-dark{grid-template-columns:minmax(0,1fr)}.d2-an{padding:0 0 18px;border:0;border-bottom:1px solid rgba(255,255,255,.12)}.d2-wc{padding:18px 0 0}}
 @media(max-width:640px){.d2-ks,.d2-r3{grid-template-columns:minmax(0,1fr)}html body:not(#z) .d2-hd h1{font-size:24px}.d2-mt{display:none}}
+</style>`);
+}
+
+/* ===== فتح ملف موظف: خطوات واضحة مع شريط تقدم فوق ===== */
+{
+const SEC={'المبيعات':['المبيعات المباشرة','الحسابات الرئيسية','دعم المبيعات'],'التسويق':['التسويق الرقمي','المحتوى','العلاقات العامة'],'التقنية':['تطوير البرمجيات','البنية التحتية','البيانات'],'الهندسة':['المشاريع الإنشائية','الكهرباء','الإشراف الميداني'],'الموارد البشرية':['شؤون الموظفين','الرواتب','الاستقطاب','التدريب'],'المالية':['المحاسبة','الخزينة','التخطيط المالي'],'المشتريات':['المشتريات المحلية','العقود والموردين'],'إدارة المشاريع':['مكتب إدارة المشاريع','التخطيط والمتابعة']};
+WF.SEC=SEC;
+const CAM='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="4"/></svg>';
+const ST=[['البيانات الشخصية','الاسم والهوية والصورة'],['البيانات الوظيفية','الإدارة والقسم والمسمى'],['العقد والراتب','العقد والراتب والبنك'],['المراجعة والحفظ','تأكد واحفظ الملف']];
+const NE={step:0,max:0,d:{},done:null};
+const neReset=()=>{NE.step=0;NE.max=0;NE.done=null;NE.d={nationality:'سعودي',hire_date:today(),status:'فترة تجربة',contract_type:'غير محدد المدة'}};neReset();
+const dName=id=>(depts.find(x=>x.id===id)||{}).name_ar||'';
+const v=k=>escH(NE.d[k]??'');
+const inp=(k,lab,t,x,req)=>`<div><label class="fl" for="ne_${k}">${lab}${req?' <b class="ne-rq">*</b>':''}</label><input id="ne_${k}" name="${k}" class="fin" type="${t||'text'}" value="${v(k)}" ${x||''}></div>`;
+const sel=(k,lab,opts,req)=>`<div><label class="fl" for="ne_${k}">${lab}${req?' <b class="ne-rq">*</b>':''}</label><select id="ne_${k}" name="${k}" class="fin">${opts.map(o=>`<option value="${escH(o[0])}"${String(NE.d[k]??'')===String(o[0])?' selected':''}>${escH(o[1])}</option>`).join('')}</select></div>`;
+const bar=()=>`<ol class="ne-bar" aria-label="مراحل فتح الملف">${ST.map((s,i)=>{const c=NE.done||i<NE.step?'nd':i===NE.step?'nc':'';const can=!NE.done&&i<=NE.max&&i!==NE.step;return`<li class="${c}"${c==='nc'?' aria-current="step"':''}><button type="button" ${can?`data-ne="go" data-i="${i}"`:'disabled'}><i>${c==='nd'?'✓':i+1}</i><b>${s[0]}</b><small>${c==='nd'?'تم ✓':c==='nc'?'الخطوة الحالية':s[1]}</small></button></li>`}).join('')}</ol>`;
+const body=()=>{const d=NE.d,s=NE.step;
+ if(s===0)return`<h2>البيانات الشخصية</h2><div class="ne-ph"><label class="ne-pic" for="ne_photo">${d.photo?`<img src="${escH(d.photo)}" alt="صورة الموظف">`:`<span>${CAM}<small>صورة</small></span>`}</label><div><b>صورة الموظف</b><p class="muted">اختياري · JPG أو PNG</p><input id="ne_photo" type="file" accept="image/*" class="ne-file"><div class="ne-phb"><label for="ne_photo" class="btn">${d.photo?'تغيير الصورة':'رفع صورة'}</label>${d.photo?'<button type="button" class="btn bad" data-ne="nophoto">حذف الصورة</button>':''}</div></div></div>
+<div class="f2">${inp('full_name_ar','الاسم بالعربي','text','',1)}${inp('full_name_en','الاسم بالإنجليزي','text','dir="ltr"')}${inp('nationality','الجنسية','text','list="ne_nats"',1)}<datalist id="ne_nats">${['سعودي','مصري','هندي','باكستاني','فلبيني','أردني','سوداني','يمني','بنغلاديشي','سوري'].map(x=>`<option value="${x}">`).join('')}</datalist>${sel('gender','الجنس',[['','—'],['ذكر','ذكر'],['أنثى','أنثى']])}${inp('national_id','رقم الهوية / الإقامة','text','dir="ltr" inputmode="numeric"')}${inp('id_expiry','انتهاء الهوية / الإقامة','date')}${inp('birth_date','تاريخ الميلاد','date')}${inp('phone','الجوال','tel','dir="ltr"')}${inp('email','الإيميل','email','dir="ltr"')}</div>`;
+ if(s===1){const secs=SEC[dName(d.department_id)]||[],mg=act().filter(e=>!d.department_id||e.department_id===d.department_id);
+  return`<h2>البيانات الوظيفية</h2><div class="f2">${sel('department_id','الإدارة',[['','اختر الإدارة'],...depts.map(x=>[x.id,x.name_ar])],1)}${inp('section','القسم','text','list="ne_secs" placeholder="'+(secs[0]?'مثلاً: '+escH(secs[0]):'اكتب اسم القسم')+'"',1)}<datalist id="ne_secs">${secs.map(x=>`<option value="${escH(x)}">`).join('')}</datalist>${inp('job_title','المسمى الوظيفي','text','',1)}${sel('occupation_group','المهنة (للتوطين)',[['','أخرى / بدون'],...[...new Set(rules.map(r=>r.occupation_group))].map(x=>[x,x])])}${sel('manager_id','المدير المباشر',[['','بدون مدير مباشر'],...mg.map(e=>[e.id,e.full_name_ar+(e.job_title?' · '+e.job_title:'')])])}${inp('hire_date','تاريخ الانضمام','date','',1)}${sel('status','الحالة',[['فترة تجربة','فترة تجربة'],['على رأس العمل','على رأس العمل']])}${inp('employee_no','الرقم الوظيفي','text','placeholder="يتولّد تلقائياً إذا تركته فاضي"')}</div>`}
+ if(s===2)return`<h2>العقد والراتب</h2><div class="f2">${sel('contract_type','نوع العقد',[['غير محدد المدة','غير محدد المدة'],['محدد المدة','محدد المدة']])}${d.contract_type==='محدد المدة'?inp('contract_end','نهاية العقد','date','',1):'<div></div>'}${inp('basic_salary','الراتب الأساسي (ريال)','number','min="0" step="0.01" inputmode="decimal"')}${inp('housing','بدل السكن (ريال)','number','min="0" inputmode="decimal"')}${inp('transport','بدل النقل (ريال)','number','min="0" inputmode="decimal"')}${inp('bank','البنك','text')}${inp('iban','رقم الآيبان (IBAN)','text','dir="ltr" placeholder="SA0000000000000000000000"')}</div>`;
+ const row=(l,x)=>`<div><dt>${l}</dt><dd>${x?escH(String(x)):'—'}</dd></div>`,mgn=d.manager_id&&WF.emp(d.manager_id),tot=(Number(d.basic_salary)||0)+(Number(d.housing)||0)+(Number(d.transport)||0);
+ const grp=(i,t,rows)=>`<section class="ne-rv"><div class="ne-rvh"><b>${t}</b><button type="button" class="ne-ed" data-ne="go" data-i="${i}">تعديل</button></div><dl>${rows}</dl></section>`;
+ return`<h2>المراجعة والحفظ</h2><div class="ne-rvt">${d.photo?`<img src="${escH(d.photo)}" alt="">`:`<span>${escH(ini(d.full_name_ar||'؟'))}</span>`}<div><b>${v('full_name_ar')}</b><small>${v('job_title')} · ${escH(dName(d.department_id))}${d.section?' · '+v('section'):''}</small></div></div>
+${grp(0,'البيانات الشخصية',row('الاسم بالإنجليزي',d.full_name_en)+row('الجنسية',d.nationality)+row('الجنس',d.gender)+row('رقم الهوية / الإقامة',d.national_id)+row('انتهاء الهوية / الإقامة',d.id_expiry&&fD(d.id_expiry))+row('تاريخ الميلاد',d.birth_date&&fD(d.birth_date))+row('الجوال',d.phone)+row('الإيميل',d.email))}
+${grp(1,'البيانات الوظيفية',row('الإدارة',dName(d.department_id))+row('القسم',d.section)+row('المسمى الوظيفي',d.job_title)+row('المهنة',d.occupation_group)+row('المدير المباشر',mgn&&mgn.full_name_ar)+row('تاريخ الانضمام',d.hire_date&&fD(d.hire_date))+row('الحالة',d.status)+row('الرقم الوظيفي',d.employee_no||'يتولّد تلقائياً'))}
+${grp(2,'العقد والراتب',row('نوع العقد',d.contract_type)+row('نهاية العقد',d.contract_type==='محدد المدة'&&d.contract_end&&fD(d.contract_end))+row('الراتب الأساسي',d.basic_salary)+row('بدل السكن',d.housing)+row('بدل النقل',d.transport)+row('إجمالي الراتب',tot||'')+row('البنك',d.bank)+row('الآيبان',d.iban))}`};
+const need=s=>{const d=NE.d;
+ if(s===0){if(!d.full_name_ar)return['full_name_ar','اكتب الاسم بالعربي'];if(!d.nationality)return['nationality','اكتب الجنسية']}
+ if(s===1){if(!d.department_id)return['department_id','اختر الإدارة'];if(!d.section)return['section','اكتب القسم'];if(!d.job_title)return['job_title','اكتب المسمى الوظيفي'];if(!d.hire_date)return['hire_date','حدد تاريخ الانضمام']}
+ if(s===2){if(d.contract_type==='محدد المدة'&&!d.contract_end)return['contract_end','حدد نهاية العقد'];if(d.iban&&!/^SA\d{22}$/i.test(String(d.iban).replace(/\s/g,'')))return['iban','الآيبان لازم يبدأ بـ SA وبعده 22 رقم']}
+ return null};
+const crumb='<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <a href="#affairs-files">ملفات الموظفين</a> ‹ <span>فتح ملف موظف</span></nav>';
+WF.PG.newemp=()=>{if(me.role!=='hr_admin')return crumb+'<div class="card"><b>فتح ملفات الموظفين للموارد البشرية بس.</b></div>';
+ if(NE.done){const e=NE.done;return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">اكتملت كل الخطوات</p></div></div>${bar()}<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم فتح ملف ${escH(e.full_name_ar)}</h2><p class="muted">الرقم الوظيفي ${escH(e.employee_no||'—')} · ${escH(dName(e.department_id))}${e.section?' · '+escH(e.section):''}</p><div class="pfoot" style="justify-content:center"><a class="btn p" href="#affairs-files" style="display:inline-flex;align-items:center;text-decoration:none">ملفات الموظفين</a><button type="button" class="btn" data-ne="again">فتح ملف موظف آخر</button></div></div>`}
+ return`${crumb}<div class="head"><div><h1>فتح ملف موظف</h1><p class="sub">الخطوة ${NE.step+1} من ${ST.length}: ${ST[NE.step][0]}</p></div></div>${bar()}<form id="neF" class="card ne-f" novalidate>${body()}<div id="neMsg" class="amsg hide" role="alert"></div><div class="ne-nav">${NE.step<ST.length-1?'<button type="button" class="btn p" data-ne="next">التالي ←</button>':'<button type="button" class="btn p" data-ne="save">حفظ وفتح الملف ✓</button>'}${NE.step?'<button type="button" class="btn" data-ne="prev">→ السابق</button>':''}</div></form>`};
+const err=(k,t)=>{const m=document.getElementById('neMsg');if(m){m.textContent=t;m.classList.remove('hide')}const el=document.getElementById('ne_'+k);el&&el.focus()};
+const go=i=>{NE.step=i;NE.max=Math.max(NE.max,i);render()};
+const pic=(file,cb)=>{if(!/^image\//.test(file.type))return toast('اختر ملف صورة');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);cb(c.toDataURL('image/jpeg',.85))};im.onerror=()=>toast('ما قدرنا نقرأ الصورة');im.src=r.result};r.readAsDataURL(file)};
+const neSave=async()=>{const d=NE.d,o={};
+ for(const k of ['full_name_ar','full_name_en','nationality','gender','national_id','id_expiry','birth_date','phone','email','photo','department_id','section','job_title','occupation_group','manager_id','hire_date','status','contract_type','contract_end','basic_salary','housing','transport','bank','iban','employee_no'])o[k]=d[k]===''||d[k]==null?null:d[k];
+ for(const k of ['basic_salary','housing','transport'])if(o[k]!=null)o[k]=Number(o[k]);
+ if(o.contract_type!=='محدد المدة')o.contract_end=null;if(o.iban)o.iban=o.iban.replace(/\s/g,'').toUpperCase();
+ if(!o.employee_no)o.employee_no=String(Math.max(1000,...emps.map(e=>Number(e.employee_no)||0))+1);
+ o.is_saudi=isSaudi(o.nationality);o.end_date=null;
+ const r=await sb.from('employees').insert({...o,company_id:me.company_id});if(r.error){toast(arErr(r.error));return false}
+ NE.done=o;NE.step=ST.length-1;toast('تم فتح ملف '+o.full_name_ar);await refresh();return true};
+document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#neF')&&t.name)NE.d[t.name]=t.value.trim()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='ne_photo'&&t.files&&t.files[0]){pic(t.files[0],u=>{NE.d.photo=u;render()});return}
+ if(t.id==='ePh'&&t.files&&t.files[0]){pic(t.files[0],u=>{const f=t.closest('form');if(f&&f.elements.photo)f.elements.photo.value=u;const l=f&&f.querySelector('.ne-pic');if(l)l.innerHTML='<img src="'+u+'" alt="صورة الموظف">'});return}
+ if(t.id==='e16'){const f=t.closest('form'),dl=f&&f.querySelector('#e_secs');if(dl)dl.innerHTML=(SEC[dName(t.value)]||[]).map(x=>`<option value="${escH(x)}">`).join('');return}
+ if(!(t.closest&&t.closest('#neF'))||!t.name)return;NE.d[t.name]=t.value.trim();
+ if(t.name==='department_id'){const h=WF.head(t.value);NE.d.manager_id=h?h.id:'';NE.d.section='';render();setTimeout(()=>{const s=document.getElementById('ne_section');s&&s.focus()},0)}
+ if(t.name==='contract_type')render()});
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-act="addEmp"]');if(a&&me&&me.role==='hr_admin'){e.preventDefault();e.stopPropagation();try{closePop()}catch(_){}try{closeP()}catch(_){}neReset();if(location.hash==='#newemp')render();else location.hash='#newemp';return}
+ const b=e.target.closest('[data-ne]');if(!b)return;const k=b.dataset.ne;
+ if(k==='go')return go(Number(b.dataset.i));
+ if(k==='prev')return go(NE.step-1);
+ if(k==='next'){const n=need(NE.step);if(n)return err(...n);return go(NE.step+1)}
+ if(k==='nophoto'){delete NE.d.photo;return render()}
+ if(k==='again'){neReset();return render()}
+ if(k==='save'){for(let i=0;i<3;i++){const n=need(i);if(n){NE.step=i;render();setTimeout(()=>err(...n),0);return}}b.disabled=true;if(!(await neSave()))b.disabled=false}},true);
+document.head.insertAdjacentHTML('beforeend',`<style id="ne-style">
+.ne-bar{list-style:none;margin:0 0 18px;padding:18px 12px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid #E3EAF6;border-radius:18px;box-shadow:0 4px 18px rgba(30,58,138,.06)}
+.ne-bar li{position:relative;display:flex;justify-content:center;text-align:center}
+.ne-bar li:not(:last-child)::after{content:'';position:absolute;top:20px;inset-inline-start:calc(50% + 28px);width:calc(100% - 56px);height:3px;border-radius:3px;background:#E3EAF6}
+.ne-bar li.nd:not(:last-child)::after{background:#16A34A}
+.ne-bar button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:default;padding:0 6px}
+.ne-bar button[data-ne]{cursor:pointer}.ne-bar button[data-ne]:hover b{text-decoration:underline}.ne-bar button:focus-visible{outline:3px solid #2563EB;outline-offset:3px;border-radius:10px}
+.ne-bar i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 16px Inter,sans-serif;font-style:normal;background:#F1F5F9;color:#64748B;border:2px solid #E3EAF6}
+.ne-bar b{font-size:14px;color:#0F1E3D}.ne-bar small{font-size:12px;color:#64748B}
+.ne-bar li.nd i{background:#16A34A;border-color:#16A34A;color:#fff}.ne-bar li.nd small{color:#15803D;font-weight:600}
+.ne-bar li.nc i{background:#2563EB;border-color:#2563EB;color:#fff;box-shadow:0 0 0 5px rgba(37,99,235,.15)}.ne-bar li.nc b{color:#2563EB}.ne-bar li.nc small{color:#2563EB;font-weight:600}
+.ne-f h2{margin:0 0 14px;font-size:20px}
+.ne-rq{color:#C0392B}
+.ne-ph{display:flex;align-items:center;gap:16px;margin-bottom:10px;padding:14px;border:1px dashed #C9D8F5;border-radius:16px;background:#F8FAFE}
+.ne-pic{flex:none;width:96px;height:96px;border-radius:50%;overflow:hidden;background:#EAF1FE;color:#2563EB;display:grid;place-items:center;cursor:pointer;border:3px solid #fff;box-shadow:0 4px 12px rgba(30,58,138,.12)}
+.ne-pic img{width:100%;height:100%;object-fit:cover}.ne-pic span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.ne-ph p{margin:2px 0 8px;font-size:13px}
+.ne-file{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
+.ne-phb{display:flex;gap:8px;flex-wrap:wrap}.ne-phb .btn{display:inline-flex;align-items:center;cursor:pointer;height:38px}
+.ne-ph2 .ne-pic{width:72px;height:72px}
+.ne-nav{display:flex;justify-content:flex-start;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #EEF2F9}
+.ne-rvt{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#F8FAFE}
+.ne-rvt img,.ne-rvt>span{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#EAF1FE;color:#2563EB;font-weight:700;font-size:20px}
+.ne-rvt b{display:block;font-size:18px}.ne-rvt small{color:#5B6B85}
+.ne-rv{border:1px solid #E3EAF6;border-radius:14px;padding:14px;margin-top:12px}
+.ne-rvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ne-ed{all:unset;cursor:pointer;color:#2563EB;font-weight:700;font-size:13px}.ne-ed:focus-visible{outline:2px solid #2563EB}
+.ne-rv dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0}
+.ne-rv dt{font-size:12px;color:#5B6B85}.ne-rv dd{margin:2px 0 0;font-weight:600;font-size:14px}
+.ne-ok{text-align:center;padding:36px 20px!important}
+.ne-okc{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#16A34A;color:#fff;font-size:30px;margin-bottom:10px}
+img.avp{object-fit:cover;padding:0}
+body:not(.locked) #view{padding-bottom:150px}
+html body:not(#z) .aiR.b .aiBu{background:#fff!important;color:#0F1E3D!important;border-color:#E3EAF6!important}
+@media(max-width:640px){.ne-bar small{display:none}.ne-bar b{font-size:12px}.ne-bar i{width:34px;height:34px}.ne-bar li:not(:last-child)::after{top:16px;inset-inline-start:calc(50% + 22px);width:calc(100% - 44px)}.ne-rv dl{grid-template-columns:minmax(0,1fr)}.ne-ph{flex-direction:column;text-align:center}}
 </style>`);
 }
 
