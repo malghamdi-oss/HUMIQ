@@ -802,6 +802,9 @@ const DB={companies:[{id:CO,name_ar:'شركة الريادة للتقنية',nam
 try{if(localStorage.getItem('humiq-clean')!=='3'){localStorage.removeItem('humiq-demo2-wf');const s0=JSON.parse(localStorage.getItem('humiq-demo2-db')||'null');if(s0&&s0.d){s0.d.leave_requests=[];localStorage.setItem('humiq-demo2-db',JSON.stringify(s0))}localStorage.setItem('humiq-clean','3')}}catch(_){}
 if(new URLSearchParams(location.search).has('reset')){try{localStorage.removeItem('humiq-demo2-db');localStorage.removeItem('humiq-demo2-wf')}catch(_){}try{const u=new URL(location.href);u.searchParams.delete('reset');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(_){}}
 try{const sv=JSON.parse(localStorage.getItem('humiq-demo2-db')||'null');if(sv&&sv.v===1){for(const k of ['employees','leave_requests','departments'])if(Array.isArray(sv.d[k]))DB[k]=sv.d[k]}}catch(_){}
+{const HRD=(DB.departments.find(d=>/الموارد البشرية/.test(d.name_ar||''))||DB.departments[0]);let mh=DB.employees.find(e=>e.full_name_ar==='مها الغامدي');
+  if(!mh){const t=DB.employees.find(e=>e.department_id===HRD.id)||DB.employees[0];mh={...t,id:'e_maha',employee_no:'1000',full_name_ar:'مها الغامدي',full_name_en:'Maha Alghamdi',nationality:'سعودي',is_saudi:true,gender:'أنثى',national_id:'1098765432',department_id:HRD.id,manager_id:null,job_title:'مديرة الموارد البشرية',email:'maha.alghamdi@alriyada.sa',hire_date:'2019-03-03',contract_end:null,status:'على رأس العمل',basic_salary:26000,created_at:'2019-03-03T09:00:00.000Z',photo:null};DB.employees.push(mh)}
+  DB.profiles[0].employee_id=mh.id}
 const saveDB=()=>{try{localStorage.setItem('humiq-demo2-db',JSON.stringify({v:1,d:{employees:DB.employees,leave_requests:DB.leave_requests,departments:DB.departments}}))}catch(_){}};
 const tdy=()=>iso(new Date());
 const views={
@@ -2355,7 +2358,7 @@ WF.bulk=async()=>{const ids=[...document.querySelectorAll('.wfck:checked')].map(
 /* شخصيات العرض: عشان تجربين نفس الطلب من كل طرف */
 WF.personas=()=>{if(!WF.base)WF.base={...me};const pend=Object.values(WF.R).filter(w=>!w.done&&w.steps[w.cur]?.role==='mgr'&&w.steps[w.cur].who),w0=pend[0];
   const mg=w0?WF.emp(w0.steps[w0.cur].who):emps.find(m=>emps.some(e=>e.manager_id===m.id)),em=w0?WF.emp(w0.emp):emps.find(e=>mg&&e.manager_id===mg.id);
-  WF.P={hr:{role:'hr_admin',employee_id:null,full_name:WF.base.full_name,lbl:'الموارد البشرية'}};
+  WF.P={hr:{role:'hr_admin',employee_id:WF.base.employee_id||null,full_name:WF.base.full_name,lbl:'الموارد البشرية'}};
   if(mg)WF.P.mgr={role:'manager',employee_id:mg.id,full_name:mg.full_name_ar,lbl:'مدير مباشر'};
   if(em)WF.P.emp={role:'employee',employee_id:em.id,full_name:em.full_name_ar,lbl:'موظف'}};
 WF.addDelP=d=>{const e=WF.emp(d.to);if(!e||Object.values(WF.P).some(p=>p.employee_id===e.id))return;WF.P['d'+e.id]={role:emps.some(x=>x.manager_id===e.id)?'manager':'employee',employee_id:e.id,full_name:e.full_name_ar,lbl:'مفوَّض له'}};
@@ -4245,6 +4248,13 @@ html body:not(#z) .ocf-box h3{color:#0B1D55!important;font-size:15px;margin:18px
 .ocf-box{max-height:84vh;overflow:auto;background:#fff;max-width:640px;margin:8vh auto;border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(15,30,61,.3)}.ocf-h{display:flex;justify-content:space-between;align-items:center;gap:10px}html body:not(#z) .ocf-h h2{margin:0;font-size:19px;color:#0B1D55!important}.ocf-box p.muted{margin:8px 0 14px}
 html body:not(#z) .top .dep2 summary svg{color:#A9C2F0!important;flex:none}
 .cp-body>.head:first-child{display:none}
+html body:not(#z) .tb-add{display:none!important}
+html body:not(#z) .eck>div{background:#F4F7FD!important;border:1px solid #E3E9F6!important;color:#0B1D55!important}
+html body:not(#z) .eck>div small,html body:not(#z) .eck>div span{color:#5A6B8C!important}
+html body:not(#z) .eck>div b{color:#0B1D55!important}
+html body:not(#z) .eck>div.tot{background:#2F6BFF!important;border-color:#2F6BFF!important}
+html body:not(#z) .eck>div.tot *{color:#fff!important}
+html body:not(#z) .eck a{color:#2F6BFF!important}
 .hsec+.hsec{margin-top:26px;padding-top:22px;border-top:1px dashed #DCE6F5}
 .hk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .hkc{background:#fff;border:1px solid #E3EAF6;border-radius:16px;padding:16px;border-top:4px solid #2563EB;box-shadow:0 4px 14px rgba(30,58,138,.05)}.hkc b{display:block;font:700 28px Inter,sans-serif;color:#0B1D55}.hkc small{color:#5B6B85;font-size:13px}
