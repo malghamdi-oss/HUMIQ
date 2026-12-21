@@ -2195,7 +2195,7 @@ function empForm(e){const isNew=!e;e=e||{nationality:'سعودي',status:'على
   ${fld('e9','المهنة (للتوطين)',`<select id="e9" name="occupation_group" class="fin"><option value="">أخرى / بدون</option>${opt(groups,e.occupation_group)}</select>`)}${fld('e10','تاريخ الانضمام *',I('e10','hire_date',e.hire_date,'date'))}
   ${fld('e11','نهاية العقد',I('e11','contract_end',e.contract_end,'date'))}${fld('e12','الراتب الأساسي',I('e12','basic_salary',e.basic_salary,'number','min="0" step="0.01" inputmode="decimal"'))}
   ${fld('e13','الجوال',I('e13','phone',e.phone,'tel','dir="ltr"'))}${fld('e14','الإيميل',I('e14','email',e.email,'email','dir="ltr"'))}
-  ${fld('e16','الإدارة',`<select id="e16" name="department_id" class="fin"><option value="">—</option>${depts.map(x=>`<option value="${escH(x.id)}"${x.id===e.department_id?' selected':''}>${escH(x.name_ar)}</option>`).join('')}</select>`)}${fld('e17','القسم',I('e17','section',e.section,'text','list="e_secs"')+`<datalist id="e_secs">${(((WF.SEC||{})[(depts.find(x=>x.id===e.department_id)||{}).name_ar])||[]).map(x=>`<option value="${escH(x)}">`).join('')}</datalist>`)}${fld('e15','الحالة',`<select id="e15" name="status" class="fin">${opt(STATUS,e.status)}</select>`)}</div>
+  ${fld('e16','الإدارة',`<select id="e16" name="department_id" class="fin"><option value="">—</option>${depts.map(x=>`<option value="${escH(x.id)}"${x.id===e.department_id?' selected':''}>${escH(x.name_ar)}</option>`).join('')}</select>`)}${fld('e17','القسم',I('e17','section',e.section,'text','list="e_secs"')+`<datalist id="e_secs">${(((WF.SEC||{})[(depts.find(x=>x.id===e.department_id)||{}).name_ar])||[]).map(x=>`<option value="${escH(x)}">`).join('')}</datalist>`)}${fld('e_iban','رقم الآيبان (IBAN)',I('e_iban','iban',e.iban,'text','dir="ltr" maxlength="34" placeholder="SA00 0000 0000 0000 0000 0000"'))}${fld('e_bank','البنك (يتعبّى تلقائياً)',I('e_bank','bank',e.bank))}${fld('e_swift','رمز السويفت (SWIFT)',I('e_swift','swift',e.swift,'text','dir="ltr"'))}${WF.ibanBox(e.iban)}${fld('e15','الحالة',`<select id="e15" name="status" class="fin">${opt(STATUS,e.status)}</select>`)}</div>
   <div class="pfoot"><button class="btn p">حفظ</button>${isNew?'':`<button type="button" class="btn bad" data-act="delEmp" data-id="${escH(e.id)}">حذف</button>`}</div><div id="eMsg" class="amsg hide"></div></form>
   ${isNew||me.role!=='hr_admin'?'':`<div class="card" style="padding:14px"><b>حساب دخول للموظف</b><p class="muted" style="margin:4px 0 8px">خلّ الموظف يسوي حساب في HUMIQ بإيميله، بعدها اكتب إيميله هنا واضغط ربط.</p><form id="fLink" data-id="${escH(e.id)}" style="display:flex;gap:8px;flex-wrap:wrap" novalidate><input id="lE" class="fin" type="email" dir="ltr" placeholder="email@company.com" value="${escH(e.email||'')}" aria-label="إيميل الحساب" style="flex:2;min-width:160px"><select id="lR" class="fin" aria-label="الصلاحية" style="flex:1;min-width:120px"><option value="employee">موظف</option><option value="manager">مدير</option><option value="hr_admin">موارد بشرية</option></select><button class="btn p">ربط</button></form></div>`}`}
 async function saveEmp(f){const fd=new FormData(f),o={};for(const [k,v] of fd)o[k]=String(v).trim()||null;const m=$('#eMsg');
@@ -3371,7 +3371,7 @@ WF.obWiz=ob=>{const d=ob.d,s=ob.step,v=k=>escH(d[k]||'');let body='';
   return`<div class="card"><div class="obp">${WF.obSteps.map((t,i)=>`<span class="${i<s?'ok':i===s?'cur':''}"><i>${i<s?'✓':i+1}</i>${t}</span>`).join('')}</div>
 <form id="obS" novalidate style="margin-top:14px"><h2>${WF.obSteps[s]}</h2>${body}<div class="pfoot">${s?'<button type="button" class="btn" data-obb="1">رجوع</button>':''}<button class="btn p">${s===3?'توقيع وإرسال':'التالي'}</button></div></form></div>`};
 WF.obFinish=async ob=>{const d=ob.d,id='nh'+ob.n,ref=emps.find(e=>e.department_id===ob.dep)||emps[0]||{},isS=String(d.nat).trim()==='سعودي',at=WF.now();
-  const row={id,company_id:ref.company_id,employee_no:String(2000+ob.n),full_name_ar:d.fa,full_name_en:d.fe||null,email:d.email,phone:d.phone,nationality:d.nat,is_saudi:isS,gender:d.gender,birth_date:d.birth,national_id:d.nid,id_expiry:isS?null:HX.d(d.join,365),department_id:ob.dep,manager_id:ob.mgr||null,job_title:ob.title,occupation_group:ref.occupation_group||null,hire_date:d.join,contract_end:isS?null:HX.d(d.join,729),status:'فترة تجربة',basic_salary:ob.sal,end_date:null,created_at:at};
+  const row={id,company_id:ref.company_id,employee_no:String(2000+ob.n),full_name_ar:d.fa,full_name_en:d.fe||null,email:d.email,phone:d.phone,nationality:d.nat,is_saudi:isS,gender:d.gender,birth_date:d.birth,national_id:d.nid,id_expiry:isS?null:HX.d(d.join,365),department_id:ob.dep,manager_id:ob.mgr||null,job_title:ob.title,occupation_group:ref.occupation_group||null,hire_date:d.join,contract_end:isS?null:HX.d(d.join,729),status:'فترة تجربة',basic_salary:ob.sal,section:ob.section||null,grade:ob.grade||null,housing:ob.housing||null,transport:ob.transport||null,contract_type:ob.ctype||null,iban:d.iban||null,bank:d.bank||null,swift:(WF.ibanBank&&WF.ibanBank(d.iban)||{}).swift||null,end_date:null,created_at:at};
   await sb.from('employees').insert(row);WF.BANK[id]={bank:d.bank,acct:d.acct,iban:d.iban};WF.OBE[id]=ob.prob;
   ob.emp=id;ob.st='join';ob.signed={at,sig:d.sig,forms:WF.OBF.map(f=>f[1])};
   const w={id:'jn'+ob.n,type:'join',ob:ob.id,emp:id,at,since:at,cur:0,done:null,ret:null,steps:[...(ob.mgr?[{role:'mgr',who:ob.mgr,st:'wait'}]:[]),{role:'hr',who:null,st:'wait'}],log:[{a:'submit',by:d.fa,role:'emp',at,note:'وقّع نموذج المباشرة والنماذج · تاريخ الانضمام '+fD(d.join)}]};w.x=WF.xJn(w);WF.R[w.id]=w;
@@ -3656,6 +3656,145 @@ html body:not(#z) .d2-card h2{font-size:18px;margin:0;display:flex;align-items:c
 </style>`);
 }
 
+/* ===== الآيبان: يطلع اسم البنك ورمز السويفت تلقائياً ===== */
+{
+WF.BANKS={'05':['مصرف الإنماء','INMASARI'],'10':['البنك الأهلي السعودي','NCBKSAJE'],'15':['بنك البلاد','ALBISARI'],'20':['بنك الرياض','RIBLSARI'],'30':['البنك العربي الوطني','ARNBSARI'],'40':['البنك السعودي الأول (ساب)','SABBSARI'],'45':['البنك السعودي الأول (ساب)','SABBSARI'],'50':['البنك السعودي الأول (ساب)','SABBSARI'],'55':['البنك السعودي الفرنسي','BSFRSARI'],'60':['بنك الجزيرة','BJAZSAJE'],'65':['البنك السعودي للاستثمار','SIBCSARI'],'80':['مصرف الراجحي','RJHISARI'],'90':['بنك الخليج الدولي - السعودية','GULFSARI']};
+WF.ibanClean=x=>String(x||'').replace(/[\s-]/g,'').toUpperCase();
+WF.ibanOk=x=>{const s=WF.ibanClean(x);if(!/^SA\d{22}$/.test(s))return false;const r=s.slice(4)+s.slice(0,4);let m=0;for(const ch of r){const v=/\d/.test(ch)?ch:String(ch.charCodeAt(0)-55);for(const d of v)m=(m*10+Number(d))%97}return m===1};
+WF.ibanBank=x=>{const s=WF.ibanClean(x);if(!/^SA\d{4}/.test(s))return null;const b=WF.BANKS[s.slice(4,6)];return{name:b?b[0]:null,swift:b?b[1]:null,code:s.slice(4,6)}};
+WF.ibanRes=x=>{const s=WF.ibanClean(x);if(!s)return['',''];
+  if(!/^SA/.test(s))return['bad','الآيبان السعودي يبدأ بـ SA'];
+  if(!/^SA\d*$/.test(s))return['bad','بعد SA أرقام فقط'];
+  if(s.length<24){const b=s.length>=6?WF.ibanBank(s):null;return['hint',(b&&b.name?`<span>🏦 <b>${b.name}</b></span>`:'')+`<span>باقي ${24-s.length} رقم</span>`]}
+  if(s.length>24)return['bad','الآيبان السعودي 24 خانة بالضبط'];
+  if(!WF.ibanOk(s))return['bad','رقم الآيبان غير صحيح، تأكد من الأرقام'];
+  const b=WF.ibanBank(s);if(!b.name)return['wa','الآيبان صحيح، بس رمز البنك ('+b.code+') مو معروف عندنا. اكتب اسم البنك بنفسك'];
+  return['ok',`<span>✓ <b>${b.name}</b></span><span>السويفت: <b dir="ltr">${b.swift}</b></span>`]};
+WF.ibanBox=x=>{const r=WF.ibanRes(x);return`<div class="ibx ${r[0]}" aria-live="polite">${r[1]}</div>`};
+WF.ibanFill=(f,val,pre,store)=>{if(!f)return;const box=f.querySelector('.ibx');if(box){const r=WF.ibanRes(val);box.className='ibx '+r[0];box.innerHTML=r[1]}
+  if(WF.ibanOk(val)){const b=WF.ibanBank(val);if(b&&b.name){const bi=f.querySelector('#'+pre+'bank'),si=f.querySelector('#'+pre+'swift');if(bi)bi.value=b.name;if(si)si.value=b.swift;if(store){store.bank=b.name;store.swift=b.swift}}}};
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='e_iban')WF.ibanFill(t.closest('form'),t.value,'e_');
+  if(t.id==='o12'){const f=t.closest('form');let box=f.querySelector('.ibx');if(!box){t.parentElement.insertAdjacentHTML('beforeend',WF.ibanBox(''));box=f.querySelector('.ibx')}WF.ibanFill(f,t.value,'o_');
+    if(WF.ibanOk(t.value)){const b=WF.ibanBank(t.value),sel=f.querySelector('#o10');if(b&&b.name&&sel&&sel.options){const w=b.name.replace(/^(البنك|بنك|مصرف)\s*/,'').split(' ')[0];const o=[...sel.options].find(o=>o.text.includes(w));if(o)sel.value=o.value}}}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='fEmp'||!f.elements.iban)return;const v=WF.ibanClean(f.elements.iban.value);f.elements.iban.value=v;if(v&&!WF.ibanOk(v)){e.preventDefault();e.stopImmediatePropagation();toast('رقم الآيبان غير صحيح، تأكد منه');f.elements.iban.focus()}},true);
+}
+
+/* ===== العرض الوظيفي: خطوات + الدرجة + مدة العرض + خطاب PDF يُرسل للمرشح ===== */
+{
+WF.GRADES=[['A','A · قيادية'],['B','B · إدارية عليا'],['C','C · إشرافية'],['D','D · أخصائي أول'],['E','E · أخصائي'],['F','F · مساعد / تشغيلي']];
+const OST=[['بيانات المرشح','الاسم والتواصل'],['الوظيفة','الإدارة والقسم والدرجة'],['الراتب والشروط','الراتب ومدة العرض'],['معاينة الخطاب','راجع وأصدر العرض']];
+const OF={step:0,max:0,d:{},done:null,tab:'new'};
+const ofReset=()=>{OF.step=0;OF.max=0;OF.done=null;OF.d={nat:'سعودي',start:HX.d(today(),14),prob:String(WF.PROB.days),valid:'7',ctype:'غير محدد المدة'}};ofReset();
+const money=n=>new Intl.NumberFormat('en-US').format(Math.round(Number(n)||0));
+const fdl=d=>d?new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(pD(d)):'—';
+const gname=g=>(WF.GRADES.find(x=>x[0]===g)||[0,g||'—'])[1];
+const ofv=k=>escH(OF.d[k]??'');
+const oi=(k,lab,t,x,req)=>`<div><label class="fl" for="of_${k}">${lab}${req?' <b class="ne-rq">*</b>':''}</label><input id="of_${k}" name="${k}" class="fin" type="${t||'text'}" value="${ofv(k)}" ${x||''}></div>`;
+const os=(k,lab,opts,req)=>`<div><label class="fl" for="of_${k}">${lab}${req?' <b class="ne-rq">*</b>':''}</label><select id="of_${k}" name="${k}" class="fin">${opts.map(o=>`<option value="${escH(o[0])}"${String(OF.d[k]??'')===String(o[0])?' selected':''}>${escH(o[1])}</option>`).join('')}</select></div>`;
+const obar=()=>`<ol class="ne-bar" aria-label="مراحل العرض الوظيفي">${OST.map((s,i)=>{const c=OF.done||i<OF.step?'nd':i===OF.step?'nc':'';const can=!OF.done&&i<=OF.max&&i!==OF.step;return`<li class="${c}"${c==='nc'?' aria-current="step"':''}><button type="button" ${can?`data-of="go" data-i="${i}"`:'disabled'}><i>${c==='nd'?'✓':i+1}</i><b>${s[0]}</b><small>${c==='nd'?'تم ✓':c==='nc'?'الخطوة الحالية':s[1]}</small></button></li>`}).join('')}</ol>`;
+const tot=o=>(Number(o.sal)||0)+(Number(o.housing)||0)+(Number(o.transport)||0);
+WF.ofLetter=o=>{const mg=o.mgr&&WF.emp(o.mgr),cn=(typeof co!=='undefined'&&co&&co.name_ar)||'الشركة',r=(l,v)=>`<tr><th>${l}</th><td>${v}</td></tr>`;
+  return`<article class="ofl" dir="rtl"><header class="ofl-h"><div class="ofl-lg"><svg width="34" height="36" viewBox="0 0 50 52" aria-hidden="true"><circle cx="25" cy="8" r="7.5" fill="#93C5FD"/><rect x="3" y="31" width="11" height="21" rx="5.5" fill="#2563EB"/><rect x="19.5" y="21" width="11" height="31" rx="5.5" fill="#1E3A8A"/><rect x="36" y="11" width="11" height="41" rx="5.5" fill="#2563EB"/></svg><div><b>${escH(cn)}</b><small>إدارة الموارد البشرية</small></div></div><div class="ofl-m"><span>رقم العرض: <b dir="ltr">${escH(o.no||'—')}</b></span><span>التاريخ: ${fdl(o.date)}</span></div></header>
+<h1>عرض وظيفي</h1>
+<p>الأستاذ/ة <b>${escH(o.name||'')}</b> المحترم/ة،</p><p>السلام عليكم ورحمة الله وبركاته،</p>
+<p>يسرّ ${escH(cn)} أن تقدّم لكم عرض العمل التالي:</p>
+<h2>تفاصيل الوظيفة</h2><table>${r('المسمى الوظيفي',escH(o.title||'—'))+r('الإدارة',escH(WF.dn(o.dep)))+r('القسم',escH(o.section||'—'))+r('الدرجة الوظيفية',escH(gname(o.grade)))+r('المدير المباشر',escH(mg?mg.full_name_ar:'—'))+r('تاريخ المباشرة المتوقع',fdl(o.start))+r('نوع العقد',escH(o.ctype||'غير محدد المدة'))+r('فترة التجربة',(Number(o.prob)||90)+' يوم')}</table>
+<h2>الراتب والبدلات الشهرية</h2><table>${r('الراتب الأساسي',money(o.sal)+' ريال')+r('بدل السكن',Number(o.housing)?money(o.housing)+' ريال':'—')+r('بدل النقل',Number(o.transport)?money(o.transport)+' ريال':'—')}<tr class="ofl-t"><th>الإجمالي الشهري</th><td>${money(tot(o))} ريال</td></tr></table>
+<h2>الشروط</h2><ul><li>هذا العرض صالح لمدة <b>${Number(o.valid)||7} أيام</b> من تاريخه، وينتهي في <b>${fdl(o.exp)}</b>.</li><li>يخضع التعاقد لنظام العمل في المملكة العربية السعودية ولائحة تنظيم العمل في الشركة.</li><li>المزايا الأخرى، مثل التأمين الطبي والإجازة السنوية، حسب سياسات الشركة ونظام العمل.</li><li>يكتمل التعيين بعد تقديم المستندات المطلوبة.</li></ul>
+<p style="margin-top:12px">نتطلع لانضمامكم إلى فريقنا.</p>
+<footer class="ofl-s"><div><small>عن الشركة</small><b>${escH(o.by||'مدير الموارد البشرية')}</b><span>إدارة الموارد البشرية</span><i></i></div><div><small>قبول المرشح</small><b>${escH(o.name||'')}</b><span>التوقيع والتاريخ</span><i></i></div></footer></article>`};
+const draft=()=>{const d=OF.d,v=Number(d.valid)||7;return{no:'OF-'+new Date().getFullYear()+'-'+String(WF.obN+1).padStart(3,'0'),date:today(),name:d.name,email:d.email,phone:d.phone,nat:d.nat,dep:d.dep,section:d.section,title:d.title,grade:d.grade,mgr:d.mgr||null,sal:Number(d.sal)||0,housing:Number(d.housing)||0,transport:Number(d.transport)||0,ctype:d.ctype,start:d.start,prob:Number(d.prob)||WF.PROB.days,valid:v,exp:HX.d(today(),v),by:(WF.base&&WF.base.full_name)||me.full_name}};
+const ofData=ob=>({...ob,name:ob.d.fa,email:ob.d.email,date:ob.date||String(ob.at).slice(0,10)});
+const obody=()=>{const d=OF.d,s=OF.step;
+  if(s===0)return`<h2>بيانات المرشح</h2><div class="f2">${oi('name','اسم المرشح الكامل','text','',1)}${oi('email','البريد الإلكتروني','email','dir="ltr"',1)}${oi('phone','رقم الجوال','tel','dir="ltr" placeholder="05xxxxxxxx"')}${oi('nat','الجنسية','text','list="of_nats"')}<datalist id="of_nats">${['سعودي','مصري','هندي','باكستاني','فلبيني','أردني','سوداني','يمني','سوري'].map(x=>`<option value="${x}">`).join('')}</datalist></div>`;
+  if(s===1){const secs=(WF.SEC||{})[WF.dn(d.dep)]||[],mg=act().filter(e=>!d.dep||e.department_id===d.dep);
+    return`<h2>الوظيفة</h2><div class="f2">${os('dep','الإدارة',[['','اختر الإدارة'],...WF.depIds().map(x=>[x,WF.dn(x)])],1)}${oi('section','القسم','text','list="of_secs"'+(secs[0]?' placeholder="مثلاً: '+escH(secs[0])+'"':''),1)}<datalist id="of_secs">${secs.map(x=>`<option value="${escH(x)}">`).join('')}</datalist>${oi('title','المسمى الوظيفي','text','',1)}${os('grade','الدرجة الوظيفية',[['','اختر الدرجة'],...WF.GRADES],1)}${os('mgr','المدير المباشر',[['','بدون مدير مباشر'],...mg.map(e=>[e.id,e.full_name_ar+(e.job_title?' · '+e.job_title:'')])])}</div>`}
+  if(s===2)return`<h2>الراتب والشروط</h2><div class="f2">${oi('sal','الراتب الأساسي (ريال)','number','min="0" step="100" inputmode="decimal"',1)}${oi('housing','بدل السكن (ريال)','number','min="0" step="50" inputmode="decimal"')}${oi('transport','بدل النقل (ريال)','number','min="0" step="50" inputmode="decimal"')}<div class="ofs-tot"><small>الإجمالي الشهري</small><b id="of_tot">${money(tot(d))} ريال</b></div>${os('ctype','نوع العقد',[['غير محدد المدة','غير محدد المدة'],['محدد المدة','محدد المدة']])}${oi('start','تاريخ المباشرة المتوقع','date','',1)}${oi('prob','فترة التجربة (يوم)','number','min="1" max="180"',1)}${os('valid','مدة العرض',[['3','3 أيام'],['5','5 أيام'],['7','7 أيام'],['10','10 أيام'],['14','14 يوم'],['30','30 يوم']],1)}</div><p class="pminfo">إذا ما رد المرشح، ينتهي العرض في ${fdl(HX.d(today(),Number(d.valid)||7))}.</p>`;
+  return`<h2>معاينة الخطاب</h2><p class="muted" style="margin:-6px 0 12px">هذا شكل الخطاب اللي بيوصل المرشح. تبي تعدّل شي؟ اضغط على الخطوة من الشريط فوق.</p><div class="ofl-wrap">${WF.ofLetter(draft())}</div>`};
+const oneed=s=>{const d=OF.d;
+  if(s===0){if(!d.name)return['name','اكتب اسم المرشح'];if(!/^\S+@\S+\.\S+$/.test(d.email||''))return['email','اكتب إيميل المرشح صحيح، عشان نرسل له العرض']}
+  if(s===1){if(!d.dep)return['dep','اختر الإدارة'];if(!d.section)return['section','اكتب القسم'];if(!d.title)return['title','اكتب المسمى الوظيفي'];if(!d.grade)return['grade','اختر الدرجة الوظيفية']}
+  if(s===2){if(!(Number(d.sal)>0))return['sal','اكتب الراتب الأساسي'];if(!d.start)return['start','حدد تاريخ المباشرة'];const p=Number(d.prob);if(!(p>=1&&p<=180))return['prob','فترة التجربة من 1 لين 180 يوم']}
+  return null};
+const oerr=(k,t)=>{const m=document.getElementById('ofMsg');if(m){m.textContent=t;m.classList.remove('hide')}const el=document.getElementById('of_'+k);el&&el.focus()};
+const ost=o=>o.st==='offer'?(o.exp&&o.exp<today()?['انتهت مدة العرض','ba']:['بانتظار رد المرشح'+(o.exp?' · ينتهي '+fD(o.exp):''),'wa']):(WF.OBS[o.st]||['—','vi']);
+const acts=id=>`<button type="button" class="btn p" data-of="pdf" data-id="${escH(id)}">⬇ تحميل PDF</button><button type="button" class="btn" data-of="mail" data-id="${escH(id)}">✉ إرسال للمرشح بالإيميل</button><button type="button" class="btn" data-of="print" data-id="${escH(id)}">🖨 طباعة</button>`;
+const tabs=(n1,n2)=>`<div class="of-tabs" role="tablist">${[['new','عرض وظيفي جديد'],['sent','العروض المرسلة',n1],['prob','فترة التجربة',n2]].map(t=>`<button type="button" role="tab" class="of-tab${OF.tab===t[0]?' on':''}" data-of="tab" data-t="${t[0]}" aria-selected="${OF.tab===t[0]}">${t[1]}${t[2]!=null?` <span>${t[2]}</span>`:''}</button>`).join('')}</div>`;
+const onb0=WF.PG.onb;
+WF.PG.onb=()=>{if(me.role!=='hr_admin'||WF.obMine())return onb0();
+  const O=Object.values(WF.OB).sort((a,b)=>a.at<b.at?1:-1),PL=WF.prList(),due=WF.prDue().filter(x=>WF.prCan(x.e)),J=Object.values(WF.R).filter(w=>w.type==='join'&&!w.gone).sort((a,b)=>a.at<b.at?1:-1);
+  const sub=OF.tab==='new'?(OF.done?'تم إصدار العرض':'الخطوة '+(OF.step+1)+' من '+OST.length+': '+OST[OF.step][0]):OF.tab==='sent'?'كل العروض اللي أرسلتها وحالتها':'الموظفين في فترة التجربة';
+  const head=`<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <span>العروض الوظيفية والانضمام</span></nav><div class="head"><div><h1>العروض الوظيفية والانضمام</h1><p class="sub">${sub}</p></div></div>${WF.asBar()}${tabs(O.length,PL.length)}`;
+  if(OF.tab==='sent')return head+`<div class="card"><h2>العروض المرسلة</h2>${O.length?O.map(o=>{const id=escH(o.id),st=ost(o);return`<div class="row" style="flex-wrap:wrap"><span class="av2">${escH(ini(o.d.fa))}</span><div class="grow" style="min-width:200px"><b>${escH(o.d.fa)}</b><span class="muted" style="display:block">${escH(o.title||'')} · ${escH(WF.dn(o.dep))}${o.section?' · '+escH(o.section):''}${o.grade?' · الدرجة '+escH(o.grade):''}${o.no?' · '+escH(o.no):''}</span></div><div class="wfa">${pill(escH(st[0]),st[1])}${o.sent?pill('أُرسل بالإيميل','ok'):''}<button type="button" class="btn" data-ofv="${id}">الخطاب</button>${o.st==='offer'?`<button type="button" class="btn" data-obas="${id}">جرّبي كموظف جديد</button>`:''}</div></div>`}).join(''):'<p class="muted">ما أرسلت أي عرض للحين. ابدأ من «عرض وظيفي جديد».</p>'}</div>${J.length?`<div class="card" style="margin-top:16px"><h2>نماذج المباشرة</h2>${J.map(WF.row).join('')}</div>`:''}`;
+  if(OF.tab==='prob')return head+`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">فترة التجربة${due.length?' · '+due.length+' تحتاج قرار':''}</h2><label class="pbdef" for="prAl">تنبيه المدير قبل <select id="prAl" class="fin" style="width:auto;height:40px">${[14,21,30].map(d=>`<option value="${d}"${d===WF.PROB.alert?' selected':''}>${d} يوم</option>`).join('')}</select></label></div>${PL.length?PL.map(WF.prRow).join(''):'<p class="muted">ما فيه موظفين في فترة التجربة.</p>'}<p class="note" style="margin-top:8px">التمديد بحد أقصى 180 يوم من المباشرة. الإنهاء يروح لمسار الإنهاء من المنشأة (مدير الموارد البشرية ← المدير العام).</p></div>`;
+  if(OF.done&&WF.OB[OF.done]){const ob=WF.OB[OF.done];return head+obar()+`<div class="card ne-ok"><span class="ne-okc">✓</span><h2>تم إصدار العرض لـ ${escH(ob.d.fa)}</h2><p class="muted">رقم العرض ${escH(ob.no||'')} · ينتهي ${fdl(ob.exp)}${ob.sent?' · أُرسل بالإيميل':''}</p><div class="of-acts">${acts(ob.id)}<button type="button" class="btn" data-of="again">عرض وظيفي جديد</button></div><p class="muted" style="font-size:13px;margin:0">نزّل الخطاب PDF أول، وبعدها اضغط «إرسال للمرشح بالإيميل» وأرفق الملف في الرسالة.</p></div><div class="ofl-wrap" style="margin-top:16px">${WF.ofLetter(ofData(ob))}</div>`}
+  return head+obar()+`<form id="ofF" class="card ne-f" novalidate>${obody()}<div id="ofMsg" class="amsg hide" role="alert"></div><div class="ne-nav">${OF.step<OST.length-1?'<button type="button" class="btn p" data-of="next">التالي ←</button>':'<button type="button" class="btn p" data-of="issue">إصدار العرض ✓</button>'}${OF.step?'<button type="button" class="btn" data-of="prev">→ السابق</button>':''}</div></form>`};
+const closeV=()=>{const v=document.getElementById('ofv');if(v)v.remove()};
+const view=id=>{const ob=WF.OB[id];if(!ob)return;closeV();document.body.insertAdjacentHTML('beforeend',`<div id="ofv" class="ofv" role="dialog" aria-modal="true" aria-label="خطاب العرض الوظيفي"><div class="ofv-bar">${acts(id)}<button type="button" class="btn" data-of="close">إغلاق ✕</button></div><div class="ofv-sc">${WF.ofLetter(ofData(ob))}</div></div>`);const b=document.querySelector('#ofv [data-of="close"]');b&&b.focus()};
+const doPrint=()=>{document.body.classList.add('ofprint');const done=()=>{document.body.classList.remove('ofprint');removeEventListener('afterprint',done)};addEventListener('afterprint',done);try{window.print()}catch(_){toast('ما قدرنا نفتح الطباعة');done()}setTimeout(done,60000)};
+const loadPdf=()=>window.html2pdf?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const pdf=async id=>{const ob=WF.OB[id];if(!ob)return;view(id);const el=document.querySelector('#ofv .ofl');toast('جاري تجهيز ملف PDF…');
+  try{await loadPdf();await window.html2pdf().set({margin:[8,8,8,8],filename:'عرض وظيفي - '+ob.d.fa+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['avoid-all']}}).from(el).save();toast('تم تحميل ملف PDF')}
+  catch(_){toast('ما قدرنا ننزّل الملف مباشرة. بتفتح الطباعة: اختر «حفظ بصيغة PDF»');doPrint()}};
+const mail=id=>{const ob=WF.OB[id];if(!ob)return;const cn=(typeof co!=='undefined'&&co&&co.name_ar)||'الشركة';if(!ob.d.email)return toast('ما فيه إيميل للمرشح');
+  const sub='عرض وظيفي من '+cn+' · '+(ob.title||'');
+  const body='السلام عليكم '+ob.d.fa+'،\n\nيسرّنا تقديم عرض العمل لوظيفة «'+(ob.title||'')+'» في '+WF.dn(ob.dep)+(ob.section?' - '+ob.section:'')+'.\n\nالراتب الأساسي: '+money(ob.sal)+' ريال\nالإجمالي الشهري: '+money(tot(ob))+' ريال\nتاريخ المباشرة المتوقع: '+fdl(ob.start)+'\n\nخطاب العرض كامل في الملف المرفق (PDF)، والعرض صالح حتى '+fdl(ob.exp)+'.\n\nمع التحية،\n'+(ob.by||'إدارة الموارد البشرية')+'\n'+cn;
+  ob.sent=WF.now();(ob.log=ob.log||[]).push({a:'mail',at:ob.sent});
+  const a=document.createElement('a');a.href='mailto:'+ob.d.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  toast('فتحنا برنامج الإيميل برسالة جاهزة. أرفق ملف الـ PDF واضغط إرسال')};
+const issue=()=>{const p=draft(),ob=WF.obAdd(p);ob.d.nat=p.nat;ob.log=[{a:'issue',by:p.by,at:WF.now()}];OF.done=ob.id;toast('تم إصدار العرض لـ '+p.name);render()};
+document.addEventListener('input',e=>{const t=e.target;if(!(t.closest&&t.closest('#ofF'))||!t.name)return;OF.d[t.name]=t.value.trim();
+  if(['sal','housing','transport'].includes(t.name)){const x=document.getElementById('of_tot');if(x)x.textContent=money(tot(OF.d))+' ريال'}});
+document.addEventListener('change',e=>{const t=e.target;if(!(t.closest&&t.closest('#ofF'))||!t.name)return;OF.d[t.name]=t.value.trim();
+  if(t.name==='dep'){const h=WF.head(t.value);OF.d.mgr=h?h.id:'';OF.d.section='';render();setTimeout(()=>{const s=document.getElementById('of_section');s&&s.focus()},0)}
+  if(t.name==='valid')render()});
+document.addEventListener('click',e=>{const v=e.target.closest('[data-ofv]');if(v){view(v.dataset.ofv);return}
+  const b=e.target.closest('[data-of]');if(!b)return;const k=b.dataset.of,id=b.dataset.id;
+  if(k==='tab'){OF.tab=b.dataset.t;render();return}
+  if(k==='go'){OF.step=Number(b.dataset.i);OF.max=Math.max(OF.max,OF.step);render();return}
+  if(k==='prev'){OF.step=Math.max(0,OF.step-1);render();return}
+  if(k==='next'){const n=oneed(OF.step);if(n)return oerr(...n);OF.step++;OF.max=Math.max(OF.max,OF.step);render();return}
+  if(k==='issue'){for(let i=0;i<3;i++){const n=oneed(i);if(n){OF.step=i;render();setTimeout(()=>oerr(...n),0);return}}issue();return}
+  if(k==='again'){ofReset();render();return}
+  if(k==='close'){closeV();return}
+  if(k==='pdf'){pdf(id);return}
+  if(k==='mail'){mail(id);if(!document.getElementById('ofv'))render();return}
+  if(k==='print'){view(id);doPrint();return}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
+addEventListener('hashchange',closeV);
+document.head.insertAdjacentHTML('beforeend',`<style id="of-style">
+.of-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:5px;background:#fff;border:1px solid #E3EAF6;border-radius:14px;width:fit-content;max-width:100%}
+.of-tab{all:unset;cursor:pointer;padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;color:#475569;display:inline-flex;align-items:center;gap:6px}
+.of-tab span{font:700 11.5px Inter,sans-serif;background:#EAF1FE;color:#1D4ED8;border-radius:99px;padding:1px 8px}
+.of-tab.on{background:#2563EB;color:#fff}.of-tab.on span{background:rgba(255,255,255,.22);color:#fff}.of-tab:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.ofs-tot{display:flex;flex-direction:column;justify-content:center;padding:10px 14px;border-radius:12px;background:#EAF1FE;margin-top:20px}.ofs-tot small{color:#475569;font-size:12px}.ofs-tot b{font:700 20px Inter,'IBM Plex Sans Arabic',sans-serif;color:#1E3A8A}
+.ofl-wrap{background:#EEF2F8;border-radius:16px;padding:18px;overflow:auto}
+.ofl{background:#fff;color:#0F1E3D;max-width:760px;margin:0 auto;padding:40px 44px;border-radius:6px;box-shadow:0 10px 30px rgba(15,30,61,.12);font-size:14.5px;line-height:1.9;font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif}
+.ofl-h{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid #2563EB;padding-bottom:14px;margin-bottom:18px}
+.ofl-lg{display:flex;align-items:center;gap:10px}.ofl-lg b{display:block;font-size:17px;color:#0B1D55}.ofl-lg small{color:#5B6B85;font-size:12px}
+.ofl-m{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#5B6B85;text-align:end}
+html body:not(#z) .ofl h1{font-size:24px;color:#0B1D55!important;margin:0 0 12px;text-align:center}
+html body:not(#z) .ofl h2{font-size:15.5px;color:#1E3A8A!important;margin:18px 0 8px}
+.ofl p{margin:0 0 8px}.ofl table{width:100%;border-collapse:collapse;font-size:14px}
+html body:not(#z) .ofl th{background:#F4F7FD!important;color:#475569!important;font-weight:600;font-size:13.5px;width:38%;text-align:start;padding:8px 12px;border:1px solid #E3EAF6!important}
+html body:not(#z) .ofl td{padding:8px 12px;border:1px solid #E3EAF6!important;color:#0F1E3D!important;font-weight:600}
+html body:not(#z) .ofl .ofl-t th,html body:not(#z) .ofl .ofl-t td{background:#EAF1FE!important;color:#1E3A8A!important;font-weight:800}
+.ofl ul{margin:0;padding-inline-start:20px}.ofl li{margin-bottom:4px}
+.ofl-s{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}.ofl-s div{display:flex;flex-direction:column;gap:2px}.ofl-s small{color:#5B6B85;font-size:12px}.ofl-s b{font-size:15px}.ofl-s span{font-size:12px;color:#5B6B85}.ofl-s i{display:block;height:44px;border-bottom:1.5px dashed #94A3B8}
+.ofv{position:fixed;inset:0;z-index:90;background:rgba(15,30,61,.55);overflow:auto}
+.ofv-bar{position:sticky;top:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;background:rgba(255,255,255,.97);border-bottom:1px solid #E3EAF6;z-index:1}
+.ofv-sc{padding:24px 14px 40px}
+.of-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 10px}
+.ibx:empty{display:none}.ibx{grid-column:1/-1;margin-top:8px;padding:10px 12px;border-radius:12px;font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.ibx.ok{background:#E7F6EC;color:#14532D}.ibx.bad{background:#FDECEA;color:#991B1B}.ibx.wa{background:#FEF3E2;color:#92400E}.ibx.hint{background:#F1F5F9;color:#475569}.ibx b{font-weight:700}
+html body:not(#z) .drawer.on{justify-content:center;align-items:center;padding:24px}
+html body:not(#z) .drawer .panel{width:min(780px,100%);height:auto;max-height:calc(100vh - 48px);border-radius:22px!important;padding:26px;box-shadow:0 30px 80px rgba(15,30,61,.3)!important}
+@media(max-width:640px){.ofl{padding:22px 18px}.ofl-h{flex-direction:column;align-items:flex-start}.ofl-m{text-align:start}.ofl-s{grid-template-columns:1fr}html body:not(#z) .drawer.on{padding:0;align-items:flex-end}html body:not(#z) .drawer .panel{max-height:92vh;border-radius:22px 22px 0 0!important}}
+@media print{html body.ofprint:not(#z){background:#fff!important}body.ofprint>*:not(#ofv){display:none!important}body.ofprint #ofv{position:static!important;background:#fff!important;overflow:visible!important}body.ofprint .ofv-bar{display:none!important}body.ofprint .ofv-sc{padding:0!important}body.ofprint .ofl{box-shadow:none!important;max-width:none;padding:0}@page{size:A4;margin:14mm}}
+</style>`);
+}
+
 /* ===== فتح ملف موظف: خطوات واضحة مع شريط تقدم فوق ===== */
 {
 const SEC={'المبيعات':['المبيعات المباشرة','الحسابات الرئيسية','دعم المبيعات'],'التسويق':['التسويق الرقمي','المحتوى','العلاقات العامة'],'التقنية':['تطوير البرمجيات','البنية التحتية','البيانات'],'الهندسة':['المشاريع الإنشائية','الكهرباء','الإشراف الميداني'],'الموارد البشرية':['شؤون الموظفين','الرواتب','الاستقطاب','التدريب'],'المالية':['المحاسبة','الخزينة','التخطيط المالي'],'المشتريات':['المشتريات المحلية','العقود والموردين'],'إدارة المشاريع':['مكتب إدارة المشاريع','التخطيط والمتابعة']};
@@ -3674,17 +3813,17 @@ const body=()=>{const d=NE.d,s=NE.step;
 <div class="f2">${inp('full_name_ar','الاسم بالعربي','text','',1)}${inp('full_name_en','الاسم بالإنجليزي','text','dir="ltr"')}${inp('nationality','الجنسية','text','list="ne_nats"',1)}<datalist id="ne_nats">${['سعودي','مصري','هندي','باكستاني','فلبيني','أردني','سوداني','يمني','بنغلاديشي','سوري'].map(x=>`<option value="${x}">`).join('')}</datalist>${sel('gender','الجنس',[['','—'],['ذكر','ذكر'],['أنثى','أنثى']])}${inp('national_id','رقم الهوية / الإقامة','text','dir="ltr" inputmode="numeric"')}${inp('id_expiry','انتهاء الهوية / الإقامة','date')}${inp('birth_date','تاريخ الميلاد','date')}${inp('phone','الجوال','tel','dir="ltr"')}${inp('email','الإيميل','email','dir="ltr"')}</div>`;
  if(s===1){const secs=SEC[dName(d.department_id)]||[],mg=act().filter(e=>!d.department_id||e.department_id===d.department_id);
   return`<h2>البيانات الوظيفية</h2><div class="f2">${sel('department_id','الإدارة',[['','اختر الإدارة'],...depts.map(x=>[x.id,x.name_ar])],1)}${inp('section','القسم','text','list="ne_secs" placeholder="'+(secs[0]?'مثلاً: '+escH(secs[0]):'اكتب اسم القسم')+'"',1)}<datalist id="ne_secs">${secs.map(x=>`<option value="${escH(x)}">`).join('')}</datalist>${inp('job_title','المسمى الوظيفي','text','',1)}${sel('occupation_group','المهنة (للتوطين)',[['','أخرى / بدون'],...[...new Set(rules.map(r=>r.occupation_group))].map(x=>[x,x])])}${sel('manager_id','المدير المباشر',[['','بدون مدير مباشر'],...mg.map(e=>[e.id,e.full_name_ar+(e.job_title?' · '+e.job_title:'')])])}${inp('hire_date','تاريخ الانضمام','date','',1)}${sel('status','الحالة',[['فترة تجربة','فترة تجربة'],['على رأس العمل','على رأس العمل']])}${inp('employee_no','الرقم الوظيفي','text','placeholder="يتولّد تلقائياً إذا تركته فاضي"')}</div>`}
- if(s===2)return`<h2>العقد والراتب</h2><div class="f2">${sel('contract_type','نوع العقد',[['غير محدد المدة','غير محدد المدة'],['محدد المدة','محدد المدة']])}${d.contract_type==='محدد المدة'?inp('contract_end','نهاية العقد','date','',1):'<div></div>'}${inp('basic_salary','الراتب الأساسي (ريال)','number','min="0" step="0.01" inputmode="decimal"')}${inp('housing','بدل السكن (ريال)','number','min="0" inputmode="decimal"')}${inp('transport','بدل النقل (ريال)','number','min="0" inputmode="decimal"')}${inp('bank','البنك','text')}${inp('iban','رقم الآيبان (IBAN)','text','dir="ltr" placeholder="SA0000000000000000000000"')}</div>`;
+ if(s===2)return`<h2>العقد والراتب</h2><div class="f2">${sel('contract_type','نوع العقد',[['غير محدد المدة','غير محدد المدة'],['محدد المدة','محدد المدة']])}${d.contract_type==='محدد المدة'?inp('contract_end','نهاية العقد','date','',1):'<div></div>'}${inp('basic_salary','الراتب الأساسي (ريال)','number','min="0" step="0.01" inputmode="decimal"')}${inp('housing','بدل السكن (ريال)','number','min="0" inputmode="decimal"')}${inp('transport','بدل النقل (ريال)','number','min="0" inputmode="decimal"')}${inp('iban','رقم الآيبان (IBAN)','text','dir="ltr" maxlength="34" placeholder="SA00 0000 0000 0000 0000 0000"')}${inp('bank','البنك (يتعبّى تلقائياً من الآيبان)','text')}${inp('swift','رمز السويفت (SWIFT)','text','dir="ltr"')}<div></div>${WF.ibanBox(NE.d.iban)}</div>`;
  const row=(l,x)=>`<div><dt>${l}</dt><dd>${x?escH(String(x)):'—'}</dd></div>`,mgn=d.manager_id&&WF.emp(d.manager_id),tot=(Number(d.basic_salary)||0)+(Number(d.housing)||0)+(Number(d.transport)||0);
  const grp=(i,t,rows)=>`<section class="ne-rv"><div class="ne-rvh"><b>${t}</b><button type="button" class="ne-ed" data-ne="go" data-i="${i}">تعديل</button></div><dl>${rows}</dl></section>`;
  return`<h2>المراجعة والحفظ</h2><div class="ne-rvt">${d.photo?`<img src="${escH(d.photo)}" alt="">`:`<span>${escH(ini(d.full_name_ar||'؟'))}</span>`}<div><b>${v('full_name_ar')}</b><small>${v('job_title')} · ${escH(dName(d.department_id))}${d.section?' · '+v('section'):''}</small></div></div>
 ${grp(0,'البيانات الشخصية',row('الاسم بالإنجليزي',d.full_name_en)+row('الجنسية',d.nationality)+row('الجنس',d.gender)+row('رقم الهوية / الإقامة',d.national_id)+row('انتهاء الهوية / الإقامة',d.id_expiry&&fD(d.id_expiry))+row('تاريخ الميلاد',d.birth_date&&fD(d.birth_date))+row('الجوال',d.phone)+row('الإيميل',d.email))}
 ${grp(1,'البيانات الوظيفية',row('الإدارة',dName(d.department_id))+row('القسم',d.section)+row('المسمى الوظيفي',d.job_title)+row('المهنة',d.occupation_group)+row('المدير المباشر',mgn&&mgn.full_name_ar)+row('تاريخ الانضمام',d.hire_date&&fD(d.hire_date))+row('الحالة',d.status)+row('الرقم الوظيفي',d.employee_no||'يتولّد تلقائياً'))}
-${grp(2,'العقد والراتب',row('نوع العقد',d.contract_type)+row('نهاية العقد',d.contract_type==='محدد المدة'&&d.contract_end&&fD(d.contract_end))+row('الراتب الأساسي',d.basic_salary)+row('بدل السكن',d.housing)+row('بدل النقل',d.transport)+row('إجمالي الراتب',tot||'')+row('البنك',d.bank)+row('الآيبان',d.iban))}`};
+${grp(2,'العقد والراتب',row('نوع العقد',d.contract_type)+row('نهاية العقد',d.contract_type==='محدد المدة'&&d.contract_end&&fD(d.contract_end))+row('الراتب الأساسي',d.basic_salary)+row('بدل السكن',d.housing)+row('بدل النقل',d.transport)+row('إجمالي الراتب',tot||'')+row('الآيبان',d.iban)+row('البنك',d.bank)+row('رمز السويفت',d.swift))}`};
 const need=s=>{const d=NE.d;
  if(s===0){if(!d.full_name_ar)return['full_name_ar','اكتب الاسم بالعربي'];if(!d.nationality)return['nationality','اكتب الجنسية']}
  if(s===1){if(!d.department_id)return['department_id','اختر الإدارة'];if(!d.section)return['section','اكتب القسم'];if(!d.job_title)return['job_title','اكتب المسمى الوظيفي'];if(!d.hire_date)return['hire_date','حدد تاريخ الانضمام']}
- if(s===2){if(d.contract_type==='محدد المدة'&&!d.contract_end)return['contract_end','حدد نهاية العقد'];if(d.iban&&!/^SA\d{22}$/i.test(String(d.iban).replace(/\s/g,'')))return['iban','الآيبان لازم يبدأ بـ SA وبعده 22 رقم']}
+ if(s===2){if(d.contract_type==='محدد المدة'&&!d.contract_end)return['contract_end','حدد نهاية العقد'];if(d.iban&&!WF.ibanOk(d.iban))return['iban','رقم الآيبان غير صحيح، تأكد من الأرقام']}
  return null};
 const crumb='<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <a href="#affairs-files">ملفات الموظفين</a> ‹ <span>فتح ملف موظف</span></nav>';
 WF.PG.newemp=()=>{if(me.role!=='hr_admin')return crumb+'<div class="card"><b>فتح ملفات الموظفين للموارد البشرية بس.</b></div>';
@@ -3694,14 +3833,14 @@ const err=(k,t)=>{const m=document.getElementById('neMsg');if(m){m.textContent=t
 const go=i=>{NE.step=i;NE.max=Math.max(NE.max,i);render()};
 const pic=(file,cb)=>{if(!/^image\//.test(file.type))return toast('اختر ملف صورة');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);cb(c.toDataURL('image/jpeg',.85))};im.onerror=()=>toast('ما قدرنا نقرأ الصورة');im.src=r.result};r.readAsDataURL(file)};
 const neSave=async()=>{const d=NE.d,o={};
- for(const k of ['full_name_ar','full_name_en','nationality','gender','national_id','id_expiry','birth_date','phone','email','photo','department_id','section','job_title','occupation_group','manager_id','hire_date','status','contract_type','contract_end','basic_salary','housing','transport','bank','iban','employee_no'])o[k]=d[k]===''||d[k]==null?null:d[k];
+ for(const k of ['full_name_ar','full_name_en','nationality','gender','national_id','id_expiry','birth_date','phone','email','photo','department_id','section','job_title','occupation_group','manager_id','hire_date','status','contract_type','contract_end','basic_salary','housing','transport','bank','swift','iban','employee_no'])o[k]=d[k]===''||d[k]==null?null:d[k];
  for(const k of ['basic_salary','housing','transport'])if(o[k]!=null)o[k]=Number(o[k]);
  if(o.contract_type!=='محدد المدة')o.contract_end=null;if(o.iban)o.iban=o.iban.replace(/\s/g,'').toUpperCase();
  if(!o.employee_no)o.employee_no=String(Math.max(1000,...emps.map(e=>Number(e.employee_no)||0))+1);
  o.is_saudi=isSaudi(o.nationality);o.end_date=null;
  const r=await sb.from('employees').insert({...o,company_id:me.company_id});if(r.error){toast(arErr(r.error));return false}
  NE.done=o;NE.step=ST.length-1;toast('تم فتح ملف '+o.full_name_ar);await refresh();return true};
-document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#neF')&&t.name)NE.d[t.name]=t.value.trim()});
+document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#neF')&&t.name){NE.d[t.name]=t.value.trim();if(t.name==='iban')WF.ibanFill(t.closest('form'),t.value,'ne_',NE.d)}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='ne_photo'&&t.files&&t.files[0]){pic(t.files[0],u=>{NE.d.photo=u;render()});return}
  if(t.id==='ePh'&&t.files&&t.files[0]){pic(t.files[0],u=>{const f=t.closest('form');if(f&&f.elements.photo)f.elements.photo.value=u;const l=f&&f.querySelector('.ne-pic');if(l)l.innerHTML='<img src="'+u+'" alt="صورة الموظف">'});return}
