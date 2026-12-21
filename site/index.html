@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUMIQ – Integrated HR + Intelligence</title>
+<meta name="description" content="HUMIQ: منصة موارد بشرية متكاملة مع طبقة ذكاء تحوّل بيانات الموظفين إلى رؤى وتوصيات وقرارات.">
+<meta name="theme-color" content="#0B1D55">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1D55;--navy2:#081642;--blue:#2563EB;--blue2:#1D4ED8;--sky:#38BDF8;--sky2:#BAE6FD;--ice:#EEF4FF;--bg:#F7F9FE;--ink:#0B1D55;--tx:#1E293B;--mu:#55657F;--ln:#E3EAF6;--ok:#15803D;--r:20px;--sh:0 10px 30px rgba(11,29,85,.08);--sh2:0 24px 60px rgba(11,29,85,.16);--max:1200px;
+--fa:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--fe:Inter,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--fa);color:var(--tx);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[lang=en] body{font-family:var(--fe)}
+.en,.num{font-family:var(--fe)}
+a{color:var(--blue);text-decoration:none}
+img,svg{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:100}.skip:focus{inset-inline-start:8px}
+h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.3;letter-spacing:0}
+html[lang=en] :is(h1,h2,h3){letter-spacing:-.02em}
+p{margin:0}
+
+/* Header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.hd.sc{border-bottom-color:var(--ln);box-shadow:0 6px 20px rgba(11,29,85,.06)}
+.hd .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--navy);font:800 22px var(--fe);letter-spacing:.02em}
+.logo small{display:block;font:500 10.5px var(--fe);color:var(--mu);letter-spacing:.02em;margin-top:-2px}
+.nav{display:flex;gap:4px;margin-inline-start:12px}
+.nav a{color:var(--tx);font-size:15px;font-weight:500;padding:8px 12px;border-radius:10px;transition:background .15s,color .15s}
+.nav a:hover{background:var(--ice);color:var(--blue)}
+.nav a[aria-current=page]{color:var(--blue);background:var(--ice);font-weight:600}
+.hd-act{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.lang{border:1px solid var(--ln);background:#fff;border-radius:10px;height:40px;padding:0 12px;font-weight:600;font-size:14px;cursor:pointer;color:var(--navy)}
+.lang:hover{border-color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.28)}
+.btn.p:hover{box-shadow:0 14px 30px rgba(37,99,235,.36)}
+.btn.g{background:#fff;color:var(--navy);border-color:var(--ln)}.btn.g:hover{border-color:var(--blue);color:var(--blue)}
+.btn.w{background:#fff;color:var(--navy)}
+.btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.sm{height:40px;padding:0 14px;font-size:14px}
+.btn svg{flex:none}
+html[dir=rtl] .flip{transform:scaleX(-1)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:#fff;cursor:pointer;align-items:center;justify-content:center;color:var(--navy)}
+.mnav{display:none}
+
+/* Sections */
+main{display:block;min-height:60vh}
+.sec{padding:96px 0}
+.sec.alt{background:#fff}
+.eyb{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--fe);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--ice);border:1px solid #D6E4FF;border-radius:999px;padding:6px 14px}
+.eyb i{width:6px;height:6px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(56,189,248,.2)}
+.sh{max-width:760px;margin:0 auto 52px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sh h2{font-size:clamp(28px,3.4vw,42px);font-weight:700}
+.sh p{font-size:18px;color:var(--mu)}
+.grad{background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(56,189,248,.22),transparent 60%),radial-gradient(800px 500px at 0% 20%,rgba(37,99,235,.14),transparent 60%),linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:72px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-family:var(--fe);font-size:clamp(36px,4.6vw,60px);font-weight:800;line-height:1.08;margin:18px 0 14px;direction:ltr;text-align:start;letter-spacing:-.03em}
+html[dir=rtl] .hero h1{text-align:right}
+.hero h1 span{display:block}
+.hero .ar-line{font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--navy);margin-bottom:14px}
+.hero .lead{font-size:18px;color:var(--mu);max-width:560px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .note{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--mu)}
+.hero .note span{display:inline-flex;align-items:center;gap:6px}.hero .note svg{color:var(--ok)}
+/* hero visual */
+.hv{position:relative}
+.hv-card{background:#fff;border:1px solid var(--ln);border-radius:24px;box-shadow:var(--sh2);padding:20px;position:relative;z-index:1}
+.hv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.hv-top b{font-size:15px;color:var(--ink)}.hv-dots{display:flex;gap:6px}.hv-dots i{width:9px;height:9px;border-radius:50%;background:#E2E8F0}
+.hv-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hv-k div{background:var(--bg);border:1px solid #EAF0FA;border-radius:14px;padding:12px}
+.hv-k small{display:block;font-size:11.5px;color:var(--mu)}.hv-k b{font:700 22px var(--fe);color:var(--ink)}.hv-k em{font-style:normal;font-size:11px;font-weight:700;color:var(--ok)}
+.hv-k em.dn{color:#B42318}
+.hv-ch{margin-top:12px;background:linear-gradient(180deg,#0B1D55,#132a6e);border-radius:16px;padding:14px 14px 6px;color:#fff}
+.hv-ch small{font-size:12px;color:#BFD0F6}
+.hv-ch svg{display:block;width:100%;height:auto}
+.hv-float{position:absolute;z-index:2;background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh2);padding:12px 14px;display:flex;gap:10px;align-items:flex-start;max-width:280px;animation:float 6s ease-in-out infinite}
+.hv-float.a{inset-inline-end:-22px;bottom:-34px}
+.hv-float.b{inset-inline-start:-26px;top:-30px;animation-delay:-3s}
+.hv-float .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.hv-float b{display:block;font-size:13px;color:var(--ink);line-height:1.45}.hv-float small{display:block;font-size:11.5px;color:var(--mu);line-height:1.5}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Stats */
+.stats{background:var(--navy);color:#fff;padding:34px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{display:flex;flex-direction:column;gap:4px;padding-inline-start:18px;border-inline-start:2px solid rgba(56,189,248,.5)}
+.stat b{font:800 28px var(--fe);color:#fff}.stat span{font-size:14.5px;color:#C7D6F7}
+
+/* Cards */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:28px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:#C9DAFB}
+.card h3{font-size:20px;font-weight:700}
+.card p{color:var(--mu);font-size:15.5px}
+.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#EAF1FE,#DDF3FE);color:var(--blue);flex:none}
+.ico.dk{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+.tag{display:inline-block;font:600 11.5px var(--fe);color:var(--blue);letter-spacing:.04em}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;margin-top:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--ice);color:var(--blue2)}
+
+/* Pillars */
+.pillar{position:relative;overflow:hidden}
+.pillar .n{position:absolute;inset-inline-end:22px;top:14px;font:800 54px var(--fe);color:#EEF3FC;line-height:1}
+
+/* Intelligence modules */
+.mods{background:linear-gradient(180deg,var(--navy) 0%,#0E2468 100%);color:#fff;position:relative;overflow:hidden}
+.mods::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 10% 0%,rgba(56,189,248,.18),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(37,99,235,.3),transparent 60%);pointer-events:none}
+.mods .sh h2{color:#fff}.mods .sh p{color:#C7D6F7}.mods .eyb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--sky2)}
+.mod{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:background .2s,transform .2s,border-color .2s}
+.mod:hover{background:rgba(255,255,255,.09);transform:translateY(-4px);border-color:rgba(56,189,248,.5)}
+.mod .ico{background:rgba(56,189,248,.14);color:var(--sky)}
+.mod h3{color:#fff;font-size:18px}.mod .en{font-size:12.5px;color:var(--sky2);font-weight:600}.mod p{color:#C7D6F7;font-size:14.5px}
+
+/* Insight demo */
+.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.ins ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ins li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.ins li .ck{flex:none;width:28px;height:28px;border-radius:9px;background:#E7F6EC;color:var(--ok);display:grid;place-items:center;margin-top:2px}
+.icard{background:#fff;border:1px solid var(--ln);border-radius:22px;box-shadow:var(--sh2);padding:24px;border-top:5px solid #DC2626;display:flex;flex-direction:column;gap:12px}
+.icard .sev{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;background:#FDECEA;color:#B42318}
+.icard h4{font-size:18px}
+.icard dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.icard dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}
+.icard dt{font-weight:700;font-size:13px;color:var(--blue)}.icard dd{margin:0;font-size:14.5px;color:var(--tx)}
+.icard .rc dd{background:var(--ice);border-radius:10px;padding:8px 12px;color:var(--navy);font-weight:500}
+.icard .iv{font:700 18px var(--fe);color:#B42318}
+.icard footer{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);border-top:1px solid var(--ln);padding-top:10px}.icard footer b{color:var(--tx)}
+.demo-l{font-size:12px;color:var(--mu);text-align:center;margin-top:10px}
+
+/* CTA band */
+.band{background:linear-gradient(120deg,var(--navy),var(--blue));border-radius:28px;padding:56px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%);inset-inline-end:-120px;top:-160px}
+.band h2{color:#fff;font-size:clamp(26px,3vw,36px)}.band p{color:#D6E2FF;font-size:17px;margin-top:10px}
+.band .ctas{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+
+/* Page hero */
+.phero{background:radial-gradient(800px 400px at 80% -20%,rgba(56,189,248,.18),transparent 60%),linear-gradient(180deg,#fff,var(--bg));padding:72px 0 56px;text-align:center}
+.phero .wrap{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:820px}
+.phero h1{font-size:clamp(32px,4vw,50px);font-weight:700}
+.phero p{font-size:18.5px;color:var(--mu)}
+
+/* Solutions */
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:72px;z-index:20;background:rgba(247,249,254,.92);backdrop-filter:blur(10px);padding:14px 0;margin-bottom:12px}
+.chips a{font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--ln);border-radius:999px;padding:7px 14px}
+.chips a:hover{border-color:var(--blue);color:var(--blue)}
+.sol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;background:#fff;border:1px solid var(--ln);border-radius:26px;padding:40px;box-shadow:var(--sh);scroll-margin-top:150px}
+.sol+.sol{margin-top:24px}
+.sol .hd2{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.sol h2{font-size:28px}.sol .en{display:block;font-size:13px;color:var(--blue);font-weight:600}
+.sol .desc{font-size:16.5px;color:var(--mu)}
+.sol h4{font-size:15px;margin-bottom:10px}
+.sol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sol li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.sol li svg{flex:none;color:var(--blue);margin-top:4px}
+.qbox{background:var(--bg);border:1px solid #EAF0FA;border-radius:18px;padding:20px;margin-top:18px}
+.qbox li{font-size:14.5px;color:var(--navy)}
+.qbox li::before{content:"؟";font-weight:800;color:var(--sky);margin-inline-end:6px}
+html[lang=en] .qbox li::before{content:"?"}
+.qbox li svg{display:none}
+
+/* How it works */
+.flow{position:relative;display:flex;flex-direction:column;gap:22px}
+.flow::before{content:"";position:absolute;inset-inline-start:31px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,var(--blue),var(--sky))}
+.step{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px}
+.step .bul{width:64px;height:64px;border-radius:20px;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;font:800 22px var(--fe);color:var(--blue);position:relative;z-index:1;box-shadow:0 0 0 8px var(--bg)}
+.step .card{padding:26px}
+.step .card .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.step ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.step ul li{font-size:13px;font-weight:600;background:var(--ice);color:var(--blue2);border-radius:999px;padding:5px 12px}
+.princ .card{padding:24px}
+
+/* Pricing */
+.tog{display:inline-flex;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:5px;gap:4px;margin:0 auto 40px}
+.tog button{border:0;background:transparent;padding:9px 18px;border-radius:10px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mu)}
+.tog button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tog .save{font-size:11.5px;color:var(--ok);font-weight:700;margin-inline-start:6px}
+.tog button[aria-pressed=true] .save{color:var(--sky2)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--ln);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh);position:relative}
+.plan.hot{border:2px solid var(--blue);box-shadow:0 24px 60px rgba(37,99,235,.2);transform:translateY(-8px)}
+.plan .badge{position:absolute;top:-13px;inset-inline-start:24px;background:linear-gradient(90deg,var(--blue),var(--sky));color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:20px}.plan .who{font-size:14px;color:var(--mu);min-height:44px}
+.plan .pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plan .pr b{font:800 38px var(--fe);color:var(--ink)}.plan .pr span{font-size:14px;color:var(--mu)}
+.plan .pr .cus{font:800 30px var(--fa);color:var(--ink)}
+.plan .sub{font-size:12.5px;color:var(--mu);min-height:20px}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan li{display:flex;gap:9px;font-size:14.5px;align-items:flex-start}.plan li svg{flex:none;color:var(--ok);margin-top:4px}
+.plan .btn{width:100%}
+.pnote{text-align:center;color:var(--mu);font-size:14px;margin-top:26px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--ln);border-radius:20px;overflow:hidden;font-size:14.5px}
+.cmp th,.cmp td{padding:14px 16px;text-align:center;border-bottom:1px solid #EEF2F9}
+.cmp th:first-child,.cmp td:first-child{text-align:start;font-weight:500}
+.cmp thead th{background:var(--bg);font-weight:700;color:var(--ink)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .y{color:var(--ok)}.cmp .x{color:#CBD5E1}
+.tw{overflow-x:auto;border-radius:20px}
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq details{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 22px var(--fe);color:var(--blue);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--mu)}
+
+/* About */
+.vm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.vm .card{padding:34px}
+.vm .card.dk{background:linear-gradient(135deg,var(--navy),#16307f);border-color:var(--navy)}
+.vm .card.dk h3{color:#fff}.vm .card.dk p{color:#D6E2FF}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.story p{font-size:17px;color:var(--mu);margin-top:14px}
+.quote{background:#fff;border:1px solid var(--ln);border-radius:24px;padding:34px;box-shadow:var(--sh);font-size:20px;font-weight:600;color:var(--navy);line-height:1.7;position:relative}
+.quote::before{content:"“";position:absolute;top:-10px;inset-inline-start:24px;font:800 80px Georgia,serif;color:var(--sky);line-height:1}
+
+/* Contact */
+.ct{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.form{background:#fff;border:1px solid var(--ln);border-radius:24px;padding:32px;box-shadow:var(--sh)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:14px;font-weight:600;color:var(--ink)}
+.fld label .rq{color:#DC2626}
+.fld :is(input,select,textarea){width:100%;border:1px solid #D6DFEE;background:#FBFCFF;border-radius:12px;padding:0 14px;height:50px;font-size:15px;transition:border-color .15s,box-shadow .15s}
+.fld textarea{height:auto;min-height:140px;padding:12px 14px;resize:vertical;line-height:1.7}
+.fld :is(input,select,textarea):focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12);background:#fff}
+.fld .err{font-size:12.5px;color:#B42318;min-height:0}
+.fld.bad :is(input,select,textarea){border-color:#DC2626}
+.fld input[type=tel],.fld input[type=email]{direction:ltr;text-align:start}
+html[dir=rtl] .fld input[type=tel],html[dir=rtl] .fld input[type=email]{text-align:right}
+.hp{position:absolute!important;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mu);grid-column:1/-1}
+.cons input{width:18px;height:18px;margin-top:4px;accent-color:var(--blue);flex:none}
+.fsub{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.fsub small{color:var(--mu);font-size:13px}
+.notice{border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;display:flex;gap:10px;align-items:flex-start}
+.notice.info{background:#FFF8E6;border:1px solid #FDE7B0;color:#7A4B00}
+.notice.ok{background:#E9F7EF;border:1px solid #BFE6CD;color:#14532D}
+.notice.bad{background:#FDECEA;border:1px solid #F8C9C4;color:#7F1D1D}
+.done{text-align:center;padding:30px 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.done .big{width:76px;height:76px;border-radius:50%;background:#E7F6EC;color:var(--ok);display:grid;place-items:center;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.done h3{font-size:24px}.done .ref{font:700 15px var(--fe);background:var(--bg);border:1px dashed #C9D6EE;border-radius:10px;padding:6px 14px;color:var(--navy)}
+.side{display:flex;flex-direction:column;gap:18px}
+.side .card{padding:24px}
+.steps3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+.steps3 li{display:flex;gap:12px;align-items:flex-start;font-size:15px;counter-increment:s}
+.steps3 li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:9px;background:var(--ice);color:var(--blue);font:700 14px var(--fe);display:grid;place-items:center}
+
+/* Footer */
+.ft{background:var(--navy2);color:#C7D6F7;padding:64px 0 28px;margin-top:0}
+.ft .top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.ft .logo{color:#fff}.ft .logo small{color:#9FB3E0}
+.ft p{font-size:14.5px;margin-top:14px;max-width:340px}
+.ft h4{color:#fff;font-size:15px;margin-bottom:14px}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ft a{color:#C7D6F7;font-size:14.5px}.ft a:hover{color:#fff}
+.ft .bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:22px;font-size:13px;color:#9FB3E0}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.page-in{animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* Ask HUMIQ */
+.ask-fab{position:fixed;inset-inline-end:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 16px 40px rgba(11,29,85,.35);cursor:pointer;font-weight:600;font-size:15px;transition:transform .2s}
+html[dir=rtl] .ask-fab{padding:8px 8px 8px 18px}
+.ask-fab:hover{transform:translateY(-2px)}
+.ask-fab .bot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1E3A8A,var(--blue));display:grid;place-items:center}
+.ask-fab .pulse{position:absolute;top:6px;inset-inline-start:40px;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(56,189,248,.6);animation:pl 2s infinite}
+html[dir=rtl] .ask-fab .pulse{inset-inline-start:auto;inset-inline-end:40px}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+.ask{position:fixed;inset-inline-end:22px;bottom:22px;z-index:70;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 44px));background:#fff;border:1px solid var(--ln);border-radius:24px;box-shadow:0 30px 80px rgba(11,29,85,.3);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:askin .25s ease}
+html[dir=rtl] .ask{transform-origin:bottom left}
+.ask[hidden]{display:none}
+@keyframes askin{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+.ask-h{background:linear-gradient(135deg,var(--navy),#1A3690);color:#fff;padding:16px 16px 14px;display:flex;gap:12px;align-items:center}
+.ask-h .bot{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.ask-h b{display:block;font:700 16px var(--fe)}.ask-h small{display:flex;align-items:center;gap:6px;font-size:12px;color:#C7D6F7;line-height:1.4}
+.ask-h small i{width:7px;height:7px;border-radius:50%;background:#FBBF24;flex:none}.ask-h small i.on{background:#4ADE80}
+.ask-x{margin-inline-start:auto;width:36px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.ask-x:hover{background:rgba(255,255,255,.2)}
+.ask-b{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.75;white-space:pre-line}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff;border-end-end-radius:5px}
+.msg.b{align-self:flex-start;background:#fff;border:1px solid var(--ln);color:var(--tx);border-end-start-radius:5px}
+.msg .src{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--ln);font-size:12px;color:var(--mu);white-space:normal}
+.msg .src a{font-weight:600}
+.msg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;white-space:normal}
+.msg .acts .btn{height:36px;font-size:13px;padding:0 12px}
+.msg.nf{border-color:#FDE7B0;background:#FFFBF0}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#94A3B8;animation:ty 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes ty{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.ask-s{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;background:var(--bg)}
+.ask-s[hidden]{display:none}
+.ask-s button{border:1px solid #D6E4FF;background:#fff;color:var(--blue2);font-size:12.5px;font-weight:600;border-radius:999px;padding:6px 12px;cursor:pointer}
+.ask-s button:hover{background:var(--ice)}
+.ask-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--ln);background:#fff}
+.ask-f input{flex:1;height:46px;border:1px solid #D6DFEE;border-radius:12px;padding:0 14px;font-size:15px;min-width:0}
+.ask-f input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.ask-f button{width:46px;height:46px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.ask-f button:disabled{opacity:.5;cursor:default}
+.ask-d{font-size:11px;color:var(--mu);text-align:center;padding:0 12px 10px;background:#fff}
+
+/* Responsive */
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan.hot{transform:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.ft .top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.nav,.hd-act .btn.g{display:none}.burger{display:inline-flex}
+ .mnav{display:block;position:fixed;inset:72px 0 auto;background:#fff;border-bottom:1px solid var(--ln);box-shadow:0 20px 40px rgba(11,29,85,.12);padding:12px 20px 20px;z-index:49}
+ .mnav[hidden]{display:none}.mnav a{display:block;padding:12px 6px;border-bottom:1px solid #F1F4FA;color:var(--tx);font-weight:500;font-size:16px}.mnav a[aria-current=page]{color:var(--blue)}.mnav .btn{margin-top:14px;width:100%}
+ .hero .wrap,.ins,.story,.ct,.sol{grid-template-columns:minmax(0,1fr)}.hero{padding:48px 0 80px}.hv{max-width:560px;margin:0 auto;width:100%}
+ .g3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .wrap{grid-template-columns:repeat(2,1fr)}.band{grid-template-columns:minmax(0,1fr);padding:40px}
+ .step .card .in{grid-template-columns:minmax(0,1fr)}.sec{padding:72px 0}.sol{padding:28px}}
+@media (max-width:640px){.wrap{width:calc(100% - 32px)}.g3,.g2,.g4,.vm,.plans{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:minmax(0,1fr)}
+ .hd .wrap{height:64px}.mnav{inset:64px 0 auto}.chips{top:64px}.hd-act .btn.p{display:none}
+ .hv-float{display:none}.hv-k b{font-size:18px}.sec{padding:56px 0}.sh{margin-bottom:34px}.sh p,.phero p{font-size:16px}
+ .flow::before{inset-inline-start:21px}.step{grid-template-columns:44px minmax(0,1fr);gap:12px}.step .bul{width:44px;height:44px;border-radius:14px;font-size:17px}
+ .icard dl div{grid-template-columns:minmax(0,1fr);gap:2px}.band{padding:30px 22px;border-radius:22px}.form{padding:22px}.ft .top{grid-template-columns:minmax(0,1fr)}
+ .ask{inset:auto 0 0 0;width:100%;height:min(88vh,680px);border-radius:22px 22px 0 0}.ask-fab span.t{display:none}.ask-fab{padding:8px!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" id="skip">تخطَّ إلى المحتوى</a>
+<header class="hd" id="hd"></header>
+<nav class="mnav" id="mnav" hidden aria-label="القائمة"></nav>
+<main id="app" tabindex="-1"></main>
+<footer class="ft" id="ft"></footer>
+<button class="ask-fab" id="askFab" type="button" aria-haspopup="dialog" aria-controls="ask"></button>
+<section class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden></section>
+
+<script>
+/* =====================================================================
+   HUMIQ Marketing Site
+   - إعدادات قابلة للتعديل من config.json (الأسعار، الباقات، روابط الخدمات الخلفية)
+   - التواصل والمساعد يرسلان لخدمات حقيقية لما تُضبط روابطها، وبدونها يعرضان الوضع بصدق.
+   - لا يُحفظ أي بيان من بيانات الزوار في المتصفح (ولا localStorage)؛ نحفظ تفضيل اللغة فقط.
+   ===================================================================== */
+const DEFAULT_CONFIG={
+  contactEndpoint:"",      // POST JSON → {ok:true, reference:"..."}
+  assistantEndpoint:"",    // POST JSON {question, lang, history} → {answer, sources:[{title,url}], confident:true|false}
+  handoffEndpoint:"",      // POST JSON {question, lang, transcript} (اختياري) لتحويل سؤال المساعد للفريق
+  salesEmail:"",           // بريد بديل يظهر عند عدم ربط النموذج
+  demoUrl:"https://malghamdi-oss.github.io/HUMIQ/?as=hr",     // رابط المنصة الأساسية
+  currency:{ar:"ريال",en:"SAR"},
+  annualDiscount:15,
+  plans:[
+    {id:"starter",monthly:1490,limit:50,hot:false,
+      name:{ar:"Starter",en:"Starter"},who:{ar:"للمنشآت الصغيرة اللي تبدأ تنظّم مواردها البشرية",en:"For small teams starting to organize HR"},
+      features:{ar:["حتى 50 موظف","ملفات الموظفين والمستندات","الإجازات والطلبات","مسارات موافقات أساسية","لوحة مؤشرات رئيسية","دعم عبر البريد"],en:["Up to 50 employees","Employee files & documents","Leave & requests","Basic approval workflows","Core KPI dashboard","Email support"]}},
+    {id:"growth",monthly:3900,limit:200,hot:true,
+      name:{ar:"Growth",en:"Growth"},who:{ar:"للشركات النامية اللي تبي تشغيل متكامل وتحليلات",en:"For growing companies needing full operations & analytics"},
+      features:{ar:["حتى 200 موظف","كل مزايا Starter","التوظيف والانضمام","العقود وفترة التجربة","التوطين ومتابعة النسب","People Analytics وOrganizational Health","مسارات موافقات مخصّصة"],en:["Up to 200 employees","Everything in Starter","Hiring & onboarding","Contracts & probation","Saudization tracking","People Analytics & Organizational Health","Custom approval workflows"]}},
+    {id:"intelligence",monthly:7900,limit:500,hot:false,
+      name:{ar:"Intelligence",en:"Intelligence"},who:{ar:"للإدارات التنفيذية اللي تبني قراراتها على البيانات",en:"For leadership teams making data-driven decisions"},
+      features:{ar:["حتى 500 موظف","كل مزايا Growth","Workforce وPredictive Intelligence","Financial Impact","Executive Insights والرؤى الاستراتيجية","تقارير قابلة للتصدير","مدير نجاح مخصّص"],en:["Up to 500 employees","Everything in Growth","Workforce & Predictive Intelligence","Financial Impact","Executive & Strategic Insights","Exportable reports","Dedicated success manager"]}},
+    {id:"enterprise",monthly:null,limit:null,hot:false,
+      name:{ar:"Enterprise",en:"Enterprise"},who:{ar:"للمجموعات والمنشآت الكبيرة بمتطلبات خاصة",en:"For large organizations with custom needs"},
+      features:{ar:["عدد موظفين غير محدود","كل مزايا Intelligence","ربط مع أنظمة الرواتب والحضور","صلاحيات وهيكل متعدد الكيانات","اتفاقية مستوى خدمة","تهيئة وتدريب مخصّص"],en:["Unlimited employees","Everything in Intelligence","Payroll & attendance integrations","Multi-entity structure & permissions","Service level agreement","Tailored onboarding & training"]}}
+  ],
+  priceNote:{ar:"الأسعار شهرية بالريال السعودي ولا تشمل ضريبة القيمة المضافة. الأسعار والمزايا قابلة للتعديل من إعدادات النظام.",en:"Monthly prices in SAR, excluding VAT. Prices and features are configurable from system settings."}
+};
+let CFG=JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+let LANG='ar';try{const l=localStorage.getItem('humiq-site-lang');if(l==='en'||l==='ar')LANG=l}catch(_){}
+try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')LANG=q}catch(_){}
+
+/* ---------- أيقونات ---------- */
+const I={
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ users:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 21c0-3.5 2.7-6 6-6s6 2.5 6 6M16 3.5a4 4 0 0 1 0 7.5M21 21c0-3-1.7-5.3-4-5.8"/>',
+ chart:'<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+ trend:'<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>',money:'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+ flow:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/><path d="m13 12 3 3-3 3"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/>',
+ plus:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+ handshake:'<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 0-2.8 0L11 11a1 1 0 1 1-3-3l2.8-2.8a4 4 0 0 1 5.7 0L22 10.7M2 10.7 6 6.8M6 17l-4-4"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',layers:'<path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/>'
+};
+const ic=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]||''}</svg>`;
+const BOT=(s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="10" stroke="#BAE6FD" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="4" r="3" fill="#38BDF8"/><rect x="7" y="10" width="34" height="28" rx="11" fill="#fff"/><rect x="11" y="16" width="26" height="14" rx="7" fill="#0B1D55"/><circle cx="18.5" cy="23" r="3" fill="#38BDF8"><animate attributeName="r" values="3;3;.6;3;3" keyTimes="0;.45;.5;.55;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="29.5" cy="23" r="3" fill="#38BDF8"><animate attributeName="r" values="3;3;.6;3;3" keyTimes="0;.45;.5;.55;1" dur="4s" repeatCount="indefinite"/></circle><rect x="3" y="20" width="4" height="9" rx="2" fill="#BAE6FD"/><rect x="41" y="20" width="4" height="9" rx="2" fill="#BAE6FD"/><path d="M17 43h14" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/></svg>`;
+const LOGO=(c='#0B1D55')=>`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="7" cy="6" r="4" fill="${c}"/><rect x="3" y="13" width="8" height="18" rx="4" fill="${c}"/><rect x="13" y="8" width="8" height="23" rx="4" fill="#2563EB"/><rect x="23" y="3" width="8" height="28" rx="4" fill="#38BDF8"/></svg>`;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>new Intl.NumberFormat('en-US').format(n);
+
+/* ---------- المحتوى (عربي / إنجليزي) ---------- */
+const C={
+ar:{
+ dir:'rtl',skip:'تخطَّ إلى المحتوى',switch:'English',switchL:'Switch to English',
+ nav:[['home','الرئيسية'],['solutions','الحلول'],['how','كيف يعمل HUMIQ'],['pricing','الأسعار'],['about','من نحن'],['contact','تواصل معنا']],
+ demo:'جرّب المنصة',book:'اطلب عرضاً توضيحياً',menu:'القائمة',
+ hero:{eyb:'Integrated HR + Intelligence',ar:'من إدارة الموارد البشرية… إلى ذكاء الموارد البشرية.',lead:'HUMIQ منصة واحدة تجمع عمليات الموارد البشرية اليومية مع طبقة ذكاء تحلّل بيانات موظفيك، وتكشف المخاطر والفرص، وتقدّم توصيات واضحة تدعم قرارات الإدارة.',c1:'اكتشف المنصة',c2:'تواصل معنا',n:['عربي وإنجليزي بالكامل','مصمّم لمتطلبات السوق السعودي','رؤى مع السبب ومستوى الثقة']},
+ hv:{t:'اللوحة التنفيذية',k:[['عدد الموظفين','245','+4.7%'],['معدل الدوران','6.1%','-1.2'],['نسبة التوطين','38%','+2.4']],ch:'عدد الموظفين · آخر 12 شهر مقابل السنة الماضية',f1:['فجوة توطين في مهنتين','الأثر: 410 ألف ريال سنوياً'],f2:['3 موظفين بخطر مغادرة مرتفع','التوصية: جلسات بقاء خلال أسبوعين']},
+ stats:[['8','حلول متكاملة في منصة واحدة'],['6','وحدات ذكاء للموارد البشرية'],['2','لغتان بدعم كامل لـ RTL وLTR'],['1','مصدر موحّد لكل مؤشر']],
+ val:{eyb:'لماذا HUMIQ',h:'أكثر من نظام موارد بشرية',p:'أغلب الأنظمة تسجّل البيانات. HUMIQ يحوّلها إلى فهم، ثم إلى قرار.',items:[['grid','متكامل','كل عمليات الموارد البشرية في مكان واحد: الملفات، التوظيف، العقود، الإجازات، الموافقات، والتوطين، بدون جداول متفرقة.'],['spark','ذكي','طبقة تحليلات موحّدة تقرأ بياناتك وتكشف الاتجاهات والمخاطر قبل ما تصير مشكلة.'],['target','جاهز للقرار','كل رؤية تعرض المشكلة وأسبابها وأثرها المالي والتوصية والمسؤول، عشان تنتقل من المعلومة إلى الإجراء.']]},
+ feat:{eyb:'أبرز المزايا',h:'كل ما يحتاجه فريق الموارد البشرية',p:'مزايا تشغيلية يومية مبنية على بيانات نظيفة تغذّي طبقة الذكاء تلقائياً.',items:[['file','ملف موظف موحّد','بيانات شخصية ووظيفية ومالية ومستندات، مع قراءة تلقائية لبيانات العقد والتحقق من الآيبان.'],['plus','التوظيف والانضمام','من العرض الوظيفي وقبول المرشح إلى فتح الملف والترحيب وإشعار المدير والتقنية.'],['brief','العقود وفترة التجربة','تنبيهات قبل انتهاء العقود والتجربة، وقرارات تجديد أو تثبيت موثّقة.'],['flag','التوطين','متابعة نسب التوطين لكل مهنة، وتنبيه مبكر قبل النزول تحت المطلوب.'],['flow','مسارات الموافقات','مسارات قابلة للتخصيص للطلبات والإجازات مع تفويض وتتبّع لكل خطوة.'],['spark','مساعد Ask HUMIQ','اسأل عن بياناتك بلغتك واحصل على إجابة مباشرة داخل المنصة.']]},
+ mods:{eyb:'HR Intelligence',h:'ست وحدات ذكاء تعمل فوق بياناتك',p:'نفس تعريف المؤشر في كل الوحدات، وكل رقم معروف مصدره وآخر تحديث له.',more:'استكشف الحلول'},
+ ins:{eyb:'من البيانات إلى القرار',h:'رؤى استراتيجية، مو مجرد أرقام',p:'بدل ما تعرض لك HUMIQ رقماً وتتركك تفسّره، تشرح لك وش صاير وليش، وكم يكلّف، ووش الخطوة الجاية.',li:['المشكلة بلغة واضحة وغير تقنية','الأسباب المرتبطة بها من بياناتك','الأثر المالي التقديري مع افتراضاته','توصية محددة بمسؤول ومدى زمني ومستوى ثقة'],
+   card:{sev:'أولوية عالية',t:'فجوة توطين في مهنتين',pr:'مهنتا المبيعات والمشتريات تحت نسبة التوطين المطلوبة، والفجوة 4 موظفين سعوديين.',ca:'حصة السعوديين من تعيينات آخر 12 شهر أقل من النسبة العامة.',im:'خطر النزول في النطاق وتقييد التأشيرات.',iv:'410 ألف ريال سنوياً',rc:'توظيف 4 سعوديين خلال 90 يوماً مع الاستفادة من برامج دعم التوظيف.',ow:'الموارد البشرية',hz:'90 يوم',cf:'عالية',l:['المشكلة','الأسباب','الأثر','التوصية'],f:['المسؤول','المدى','الثقة']},demo:'مثال توضيحي ببيانات تجريبية'},
+ band:{h:'جاهز تنقل الموارد البشرية من التشغيل إلى الذكاء؟',p:'شاهد HUMIQ على بيانات تجريبية، أو تكلّم مع فريقنا عن احتياج منشأتك.'},
+ sol:{eyb:'الحلول',h:'ثمانية حلول. منصة واحدة.',p:'حلول تشغيلية وتحليلية مترابطة، كل حل يغذّي الثاني بنفس البيانات.',cap:'القدرات',q:'أسئلة يجاوبها',items:[
+  ['hr','grid','HR Management','إدارة الموارد البشرية','الأساس التشغيلي: كل ما يخص الموظف من أول يوم إلى نهاية الخدمة في سجل واحد موثوق.',['ملف موظف شامل بالإدارة والقسم والمهنة والمسمى','التوظيف والانضمام والعرض الوظيفي بصيغة PDF','العقود وفترة التجربة ونهاية الخدمة','الإجازات والاستئذان والطلبات','استيراد الموظفين من Excel'],['مين عقده ينتهي خلال 60 يوماً؟','كم رصيد إجازة موظف معيّن؟']],
+  ['people','chart','People Analytics','تحليلات الموظفين','فهم تركيبة القوى العاملة وحركتها بدقة، مع تقسيم حسب الإدارة والمهنة والفترة.',['العدد والتوزيع والتركيبة','الدوران والاحتفاظ شهرياً وسنوياً','الغياب والإجازات المرضية','مقارنة الإدارات والفترات'],['وين يتركز الدوران؟','كيف تغيّر عدد الموظفين مقارنة بالسنة الماضية؟']],
+  ['workforce','users','Workforce Intelligence','ذكاء القوى العاملة','تخطيط رأس المال البشري: الاحتياج، والتوطين، والوظائف الحرجة، وسيناريوهات التوسّع.',['خطة الاحتياج الوظيفي','التوطين حسب المهنة ومرونته','التعاقب على الوظائف الحرجة','محاكاة أثر التوظيف على النسبة والتكلفة'],['كم موظف نحتاج السنة الجاية؟','وش أثر توظيف 10 على نسبة التوطين؟']],
+  ['health','heart','Organizational Health','صحة المنظمة','مؤشر مركّب يقيس متانة المنظمة ويحدّد الإدارات اللي تحتاج تدخل.',['مؤشر صحة من 0 إلى 100','الاحتفاظ والاستقرار والامتثال والهيكل','مقارنة الإدارات','اتجاه المؤشر عبر الزمن'],['أي إدارة صحتها أضعف، وليش؟','وش العامل الأكثر تأثيراً؟']],
+  ['predictive','trend','Predictive Intelligence','الذكاء التنبؤي','قراءة مبكرة لما قد يحدث، مع مستوى الثقة وحدود البيانات لكل توقّع.',['مخاطر المغادرة لكل موظف وإدارة','العوامل المرتبطة بالدوران','توقّع الاحتياج ومخاطر الامتثال','مستوى الثقة لكل توقّع'],['مين معرّض يغادر خلال 90 يوماً؟','أي تدخّل نجرّبه أول؟']],
+  ['financial','money','Financial Impact','الأثر المالي','ترجمة بيانات القوى العاملة إلى أرقام مالية تفهمها الإدارة والمالية.',['التكلفة الشهرية والسنوية للقوى العاملة','التكلفة حسب الإدارة والتغيّر السنوي','تكلفة الدوران ومخاطر المغادرة','التزام مكافأة نهاية الخدمة'],['كم تكلّفنا القوى العاملة سنوياً؟','وين ترتفع التكلفة أسرع من النمو؟']],
+  ['executive','brief','Executive Insights','الرؤى التنفيذية','ملخص استراتيجي للإدارة العليا: أهم المخاطر والفرص والقرارات المطلوبة بلغة الأعمال.',['اللوحة التنفيذية والخلاصة','الرؤى الاستراتيجية: المشكلة والسبب والأثر والتوصية','التنبيهات الذكية للمخاطر والفرص','تقارير قابلة للتصدير'],['وش أهم 3 قرارات هالشهر؟','جهّز ملخص لمجلس الإدارة']],
+  ['workflow','flow','Workflow Automation','أتمتة سير العمل','مسارات موافقات وإشعارات تلقائية تختصر الوقت وتضمن ما يضيع أي طلب.',['مسارات موافقات قابلة للتخصيص','التفويض أثناء الغياب','إشعارات للمدير والتقنية والموظف','تتبّع حالة كل طلب ومدته'],['وين متعطّل هالطلب؟','مين يعتمد بدل المدير الغائب؟']]]},
+ how:{eyb:'كيف يعمل HUMIQ',h:'رحلة البيانات: من الإدخال إلى القرار',p:'خمس مراحل متصلة تحوّل البيانات اليومية إلى قرارات مبنية على دليل.',steps:[
+  ['db','إدخال البيانات','تدخل البيانات من مصادر متعددة: إدخال مباشر في ملف الموظف، استيراد من Excel، قراءة بيانات العقد تلقائياً، والطلبات اليومية.',['ملفات الموظفين','Excel','العقود','الطلبات والإجازات','ربط الرواتب والحضور (قريباً)']],
+  ['shield','التوحيد والتحقق','تُوحَّد التعريفات ويُتحقَّق من الجودة. كل مصدر له حالة واضحة: متصل، أو بيانات ناقصة، أو غير متصل، مع آخر تحديث.',['قاموس مؤشرات موحّد','حالة كل مصدر','التحقق من الآيبان والحقول الإلزامية']],
+  ['chart','التحليل','تُحسب المؤشرات والاتجاهات والمقارنات حسب الإدارة والفترة، مع مقارنة تاريخية بنفس الفترة من السنة الماضية.',['المؤشرات الرئيسية','الاتجاهات','مقارنة الإدارات','المقارنة السنوية']],
+  ['eye','الرؤى والتوقعات','ترصد طبقة الذكاء المخاطر والفرص وتقدّر الاحتمالات، مع ذكر السبب ومستوى الثقة وحدود البيانات.',['مخاطر المغادرة','فجوات التوطين','تنبيهات العقود','الأثر المالي']],
+  ['target','التوصيات ودعم القرار','لكل رؤية توصية محددة بمسؤول ومدى زمني، وتنتقل مباشرة إلى سير العمل للتنفيذ والمتابعة.',['المشكلة والسبب والأثر','توصية ومسؤول','تنفيذ عبر سير العمل','متابعة الأثر']]],
+  pr:{h:'مبادئ نلتزم فيها',items:[['eye','الشفافية','كل رقم معروف مصدره وتعريفه وآخر تحديث له.'],['alert','لا تخمين','إذا البيانات ناقصة يظهر المؤشر "غير متاح" مع السبب، بدل رقم مضلّل.'],['bulb','قابل للتفسير','التوقعات مرفقة بالعوامل ومستوى الثقة، ونتجنب الصناديق السوداء.'],['lock','الخصوصية','كل مستخدم يشوف اللي تسمح له صلاحياته فقط.']]}},
+ price:{eyb:'الأسعار',h:'باقات واضحة بأسعار ثابتة',p:'اختر الباقة المناسبة لحجم منشأتك، وانتقل لباقة أعلى متى ما احتجت.',m:'شهري',y:'سنوي',save:'وفّر',per:'/ شهرياً',billedY:'يُدفع سنوياً',billedM:'يُدفع شهرياً',custom:'حسب الاحتياج',customSub:'تسعير مخصّص لمنشأتك',cta:'ابدأ الآن',ctaE:'تواصل مع المبيعات',hot:'الأكثر اختياراً',cmpH:'مقارنة الباقات',cmpF:'الميزة',
+  rows:[['ملفات الموظفين والطلبات',[1,1,1,1]],['مسارات الموافقات',[1,1,1,1]],['التوظيف والانضمام',[0,1,1,1]],['العقود وفترة التجربة',[0,1,1,1]],['التوطين',[0,1,1,1]],['People Analytics',[0,1,1,1]],['Organizational Health',[0,1,1,1]],['Workforce Intelligence',[0,0,1,1]],['Predictive Intelligence',[0,0,1,1]],['Financial Impact',[0,0,1,1]],['Executive Insights',[0,0,1,1]],['التكامل مع أنظمة أخرى',[0,0,0,1]]],
+  faqH:'أسئلة شائعة',faq:[['هل فيه عقد طويل؟','تقدر تختار الدفع الشهري أو السنوي. الدفع السنوي يعطيك خصماً على السعر الشهري.'],['هل أقدر أغيّر الباقة لاحقاً؟','نعم، تقدر تنتقل لباقة أعلى متى ما زاد عدد موظفيك أو احتجت وحدات ذكاء إضافية.'],['هل أقدر أجرّب المنصة قبل الاشتراك؟','نعم، فيه نسخة تجريبية ببيانات شركة افتراضية تقدر تفتحها من زر "جرّب المنصة"، وتقدر تطلب عرضاً توضيحياً مع الفريق.'],['هل الأسعار تشمل الضريبة؟','لا، الأسعار المعروضة لا تشمل ضريبة القيمة المضافة.']]},
+ about:{eyb:'من نحن',h:'نبني مستقبل الموارد البشرية القائم على الذكاء',p:'HUMIQ وُلدت من سؤال بسيط: ليش بيانات الموظفين موجودة، لكن القرارات ما زالت تعتمد على التخمين؟',v:['الرؤية','أن تكون HUMIQ المنصة المرجعية لذكاء الموارد البشرية في المنطقة، حيث يُبنى كل قرار يخص الناس على فهم واضح وبيانات موثوقة.'],m:['الرسالة','تمكين فرق الموارد البشرية والإدارات التنفيذية من تحويل بيانات موظفيهم إلى رؤى وتوصيات عملية، عبر منصة متكاملة سهلة وعربية أولاً.'],
+  st:{h:'من التشغيل إلى الذكاء',p1:'فرق الموارد البشرية تقضي وقتها في إدخال البيانات ومتابعة الطلبات، بينما الإدارة تحتاج إجابات: ليش يغادر الموظفون؟ كم يكلّفنا ذلك؟ وش نسوي الحين؟',p2:'جمعنا العمليات اليومية والتحليلات في منصة واحدة، عشان تصير البيانات اللي يدخلها الفريق كل يوم هي نفسها اللي تجاوب أسئلة الإدارة.',q:'الموارد البشرية ما تحتاج بيانات أكثر. تحتاج فهماً أعمق، وقرارات أسرع.'},
+  valH:'قيمنا',vals:[['compass','الوضوح','نعرض الأرقام بلغة الأعمال، ونشرح وش وراها.'],['shield','الثقة','ما نعرض رقم ما نعرف مصدره، ولا نخترع إجابة.'],['users','الإنسان أولاً','التقنية وسيلة لقرارات أعدل وتجربة أفضل للموظف.'],['layers','التكامل','منصة واحدة مترابطة بدل أدوات متفرقة.']]},
+ ct:{eyb:'تواصل معنا',h:'خلّنا نتكلّم عن احتياج منشأتك',p:'عبّ النموذج وبيتواصل معك فريق HUMIQ.',f:{name:'الاسم',email:'البريد الإلكتروني',company:'اسم الشركة',phone:'رقم التواصل',type:'نوع الاستفسار',msg:'تفاصيل الرسالة',pick:'اختر نوع الاستفسار',cons:'أوافق على استخدام بياناتي للتواصل معي بخصوص هذا الطلب فقط.',send:'إرسال الطلب',sending:'جارٍ الإرسال…',req:'الحقول المعلّمة بـ * مطلوبة.'},
+  types:[['demo','طلب عرض توضيحي'],['pricing','الأسعار والباقات'],['partner','شراكة'],['support','دعم فني'],['assistant','سؤال من مساعد Ask HUMIQ'],['other','أخرى']],
+  e:{name:'اكتب اسمك',email:'اكتب بريداً إلكترونياً صحيحاً',company:'اكتب اسم الشركة',phone:'اكتب رقماً صحيحاً',type:'اختر نوع الاستفسار',msg:'اكتب تفاصيل رسالتك (10 أحرف على الأقل)',cons:'لازم توافق عشان نقدر نتواصل معك'},
+  okH:'وصلنا طلبك، شكراً لك!',okP:'استلم فريق HUMIQ طلبك، وبنتواصل معك على بريدك خلال يوم عمل.',ref:'رقم الطلب',again:'إرسال طلب آخر',
+  demoMode:'النموذج جاهز للربط بخدمة استقبال الطلبات، لكنه غير مربوط في هذي النسخة، فما راح يُرسل طلبك من هنا.',demoNo:'ما أُرسل طلبك لأن النموذج غير مربوط بخدمة استقبال بعد.',mailAlt:'أرسل الطلب عبر البريد',errSend:'تعذّر إرسال الطلب حالياً. حاول مرة ثانية بعد قليل.',
+  side:{h:'وش يصير بعد الإرسال؟',s:['نراجع طلبك ونحدّد الشخص المناسب في الفريق.','نتواصل معك لتحديد موعد يناسبك.','نعرض لك HUMIQ على سيناريو قريب من منشأتك.'],pv:['خصوصيتك','نستخدم بياناتك للرد على طلبك فقط، وما نحفظها في متصفحك.']}},
+ ft:{p:'منصة موارد بشرية متكاملة مع طبقة ذكاء تحوّل بيانات موظفيك إلى قرارات.',c1:'المنصة',c2:'الحلول',c3:'الشركة',rights:'جميع الحقوق محفوظة.',made:'Integrated HR + Intelligence'},
+ ask:{name:'Ask HUMIQ',fab:'اسأل HUMIQ',kb:'مساعد قاعدة المعرفة · إجابات من محتوى HUMIQ الموثّق',ai:'متصل بخدمة المساعد',close:'إغلاق المحادثة',ph:'اكتب سؤالك عن HUMIQ…',send:'إرسال',
+  hi:'هلا! أنا Ask HUMIQ 👋\nأجاوبك عن المنصة وحلولها وباقاتها ومفاهيم ذكاء الموارد البشرية، من قاعدة المعرفة الخاصة بـ HUMIQ.',
+  sug:['وش هو HUMIQ؟','وش الفرق بين الباقات؟','وش يعني HR Intelligence؟','كيف يحسب الأثر المالي؟'],
+  nf:'ما لقيت إجابة موثوقة لهذا السؤال في قاعدة معرفة HUMIQ، وما أبي أعطيك معلومة غير دقيقة.\nتقدر تتواصل مع الفريق أو تحوّل سؤالك لهم مباشرة.',
+  src:'المصدر',contact:'تواصل معنا',handoff:'حوّل سؤالي لفريق HUMIQ',handed:'جهّزت لك نموذج التواصل وفيه سؤالك. أضف بياناتك واضغط إرسال، والفريق بيرد عليك.',handedApi:'تم تحويل سؤالك لفريق HUMIQ.',err:'تعذّر الوصول لخدمة المساعد، فجاوبتك من قاعدة المعرفة المحلية.',
+  disc:'المساعد يجاوب من قاعدة معرفة HUMIQ فقط، وما يحتاج بياناتك الشخصية.',more:'اقرأ أكثر'}
+},
+en:{
+ dir:'ltr',skip:'Skip to content',switch:'العربية',switchL:'التبديل إلى العربية',
+ nav:[['home','Home'],['solutions','Solutions'],['how','How it works'],['pricing','Pricing'],['about','About'],['contact','Contact']],
+ demo:'Explore the platform',book:'Book a demo',menu:'Menu',
+ hero:{eyb:'Integrated HR + Intelligence',ar:'',lead:'HUMIQ brings everyday HR operations and an intelligence layer into one platform. It analyzes your workforce data, surfaces risks and opportunities, and delivers clear recommendations that support leadership decisions.',c1:'Explore the platform',c2:'Contact us',n:['Full Arabic & English','Built for the Saudi market','Insights with causes & confidence']},
+ hv:{t:'Executive dashboard',k:[['Headcount','245','+4.7%'],['Turnover','6.1%','-1.2'],['Saudization','38%','+2.4']],ch:'Headcount · last 12 months vs last year',f1:['Saudization gap in 2 professions','Impact: SAR 410K a year'],f2:['3 employees at high flight risk','Action: stay interviews within 2 weeks']},
+ stats:[['8','integrated solutions, one platform'],['6','HR intelligence modules'],['2','languages with full RTL & LTR'],['1','single source for every metric']],
+ val:{eyb:'Why HUMIQ',h:'More than an HR system',p:'Most systems record data. HUMIQ turns it into understanding, then into decisions.',items:[['grid','Integrated','Every HR operation in one place: files, hiring, contracts, leave, approvals and Saudization. No scattered spreadsheets.'],['spark','Intelligent','A unified analytics layer reads your data and spots trends and risks before they become problems.'],['target','Decision-ready','Every insight shows the problem, its causes, financial impact, recommendation and owner, so you move from information to action.']]},
+ feat:{eyb:'Key features',h:'Everything your HR team needs',p:'Daily operational features built on clean data that automatically feeds the intelligence layer.',items:[['file','Unified employee file','Personal, job and financial data with documents, automatic contract reading and IBAN validation.'],['plus','Hiring & onboarding','From job offer and candidate acceptance to file creation, welcome, and manager & IT notifications.'],['brief','Contracts & probation','Alerts before contracts and probation end, with documented renewal and confirmation decisions.'],['flag','Saudization','Track Saudization ratios per profession with early warnings before falling below requirements.'],['flow','Approval workflows','Customizable workflows for requests and leave, with delegation and step-by-step tracking.'],['spark','Ask HUMIQ assistant','Ask about your data in your language and get direct answers inside the platform.']]},
+ mods:{eyb:'HR Intelligence',h:'Six intelligence modules on top of your data',p:'The same metric definition across every module, with a known source and last update for every number.',more:'Explore solutions'},
+ ins:{eyb:'From data to decisions',h:'Strategic insights, not just numbers',p:'Instead of showing a number and leaving you to interpret it, HUMIQ explains what is happening and why, what it costs, and what to do next.',li:['The problem in plain, non-technical language','Related causes drawn from your data','Estimated financial impact with its assumptions','A specific recommendation with owner, timeframe and confidence'],
+   card:{sev:'High priority',t:'Saudization gap in 2 professions',pr:'Sales and Procurement are below the required Saudization ratio, with a gap of 4 Saudi employees.',ca:'Saudi share of hires in the last 12 months is below the overall ratio.',im:'Risk of dropping a band and visa restrictions.',iv:'SAR 410K a year',rc:'Hire 4 Saudis within 90 days, using available employment support programs.',ow:'HR',hz:'90 days',cf:'High',l:['Problem','Causes','Impact','Recommendation'],f:['Owner','Timeframe','Confidence']},demo:'Illustrative example with demo data'},
+ band:{h:'Ready to move HR from operations to intelligence?',p:'See HUMIQ on demo data, or talk to our team about your organization’s needs.'},
+ sol:{eyb:'Solutions',h:'Eight solutions. One platform.',p:'Connected operational and analytical solutions, each feeding the next with the same data.',cap:'Capabilities',q:'Questions it answers',items:[
+  ['hr','grid','HR Management','HR Management','The operational foundation: everything about an employee from day one to end of service in one trusted record.',['Complete employee file with department, section, profession and title','Hiring, onboarding and PDF job offers','Contracts, probation and end of service','Leave, permissions and requests','Import employees from Excel'],['Whose contract ends in the next 60 days?','What is an employee’s leave balance?']],
+  ['people','chart','People Analytics','People Analytics','Understand workforce composition and movement precisely, by department, profession and period.',['Headcount, distribution and composition','Monthly and annual turnover & retention','Absence and sick leave','Department and period comparisons'],['Where is turnover concentrated?','How has headcount changed vs last year?']],
+  ['workforce','users','Workforce Intelligence','Workforce Intelligence','Human capital planning: demand, Saudization, critical roles and growth scenarios.',['Workforce demand plan','Saudization by profession and its flexibility','Succession for critical roles','Simulate hiring impact on ratios and cost'],['How many people will we need next year?','What does hiring 10 do to our Saudization ratio?']],
+  ['health','heart','Organizational Health','Organizational Health','A composite index that measures organizational resilience and pinpoints departments that need attention.',['Health index from 0 to 100','Retention, stability, compliance and structure','Department comparison','Index trend over time'],['Which department is weakest, and why?','What factor has the biggest impact?']],
+  ['predictive','trend','Predictive Intelligence','Predictive Intelligence','An early read on what may happen, with confidence and data limits for every prediction.',['Flight risk by employee and department','Factors linked to turnover','Demand and compliance risk forecasts','Confidence level for every prediction'],['Who is likely to leave in the next 90 days?','Which intervention should we try first?']],
+  ['financial','money','Financial Impact','Financial Impact','Translate workforce data into financial figures leadership and finance understand.',['Monthly and annual workforce cost','Cost by department and yearly change','Turnover cost and flight-risk exposure','End-of-service liability'],['What does our workforce cost per year?','Where is cost growing faster than headcount?']],
+  ['executive','brief','Executive Insights','Executive Insights','A strategic summary for leadership: top risks, opportunities and decisions in business language.',['Executive dashboard and summary','Strategic insights: problem, cause, impact, recommendation','Smart alerts for risks and opportunities','Exportable reports'],['What are the top 3 decisions this month?','Prepare a board summary']],
+  ['workflow','flow','Workflow Automation','Workflow Automation','Automated approvals and notifications that save time and make sure no request gets lost.',['Customizable approval workflows','Delegation during absence','Notifications to manager, IT and employee','Status and duration tracking for every request'],['Where is this request stuck?','Who approves while the manager is away?']]]},
+ how:{eyb:'How HUMIQ works',h:'The data journey: from input to decision',p:'Five connected stages that turn everyday data into evidence-based decisions.',steps:[
+  ['db','Data input','Data comes from multiple sources: direct entry in employee files, Excel import, automatic contract reading, and daily requests.',['Employee files','Excel','Contracts','Requests & leave','Payroll & attendance integration (coming)']],
+  ['shield','Unify & validate','Definitions are unified and quality is checked. Every source has a clear status: connected, incomplete or not connected, with last update.',['Unified metric dictionary','Status per source','IBAN & required-field validation']],
+  ['chart','Analysis','Metrics, trends and comparisons are calculated by department and period, with year-over-year historical comparison.',['Key metrics','Trends','Department comparison','Year-over-year']],
+  ['eye','Insights & predictions','The intelligence layer detects risks and opportunities and estimates likelihoods, with causes, confidence and data limits.',['Flight risk','Saudization gaps','Contract alerts','Financial impact']],
+  ['target','Recommendations & decisions','Every insight has a specific recommendation with an owner and timeframe, and flows straight into workflows for execution and follow-up.',['Problem, cause & impact','Recommendation & owner','Execution via workflows','Impact follow-up']]],
+  pr:{h:'Principles we commit to',items:[['eye','Transparency','Every number has a known source, definition and last update.'],['alert','No guessing','If data is incomplete, the metric shows "not available" with the reason, instead of a misleading number.'],['bulb','Explainable','Predictions come with their factors and confidence. No black boxes.'],['lock','Privacy','Every user sees only what their permissions allow.']]}},
+ price:{eyb:'Pricing',h:'Clear plans with fixed prices',p:'Choose the plan that fits your organization, and upgrade whenever you need.',m:'Monthly',y:'Annual',save:'Save',per:'/ month',billedY:'Billed annually',billedM:'Billed monthly',custom:'Custom',customSub:'Pricing tailored to you',cta:'Get started',ctaE:'Contact sales',hot:'Most popular',cmpH:'Compare plans',cmpF:'Feature',
+  rows:[['Employee files & requests',[1,1,1,1]],['Approval workflows',[1,1,1,1]],['Hiring & onboarding',[0,1,1,1]],['Contracts & probation',[0,1,1,1]],['Saudization',[0,1,1,1]],['People Analytics',[0,1,1,1]],['Organizational Health',[0,1,1,1]],['Workforce Intelligence',[0,0,1,1]],['Predictive Intelligence',[0,0,1,1]],['Financial Impact',[0,0,1,1]],['Executive Insights',[0,0,1,1]],['Integrations with other systems',[0,0,0,1]]],
+  faqH:'Frequently asked questions',faq:[['Is there a long-term contract?','You can choose monthly or annual billing. Annual billing gives you a discount on the monthly price.'],['Can I change plans later?','Yes. You can upgrade whenever your headcount grows or you need more intelligence modules.'],['Can I try the platform before subscribing?','Yes. A demo with a fictional company’s data is available from the "Explore the platform" button, and you can book a demo with our team.'],['Do prices include VAT?','No. Displayed prices exclude VAT.']]},
+ about:{eyb:'About',h:'Building the intelligence-driven future of HR',p:'HUMIQ was born from a simple question: why does employee data exist, yet decisions still rely on guesswork?',v:['Vision','To be the reference platform for HR intelligence in the region, where every people decision is built on clear understanding and trusted data.'],m:['Mission','To empower HR teams and leadership to turn workforce data into practical insights and recommendations, through an integrated, easy, Arabic-first platform.'],
+  st:{h:'From operations to intelligence',p1:'HR teams spend their time entering data and chasing requests, while leadership needs answers: why are people leaving? What does it cost? What should we do now?',p2:'We brought daily operations and analytics into one platform, so the data your team enters every day is the same data that answers leadership’s questions.',q:'HR doesn’t need more data. It needs deeper understanding and faster decisions.'},
+  valH:'Our values',vals:[['compass','Clarity','We present numbers in business language and explain what’s behind them.'],['shield','Trust','We never show a number without a known source, and never make up an answer.'],['users','People first','Technology is a means to fairer decisions and a better employee experience.'],['layers','Integration','One connected platform instead of scattered tools.']]},
+ ct:{eyb:'Contact us',h:'Let’s talk about your organization’s needs',p:'Fill in the form and the HUMIQ team will get back to you.',f:{name:'Name',email:'Email',company:'Company name',phone:'Phone number',type:'Inquiry type',msg:'Message details',pick:'Choose an inquiry type',cons:'I agree to my data being used only to contact me about this request.',send:'Send request',sending:'Sending…',req:'Fields marked * are required.'},
+  types:[['demo','Book a demo'],['pricing','Pricing & plans'],['partner','Partnership'],['support','Technical support'],['assistant','Question from Ask HUMIQ'],['other','Other']],
+  e:{name:'Enter your name',email:'Enter a valid email',company:'Enter your company name',phone:'Enter a valid number',type:'Choose an inquiry type',msg:'Enter your message (at least 10 characters)',cons:'Please agree so we can contact you'},
+  okH:'We received your request. Thank you!',okP:'The HUMIQ team has your request and will reach out by email within one business day.',ref:'Reference',again:'Send another request',
+  demoMode:'This form is ready to connect to a request service, but it isn’t connected in this version, so your request won’t be sent from here.',demoNo:'Your request was not sent because the form isn’t connected to a service yet.',mailAlt:'Send by email instead',errSend:'We couldn’t send your request right now. Please try again shortly.',
+  side:{h:'What happens next?',s:['We review your request and assign the right person.','We contact you to schedule a convenient time.','We show you HUMIQ on a scenario close to your organization.'],pv:['Your privacy','We use your data only to respond to your request, and we don’t store it in your browser.']}},
+ ft:{p:'An integrated HR platform with an intelligence layer that turns workforce data into decisions.',c1:'Platform',c2:'Solutions',c3:'Company',rights:'All rights reserved.',made:'Integrated HR + Intelligence'},
+ ask:{name:'Ask HUMIQ',fab:'Ask HUMIQ',kb:'Knowledge-base assistant · answers from verified HUMIQ content',ai:'Connected to assistant service',close:'Close chat',ph:'Ask about HUMIQ…',send:'Send',
+  hi:'Hi! I’m Ask HUMIQ 👋\nI answer questions about the platform, its solutions and plans, and HR intelligence concepts, from HUMIQ’s knowledge base.',
+  sug:['What is HUMIQ?','How do the plans differ?','What is HR Intelligence?','How is financial impact calculated?'],
+  nf:'I couldn’t find a reliable answer to this in HUMIQ’s knowledge base, and I don’t want to give you inaccurate information.\nYou can contact the team or forward your question to them directly.',
+  src:'Source',contact:'Contact us',handoff:'Forward my question to HUMIQ',handed:'I’ve prepared the contact form with your question. Add your details and press send, and the team will reply.',handedApi:'Your question has been forwarded to the HUMIQ team.',err:'Couldn’t reach the assistant service, so I answered from the local knowledge base.',
+  disc:'The assistant answers only from HUMIQ’s knowledge base and doesn’t need your personal data.',more:'Read more'}
+}};
+const T=()=>C[LANG];
+
+/* ---------- قاعدة المعرفة لـ Ask HUMIQ (مصدر الإجابات الوحيد بدون خدمة خلفية) ---------- */
+const KB=[
+ {id:'what',page:'home',k:['humiq','هيوميك','وش هو','ما هو','what is humiq','about humiq','تعريف'],
+  a:{ar:'HUMIQ منصة موارد بشرية متكاملة مع طبقة ذكاء (Integrated HR + Intelligence). تجمع العمليات اليومية مثل ملفات الموظفين والتوظيف والعقود والإجازات والموافقات والتوطين، وفوقها وحدات تحليل تكشف المخاطر والفرص وتقدّم توصيات تدعم قرارات الإدارة.',en:'HUMIQ is an integrated HR platform with an intelligence layer (Integrated HR + Intelligence). It combines daily operations such as employee files, hiring, contracts, leave, approvals and Saudization, with analytics modules that surface risks and opportunities and deliver recommendations for leadership decisions.'}},
+ {id:'hri',page:'how',k:['hr intelligence','ذكاء الموارد','ذكاء','intelligence','يعني','مفهوم','concept','meaning','تحليلات'],
+  a:{ar:'ذكاء الموارد البشرية (HR Intelligence) يعني الانتقال من تسجيل البيانات إلى فهمها: نحسب المؤشرات بتعريف موحّد، ونحلّل الاتجاهات، ونرصد المخاطر والفرص، ثم نقدّم توصية محددة بمسؤول ومدى زمني. في HUMIQ تمر البيانات بخمس مراحل: الإدخال، التوحيد والتحقق، التحليل، الرؤى والتوقعات، ثم التوصيات ودعم القرار.',en:'HR Intelligence means moving from recording data to understanding it: calculating metrics with unified definitions, analyzing trends, detecting risks and opportunities, then delivering a specific recommendation with an owner and timeframe. In HUMIQ, data flows through five stages: input, unify & validate, analysis, insights & predictions, and recommendations & decisions.'}},
+ {id:'plans',page:'pricing',k:['باقه','باقات','الباقات','الفرق','سعر','اسعار','أسعار','تكلفه','pricing','price','plans','plan','cost','difference','starter','growth','intelligence plan','enterprise'],
+  a:()=>({ar:'عندنا 4 باقات:\n'+CFG.plans.map(p=>`• ${p.name.ar}: ${p.monthly?nf(p.monthly)+' ريال شهرياً':'تسعير مخصّص'}${p.limit?' (حتى '+p.limit+' موظف)':''} — ${p.who.ar}`).join('\n')+`\nالدفع السنوي يوفّر ${CFG.annualDiscount}%. الأسعار لا تشمل ضريبة القيمة المضافة.`,
+     en:'We have 4 plans:\n'+CFG.plans.map(p=>`• ${p.name.en}: ${p.monthly?'SAR '+nf(p.monthly)+'/month':'Custom pricing'}${p.limit?' (up to '+p.limit+' employees)':''} — ${p.who.en}`).join('\n')+`\nAnnual billing saves ${CFG.annualDiscount}%. Prices exclude VAT.`})},
+ {id:'trial',page:'pricing',k:['تجربه','تجريبي','جرب','أجرب','ديمو','demo','trial','try','free','مجاني','عرض توضيحي'],
+  a:{ar:'تقدر تفتح نسخة تجريبية ببيانات شركة افتراضية من زر "جرّب المنصة" أعلى الصفحة، وتقدر تطلب عرضاً توضيحياً مع الفريق من صفحة تواصل معنا.',en:'You can open a demo with a fictional company’s data from the "Explore the platform" button at the top, and you can book a guided demo with the team from the Contact page.'}},
+ {id:'sol',page:'solutions',k:['حلول','الحلول','solutions','وحدات','modules','مزايا','features','وش يقدم','وش تقدم','services','خدمات'],
+  a:{ar:'HUMIQ يقدّم 8 حلول مترابطة: HR Management، وPeople Analytics، وWorkforce Intelligence، وOrganizational Health، وPredictive Intelligence، وFinancial Impact، وExecutive Insights، وWorkflow Automation. كلها تشتغل على نفس البيانات وبنفس تعريفات المؤشرات.',en:'HUMIQ offers 8 connected solutions: HR Management, People Analytics, Workforce Intelligence, Organizational Health, Predictive Intelligence, Financial Impact, Executive Insights and Workflow Automation. All run on the same data with the same metric definitions.'}},
+ {id:'fin',page:'solutions',anchor:'financial',k:['مالي','الاثر المالي','الأثر المالي','financial','impact','تكلفه','نهايه الخدمه','نهاية الخدمة','رواتب','payroll','eos','gratuity'],
+  a:{ar:'وحدة الأثر المالي (Financial Impact) تحسب تكلفة الرواتب الشهرية والسنوية، والتكلفة حسب الإدارة وتغيّرها السنوي، وتكلفة الدوران، والتعرّض لمخاطر المغادرة، والتزام مكافأة نهاية الخدمة. الأرقام تقديرية وتُعرض افتراضاتها بوضوح (مثل نسب البدلات وتكلفة الاستبدال) لحين ربط مسير الرواتب الفعلي.',en:'Financial Impact calculates monthly and annual payroll cost, cost by department and its yearly change, turnover cost, flight-risk exposure and end-of-service liability. Figures are estimates with clearly shown assumptions (such as allowance ratios and replacement cost) until actual payroll is connected.'}},
+ {id:'people',page:'solutions',anchor:'people',k:['people analytics','تحليلات الموظفين','دوران','turnover','retention','احتفاظ','غياب','absence'],
+  a:{ar:'People Analytics يحلّل تركيبة القوى العاملة وحركتها: العدد والتوزيع، الدوران والاحتفاظ، الغياب، مع مقارنة الإدارات والفترات ومقارنة تاريخية بنفس الفترة من السنة الماضية.',en:'People Analytics analyzes workforce composition and movement: headcount and distribution, turnover and retention, absence, with department and period comparisons and year-over-year history.'}},
+ {id:'pred',page:'solutions',anchor:'predictive',k:['تنبؤ','تنبؤي','predictive','prediction','مغادره','مغادرة','flight risk','توقع'],
+  a:{ar:'Predictive Intelligence يقدّر مخاطر المغادرة لكل موظف وإدارة، ويبيّن العوامل المرتبطة بها (مثل مدة الخدمة، فترة التجربة، قرب انتهاء العقد، الراتب مقارنة بالوسيط، الغياب)، مع مستوى الثقة وحدود البيانات لكل توقّع.',en:'Predictive Intelligence estimates flight risk by employee and department and shows the related factors (such as tenure, probation, upcoming contract end, salary vs median, absence), with confidence and data limits for every prediction.'}},
+ {id:'health',page:'solutions',anchor:'health',k:['صحه المنظمه','صحة المنظمة','organizational health','health','مؤشر الصحه'],
+  a:{ar:'Organizational Health مؤشر مركّب من 0 إلى 100 يقيس متانة المنظمة من مؤشرات مثل الاحتفاظ والاستقرار الوظيفي والامتثال للتوطين واكتمال الهيكل، ويقارن الإدارات. المؤشر يُحسب من المؤشرات المتاحة فقط، وأي مؤشر بدون بيانات يظهر "غير متاح".',en:'Organizational Health is a composite index from 0 to 100 measuring resilience through indicators such as retention, job stability, Saudization compliance and structure completeness, compared across departments. It uses available indicators only; any indicator without data shows "not available".'}},
+ {id:'work',page:'solutions',anchor:'workforce',k:['workforce','ذكاء القوى','تخطيط','احتياج','succession','تعاقب','planning'],
+  a:{ar:'Workforce Intelligence يساعد في تخطيط رأس المال البشري: الاحتياج الوظيفي، والتوطين حسب المهنة ومرونته، والتعاقب على الوظائف الحرجة، ومحاكاة أثر التوظيف على نسبة التوطين والتكلفة.',en:'Workforce Intelligence supports human capital planning: workforce demand, Saudization by profession and its flexibility, succession for critical roles, and simulating hiring impact on Saudization ratio and cost.'}},
+ {id:'exec',page:'solutions',anchor:'executive',k:['executive','تنفيذي','التنفيذية','رؤى','insights','strategic','استراتيجي','مجلس','board'],
+  a:{ar:'Executive Insights يقدّم للإدارة العليا لوحة تنفيذية وخلاصة، ورؤى استراتيجية تعرض المشكلة والأسباب والأثر المالي والتوصية والمسؤول والمدى ومستوى الثقة، مع تنبيهات ذكية للمخاطر والفرص.',en:'Executive Insights gives leadership an executive dashboard and summary, plus strategic insights showing the problem, causes, financial impact, recommendation, owner, timeframe and confidence, with smart alerts for risks and opportunities.'}},
+ {id:'wf',page:'solutions',anchor:'workflow',k:['سير العمل','workflow','موافقات','موافقه','approval','تفويض','delegation','automation','أتمته','اتمته'],
+  a:{ar:'Workflow Automation يوفّر مسارات موافقات قابلة للتخصيص للطلبات والإجازات، مع التفويض أثناء الغياب، وإشعارات تلقائية للمدير والتقنية والموظف، وتتبّع حالة كل طلب.',en:'Workflow Automation provides customizable approval workflows for requests and leave, with delegation during absence, automatic notifications to manager, IT and employee, and status tracking for every request.'}},
+ {id:'hr',page:'solutions',anchor:'hr',k:['ملف الموظف','ملفات','employee file','توظيف','انضمام','onboarding','hiring','عرض وظيفي','offer','عقود','عقد','contract','تجربه','probation','اجازه','إجازة','leave','excel','اكسل','استيراد'],
+  a:{ar:'HR Management يغطي دورة حياة الموظف: ملف موظف شامل (الإدارة والقسم والمهنة والمسمى والآيبان والمستندات)، والتوظيف والانضمام مع عرض وظيفي بصيغة PDF، والعقود وفترة التجربة ونهاية الخدمة، والإجازات والطلبات، واستيراد الموظفين من Excel، وقراءة بيانات العقد تلقائياً.',en:'HR Management covers the employee lifecycle: a complete employee file (department, section, profession, title, IBAN, documents), hiring and onboarding with PDF job offers, contracts, probation and end of service, leave and requests, Excel import, and automatic contract reading.'}},
+ {id:'saud',page:'solutions',anchor:'workforce',k:['توطين','سعوده','سعودة','saudization','nitaqat','نطاقات'],
+  a:{ar:'HUMIQ يتابع نسبة التوطين لكل مهنة مقابل النسبة المطلوبة، وينبهك إذا كانت المهنة تحت النسبة أو على حافتها (مثلاً إذا مغادرة موظف سعودي واحد تنزلها)، ويحسب عدد السعوديين اللازم توظيفهم لسد الفجوة.',en:'HUMIQ tracks the Saudization ratio for each profession against the requirement, alerts you when a profession is below or on the edge (for example, when one Saudi leaving would drop it), and calculates how many Saudis are needed to close the gap.'}},
+ {id:'lang',page:'about',k:['عربي','انجليزي','إنجليزي','لغه','لغة','arabic','english','language','rtl'],
+  a:{ar:'نعم، HUMIQ يدعم العربية والإنجليزية بالكامل، مع اتجاه الكتابة من اليمين لليسار ومن اليسار لليمين.',en:'Yes. HUMIQ fully supports Arabic and English, with both right-to-left and left-to-right layouts.'}},
+ {id:'data',page:'how',k:['بيانات','مصدر','مصادر','data','source','sources','دقه','دقة','accuracy','غير متاح','موثوق'],
+  a:{ar:'كل مؤشر في HUMIQ له تعريف موحّد ومصدر معروف وآخر تحديث. كل مصدر بيانات يظهر بحالته: متصل، أو بيانات ناقصة، أو غير متصل. وإذا البيانات ناقصة يظهر المؤشر "غير متاح" مع السبب بدل رقم مضلّل.',en:'Every metric in HUMIQ has a unified definition, a known source and a last update. Each data source shows its status: connected, incomplete or not connected. If data is incomplete, the metric shows "not available" with the reason instead of a misleading number.'}},
+ {id:'integ',page:'pricing',k:['ربط','تكامل','integration','integrations','api','رواتب','حضور','attendance','payroll system'],
+  a:{ar:'HUMIQ مبني بطبقة محوّلات قابلة لإضافة مصادر جديدة. الربط مع أنظمة الرواتب والحضور متاح ضمن باقة Enterprise، وتفاصيل الأنظمة المدعومة يوضحها فريق HUMIQ حسب احتياجك.',en:'HUMIQ is built with an adapter layer that can add new sources. Integration with payroll and attendance systems is part of the Enterprise plan, and the HUMIQ team can detail supported systems for your needs.'}},
+ {id:'perm',page:'how',k:['صلاحيات','صلاحية','permissions','roles','privacy','خصوصيه','خصوصية','دور','ادوار'],
+  a:{ar:'HUMIQ يعتمد على الأدوار والصلاحيات: الموارد البشرية والمدير العام والمدير المباشر والموظف، وكل مستخدم يشوف اللي تسمح له صلاحياته فقط. الموظف مثلاً يشوف ملفه وطلباته فقط.',en:'HUMIQ is role-based: HR, general manager, line manager and employee, and each user sees only what their permissions allow. An employee, for example, sees only their own file and requests.'}},
+ {id:'contact',page:'contact',k:['تواصل','اتصال','رقم','ايميل','بريد','contact','email','phone','sales','مبيعات','فريق','team'],
+  a:{ar:'تقدر تتواصل مع فريق HUMIQ من صفحة تواصل معنا: عبّ الاسم والبريد واسم الشركة ونوع الاستفسار وتفاصيل رسالتك، والفريق بيرد عليك.',en:'You can reach the HUMIQ team from the Contact page: fill in your name, email, company, inquiry type and message, and the team will reply.'}}
+];
+const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+const STOP=new Set(['ما','هو','هي','في','من','عن','على','وش','ايش','كيف','هل','the','a','is','what','how','do','does','of','to','in','and','or','i','you','me','about','can']);
+const stem=t=>{let x=t.replace(/^(وال|بال|فال|كال|لل|ال)/,'');if(x.length>4)x=x.replace(/^[وب]/,'');if(x.length>=5)x=x.replace(/^[انيت](?=[^ا])/,'');if(x.length>4)x=x.replace(/(ات|ون|ين|ها|هم)$/,'');return x.length>=2?x:t};
+const kbFind=q=>{const n=' '+norm(q)+' ',toks0=n.trim().split(' ').filter(t=>t.length>1&&!STOP.has(t)),toks=[...new Set([...toks0,...toks0.map(stem)])];if(!toks.length)return null;let best=null,bs=0;
+  for(const e of KB){let s=0;for(const k of e.k){const kk=norm(k);if(!kk)continue;if(kk.includes(' ')){if(n.includes(' '+kk+' ')||n.includes(kk))s+=3}else if(toks.includes(kk)||toks.includes(stem(kk)))s+=2;else if(kk.length>=4&&toks.some(t=>t.length>=4&&(t.startsWith(kk)||kk.startsWith(t))))s+=1}
+    if(s>bs){bs=s;best=e}}
+  return bs>=2?best:null};
+
+/* ---------- الصفحات ---------- */
+let BILL='m',ROUTE='home';
+const R=(h)=>'#/'+(h==='home'?'':h);
+const sh=(x)=>`<div class="sh rv"><span class="eyb"><i></i>${x.eyb}</span><h2>${x.h}</h2>${x.p?`<p>${x.p}</p>`:''}</div>`;
+const arrow=`<span class="flip">${ic('arrow',18)}</span>`;
+function pHome(){const t=T(),h=t.hero,hv=t.hv,MODS=t.sol.items.filter(s=>['people','workforce','health','predictive','financial','executive'].includes(s[0]));
+ const pts=[30,31,31,34,36,36,35,38,39,40,41,45],prv=[24,24,25,25,26,26,27,28,28,29,30,31],X=i=>10+i*(300/11),Y=v=>110-(v-20)/28*96,path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ return`<section class="hero"><div class="wrap"><div class="rv">
+  <span class="eyb"><i></i>${h.eyb}</span>
+  <h1 class="en"><span>Beyond HR Management.</span><span class="grad">Into HR Intelligence.</span></h1>
+  ${h.ar?`<p class="ar-line">${h.ar}</p>`:''}
+  <p class="lead">${h.lead}</p>
+  <div class="ctas"><a class="btn p" href="${esc(CFG.demoUrl)}" target="_blank" rel="noopener">${h.c1} ${arrow}</a><a class="btn g" href="${R('contact')}">${h.c2}</a></div>
+  <div class="note">${h.n.map(x=>`<span>${ic('check',16)}${x}</span>`).join('')}</div></div>
+  <div class="hv rv" aria-hidden="true"><div class="hv-card"><div class="hv-top"><b>${hv.t}</b><span class="hv-dots"><i></i><i></i><i></i></span></div>
+   <div class="hv-k">${hv.k.map((k,i)=>`<div><small>${k[0]}</small><b>${k[1]}</b><em class="${i===1?'':''}">${k[2]}</em></div>`).join('')}</div>
+   <div class="hv-ch"><small>${hv.ch}</small><svg viewBox="0 0 320 120" style="direction:ltr"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38BDF8" stop-opacity=".45"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></linearGradient></defs>
+    ${[0,1,2,3].map(i=>`<line x1="10" x2="310" y1="${14+i*32}" y2="${14+i*32}" stroke="rgba(255,255,255,.08)"/>`).join('')}
+    <path d="${path(prv)}" fill="none" stroke="#7B8DB8" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="${path(pts)} L${X(11)} 112 L${X(0)} 112Z" fill="url(#hg)"/><path d="${path(pts)}" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="${X(11)}" cy="${Y(45)}" r="5" fill="#fff" stroke="#38BDF8" stroke-width="3"/></svg></div></div>
+   <div class="hv-float a"><span class="ic" style="background:#FDECEA;color:#B42318">${ic('flag',18)}</span><div><b>${hv.f1[0]}</b><small>${hv.f1[1]}</small></div></div>
+   <div class="hv-float b"><span class="ic" style="background:#EAF1FE;color:#2563EB">${ic('bulb',18)}</span><div><b>${hv.f2[0]}</b><small>${hv.f2[1]}</small></div></div></div></div></section>
+ <section class="stats"><div class="wrap">${t.stats.map(s=>`<div class="stat rv"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></section>
+ <section class="sec"><div class="wrap">${sh(t.val)}<div class="g3">${t.val.items.map((v,i)=>`<article class="card pillar rv"><span class="n">0${i+1}</span><span class="ico dk">${ic(v[0],24)}</span><h3>${v[1]}</h3><p>${v[2]}</p></article>`).join('')}</div></div></section>
+ <section class="sec alt"><div class="wrap">${sh(t.feat)}<div class="g3">${t.feat.items.map(f=>`<article class="card rv"><span class="ico">${ic(f[0],24)}</span><h3>${f[1]}</h3><p>${f[2]}</p></article>`).join('')}</div></div></section>
+ <section class="sec mods"><div class="wrap" style="position:relative">${sh(t.mods)}<div class="g3">${MODS.map(m=>`<a class="mod rv" href="${R('solutions')}?s=${m[0]}"><span class="ico">${ic(m[1],24)}</span><span class="en">${m[2]}</span><h3>${m[3]}</h3><p>${m[4]}</p></a>`).join('')}</div>
+  <div style="text-align:center;margin-top:36px"><a class="btn w" href="${R('solutions')}">${t.mods.more} ${arrow}</a></div></div></section>
+ <section class="sec"><div class="wrap ins"><div class="rv"><span class="eyb"><i></i>${t.ins.eyb}</span><h2 style="font-size:clamp(28px,3.2vw,40px);margin-top:14px">${t.ins.h}</h2><p style="font-size:17.5px;color:var(--mu);margin-top:14px">${t.ins.p}</p>
+  <ul>${t.ins.li.map(x=>`<li><span class="ck">${ic('check',16)}</span>${x}</li>`).join('')}</ul></div>
+  <div class="rv">${insCard(t.ins.card)}<p class="demo-l">${t.ins.demo}</p></div></div></section>
+ <section class="sec alt"><div class="wrap">${band()}</div></section>`}
+const insCard=c=>`<article class="icard"><span class="sev">${c.sev}</span><h4>${c.t}</h4><dl><div><dt>${c.l[0]}</dt><dd>${c.pr}</dd></div><div><dt>${c.l[1]}</dt><dd>${c.ca}</dd></div><div><dt>${c.l[2]}</dt><dd>${c.im}<br><span class="iv">${c.iv}</span></dd></div><div class="rc"><dt>${c.l[3]}</dt><dd>${c.rc}</dd></div></dl><footer><span>${c.f[0]}: <b>${c.ow}</b></span><span>${c.f[1]}: <b>${c.hz}</b></span><span>${c.f[2]}: <b>${c.cf}</b></span></footer></article>`;
+const band=()=>{const t=T();return`<div class="band rv"><div><h2>${t.band.h}</h2><p>${t.band.p}</p></div><div class="ctas"><a class="btn w" href="${esc(CFG.demoUrl)}" target="_blank" rel="noopener">${t.demo} ${arrow}</a><a class="btn o" href="${R('contact')}?type=demo">${t.book}</a></div></div>`};
+const phero=(x)=>`<section class="phero"><div class="wrap rv"><span class="eyb"><i></i>${x.eyb}</span><h1>${x.h}</h1><p>${x.p}</p></div></section>`;
+function pSolutions(){const t=T(),s=t.sol;
+ return`${phero(s)}<section class="sec" style="padding-top:20px"><div class="wrap"><nav class="chips" aria-label="${s.eyb}">${s.items.map(x=>`<a href="#sol-${x[0]}" data-jump="sol-${x[0]}">${x[2]}</a>`).join('')}</nav>
+ ${s.items.map(x=>`<article class="sol rv" id="sol-${x[0]}"><div><div class="hd2"><span class="ico dk">${ic(x[1],26)}</span><div><span class="en">${x[2]}</span><h2>${x[3]}</h2></div></div><p class="desc">${x[4]}</p>
+  <div class="qbox"><h4>${s.q}</h4><ul>${x[6].map(q=>`<li>${q}</li>`).join('')}</ul></div></div>
+  <div><h4>${s.cap}</h4><ul>${x[5].map(c=>`<li>${ic('check',16)}<span>${c}</span></li>`).join('')}</ul></div></article>`).join('')}</div></section>
+ <section class="sec alt" style="padding-top:40px"><div class="wrap">${band()}</div></section>`}
+function pHow(){const t=T(),h=t.how;
+ return`${phero(h)}<section class="sec" style="padding-top:28px"><div class="wrap"><div class="flow">${h.steps.map((s,i)=>`<div class="step rv"><span class="bul">${i+1}</span><article class="card"><div class="in"><div><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><span class="ico">${ic(s[0],22)}</span><h3>${s[1]}</h3></div><p>${s[2]}</p></div><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></article></div>`).join('')}</div></div></section>
+ <section class="sec alt princ"><div class="wrap"><div class="sh rv"><h2>${h.pr.h}</h2></div><div class="g4">${h.pr.items.map(p=>`<article class="card rv"><span class="ico">${ic(p[0],22)}</span><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('')}</div></div></section>
+ <section class="sec"><div class="wrap">${band()}</div></section>`}
+function pPricing(){const t=T(),p=t.price,cur=CFG.currency[LANG],d=CFG.annualDiscount||0;
+ const price=pl=>pl.monthly==null?null:Math.round(BILL==='y'?pl.monthly*(1-d/100):pl.monthly);
+ return`${phero(p)}<section class="sec" style="padding-top:24px"><div class="wrap"><div style="text-align:center"><div class="tog" role="group" aria-label="${p.m} / ${p.y}"><button type="button" data-bill="m" aria-pressed="${BILL==='m'}">${p.m}</button><button type="button" data-bill="y" aria-pressed="${BILL==='y'}">${p.y}${d?`<span class="save">${p.save} ${d}%</span>`:''}</button></div></div>
+ <div class="plans">${CFG.plans.map(pl=>{const v=price(pl);return`<article class="plan rv${pl.hot?' hot':''}">${pl.hot?`<span class="badge">${p.hot}</span>`:''}<h3 class="en">${esc(pl.name[LANG])}</h3><p class="who">${esc(pl.who[LANG])}</p>
+  <div class="pr">${v==null?`<span class="cus">${p.custom}</span>`:`<b class="num">${nf(v)}</b><span>${esc(cur)} ${p.per}</span>`}</div><p class="sub">${v==null?p.customSub:(BILL==='y'?p.billedY:p.billedM)}</p>
+  <a class="btn ${pl.hot?'p':'g'}" href="${R('contact')}?type=${v==null?'demo':'pricing'}&plan=${pl.id}">${v==null?p.ctaE:p.cta}</a>
+  <ul>${(pl.features[LANG]||[]).map(f=>`<li>${ic('check',16)}<span>${esc(f)}</span></li>`).join('')}</ul></article>`}).join('')}</div>
+ <p class="pnote">${esc(CFG.priceNote[LANG])}</p></div></section>
+ <section class="sec alt"><div class="wrap"><div class="sh rv"><h2>${p.cmpH}</h2></div><div class="tw rv"><table class="cmp"><thead><tr><th scope="col">${p.cmpF}</th>${CFG.plans.map(pl=>`<th scope="col" class="en">${esc(pl.name[LANG])}</th>`).join('')}</tr></thead><tbody>${p.rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="${v?'y':'x'}">${v?ic('check',18):ic('x',16)}<span class="skip" style="position:absolute;inset-inline-start:-9999px">${v?'✓':'—'}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>
+ <section class="sec"><div class="wrap"><div class="sh rv"><h2>${p.faqH}</h2></div><div class="faq">${p.faq.map(f=>`<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>`}
+function pAbout(){const t=T(),a=t.about;
+ return`${phero(a)}<section class="sec" style="padding-top:24px"><div class="wrap"><div class="vm"><article class="card dk rv"><span class="ico" style="background:rgba(255,255,255,.12);color:#fff">${ic('eye',24)}</span><h3>${a.v[0]}</h3><p>${a.v[1]}</p></article><article class="card rv"><span class="ico">${ic('target',24)}</span><h3>${a.m[0]}</h3><p>${a.m[1]}</p></article></div></div></section>
+ <section class="sec alt"><div class="wrap story"><div class="rv"><span class="eyb"><i></i>HUMIQ</span><h2 style="font-size:clamp(28px,3.2vw,40px);margin-top:14px">${a.st.h}</h2><p>${a.st.p1}</p><p>${a.st.p2}</p></div><blockquote class="quote rv" style="margin:0">${a.st.q}</blockquote></div></section>
+ <section class="sec"><div class="wrap"><div class="sh rv"><h2>${a.valH}</h2></div><div class="g4">${a.vals.map(v=>`<article class="card rv"><span class="ico">${ic(v[0],22)}</span><h3>${v[1]}</h3><p>${v[2]}</p></article>`).join('')}</div></div></section>
+ <section class="sec alt"><div class="wrap">${band()}</div></section>`}
+let PREFILL=null;
+function pContact(){const t=T(),c=t.ct,f=c.f,q=new URLSearchParams((location.hash.split('?')[1]||'')),pt=PREFILL&&PREFILL.type||q.get('type')||'',plan=q.get('plan'),pm=PREFILL&&PREFILL.msg||'';
+ const live=!!CFG.contactEndpoint;
+ const planName=plan&&CFG.plans.find(p=>p.id===plan);const msg0=pm||(planName?(LANG==='ar'?`أرغب بمعرفة المزيد عن باقة ${planName.name.ar}.`:`I’d like to learn more about the ${planName.name.en} plan.`):'');
+ return`${phero(c)}<section class="sec" style="padding-top:24px"><div class="wrap ct"><div class="form rv" id="formBox">
+  ${live?'':`<div class="notice info" role="note" style="margin-bottom:20px">${ic('alert',18)}<span>${c.demoMode}</span></div>`}
+  <form id="cform" novalidate><div class="fg">
+   ${fld('name',f.name,'text',true,'name')}${fld('email',f.email,'email',true,'email')}${fld('company',f.company,'text',true,'organization')}${fld('phone',f.phone,'tel',false,'tel')}
+   <div class="fld full" data-f="type"><label for="f_type">${f.type} <span class="rq">*</span></label><select id="f_type" name="type" required><option value="">${f.pick}</option>${c.types.map(x=>`<option value="${x[0]}"${x[0]===pt?' selected':''}>${x[1]}</option>`).join('')}</select><span class="err" id="e_type"></span></div>
+   <div class="fld full" data-f="msg"><label for="f_msg">${f.msg} <span class="rq">*</span></label><textarea id="f_msg" name="msg" required maxlength="2000">${esc(msg0)}</textarea><span class="err" id="e_msg"></span></div>
+   <div class="hp" aria-hidden="true"><label for="f_web">Website</label><input id="f_web" name="website" tabindex="-1" autocomplete="off"></div>
+   <label class="cons" data-f="cons"><input type="checkbox" id="f_cons" name="consent" required><span>${f.cons}</span></label><span class="err" id="e_cons" style="grid-column:1/-1;font-size:12.5px;color:#B42318"></span>
+  </div><div class="fsub"><button class="btn p" type="submit" id="fsend">${ic('send',18)} ${f.send}</button><small>${f.req}</small></div><div id="fmsg" role="status" aria-live="polite" style="margin-top:16px"></div></form></div>
+  <aside class="side"><article class="card rv"><h3 style="font-size:18px">${c.side.h}</h3><ol class="steps3">${c.side.s.map(s=>`<li>${s}</li>`).join('')}</ol></article>
+  <article class="card rv"><div style="display:flex;gap:12px;align-items:center"><span class="ico">${ic('lock',22)}</span><h3 style="font-size:18px">${c.side.pv[0]}</h3></div><p>${c.side.pv[1]}</p></article>
+  ${CFG.salesEmail?`<article class="card rv"><div style="display:flex;gap:12px;align-items:center"><span class="ico">${ic('mail',22)}</span><a class="en" href="mailto:${esc(CFG.salesEmail)}" style="font-weight:600">${esc(CFG.salesEmail)}</a></div></article>`:''}</aside></div></section>`}
+const fld=(k,l,type,req,ac)=>`<div class="fld" data-f="${k}"><label for="f_${k}">${l}${req?' <span class="rq">*</span>':''}</label><input id="f_${k}" name="${k}" type="${type}" ${req?'required':''} autocomplete="${ac}" maxlength="${k==='phone'?20:120}"${type==='tel'?' inputmode="tel"':''}><span class="err" id="e_${k}"></span></div>`;
+const PAGES={home:pHome,solutions:pSolutions,how:pHow,pricing:pPricing,about:pAbout,contact:pContact};
+
+/* ---------- الهيكل العام ---------- */
+function shell(){const t=T();
+ document.getElementById('hd').innerHTML=`<div class="wrap"><a class="logo" href="${R('home')}" aria-label="HUMIQ">${LOGO()}<span>HUMIQ<small>Integrated HR + Intelligence</small></span></a>
+  <nav class="nav" aria-label="${t.menu}">${t.nav.map(n=>`<a href="${R(n[0])}" data-r="${n[0]}">${n[1]}</a>`).join('')}</nav>
+  <div class="hd-act"><button class="lang" type="button" id="langBtn" aria-label="${t.switchL}" lang="${LANG==='ar'?'en':'ar'}">${t.switch}</button><a class="btn g sm" href="${esc(CFG.demoUrl)}" target="_blank" rel="noopener">${t.demo}</a><a class="btn p sm" href="${R('contact')}?type=demo">${t.book}</a>
+  <button class="burger" type="button" id="burger" aria-label="${t.menu}" aria-expanded="false" aria-controls="mnav">${ic('menu',22)}</button></div></div>`;
+ document.getElementById('mnav').innerHTML=t.nav.map(n=>`<a href="${R(n[0])}" data-r="${n[0]}">${n[1]}</a>`).join('')+`<a class="btn p" href="${R('contact')}?type=demo">${t.book}</a><a class="btn g" href="${esc(CFG.demoUrl)}" target="_blank" rel="noopener" style="margin-top:10px">${t.demo}</a>`;
+ const f=t.ft,S=t.sol.items;
+ document.getElementById('ft').innerHTML=`<div class="wrap"><div class="top"><div><a class="logo" href="${R('home')}">${LOGO('#fff')}<span>HUMIQ<small>Integrated HR + Intelligence</small></span></a><p>${f.p}</p></div>
+  <div><h4>${f.c1}</h4><ul>${t.nav.slice(1,4).map(n=>`<li><a href="${R(n[0])}">${n[1]}</a></li>`).join('')}<li><a href="${esc(CFG.demoUrl)}" target="_blank" rel="noopener">${t.demo}</a></li></ul></div>
+  <div><h4>${f.c2}</h4><ul>${S.slice(0,5).map(s=>`<li><a href="${R('solutions')}?s=${s[0]}">${s[2]}</a></li>`).join('')}</ul></div>
+  <div><h4>${f.c3}</h4><ul>${t.nav.slice(4).map(n=>`<li><a href="${R(n[0])}">${n[1]}</a></li>`).join('')}<li><a href="#" data-askopen="1">Ask HUMIQ</a></li></ul></div></div>
+  <div class="bot"><span>© ${new Date().getFullYear()} HUMIQ. ${f.rights}</span><span class="en">${f.made}</span></div></div>`;
+ document.getElementById('skip').textContent=t.skip;
+ const fab=document.getElementById('askFab');fab.innerHTML=`<span class="bot">${BOT(30)}</span><span class="pulse"></span><span class="t">${t.ask.fab}</span>`;fab.setAttribute('aria-label',t.ask.fab);
+ if(!document.getElementById('ask').hidden)askRender(true)}
+function route(){const raw=location.hash.replace(/^#\/?/,'');const [p,qs]=raw.split('?');ROUTE=PAGES[p]?p:(p===''?'home':'home');
+ const app=document.getElementById('app');app.innerHTML=`<div class="page-in">${PAGES[ROUTE]()}</div>`;
+ document.querySelectorAll('[data-r]').forEach(a=>a.dataset.r===ROUTE?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const t=T(),nm=(t.nav.find(n=>n[0]===ROUTE)||t.nav[0])[1];document.title=(ROUTE==='home'?'HUMIQ – Integrated HR + Intelligence':nm+' · HUMIQ');
+ closeMenu();reveal();
+ const s=new URLSearchParams(qs||'').get('s');if(ROUTE==='solutions'&&s){setTimeout(()=>{const el=document.getElementById('sol-'+s);if(el)el.scrollIntoView({behavior:'smooth'})},60)}else scrollTo(0,0);
+ if(ROUTE==='contact')bindForm();PREFILL=null}
+function setLang(l){LANG=l;try{localStorage.setItem('humiq-site-lang',l)}catch(_){}document.documentElement.lang=l;document.documentElement.dir=C[l].dir;shell();route()}
+let io=null;function reveal(){const els=document.querySelectorAll('.rv:not(.in)');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+ if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});els.forEach((e,i)=>{e.style.transitionDelay=Math.min(i%4,3)*60+'ms';io.observe(e)})}
+function closeMenu(){const m=document.getElementById('mnav'),b=document.getElementById('burger');m.hidden=true;if(b)b.setAttribute('aria-expanded','false')}
+
+/* ---------- نموذج التواصل ---------- */
+function bindForm(){const f=document.getElementById('cform');if(!f)return;f.addEventListener('submit',submitForm);f.addEventListener('input',e=>{const w=e.target.closest('[data-f]');if(w){w.classList.remove('bad');const er=document.getElementById('e_'+w.dataset.f);if(er)er.textContent=''}})}
+function validate(d){const e={},em=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,ph=/^\+?[0-9\s\-()]{7,20}$/;
+ if(d.name.trim().length<2)e.name=1;if(!em.test(d.email.trim()))e.email=1;if(d.company.trim().length<2)e.company=1;if(d.phone.trim()&&!ph.test(d.phone.trim()))e.phone=1;if(!d.type)e.type=1;if(d.msg.trim().length<10)e.msg=1;if(!d.consent)e.cons=1;return e}
+async function submitForm(ev){ev.preventDefault();const t=T(),c=t.ct,f=ev.target,g=n=>f.elements[n],box=document.getElementById('fmsg');
+ const d={name:g('name').value,email:g('email').value,company:g('company').value,phone:g('phone').value,type:g('type').value,msg:g('msg').value,consent:g('consent').checked};
+ if(g('website').value)return; // حقل فخ للرسائل الآلية
+ const e=validate(d);document.querySelectorAll('#cform [data-f]').forEach(w=>{const k=w.dataset.f,er=document.getElementById('e_'+k);if(e[k]){w.classList.add('bad');if(er)er.textContent=c.e[k]}else{w.classList.remove('bad');if(er)er.textContent=''}});
+ const first=Object.keys(e)[0];if(first){const el=document.getElementById(first==='cons'?'f_cons':'f_'+first);if(el)el.focus();return}
+ const payload={name:d.name.trim(),email:d.email.trim(),company:d.company.trim(),phone:d.phone.trim(),inquiryType:d.type,message:d.msg.trim(),consent:true,lang:LANG,page:'contact',submittedAt:new Date().toISOString()};
+ if(!CFG.contactEndpoint){const mail=CFG.salesEmail?`mailto:${encodeURIComponent(CFG.salesEmail)}?subject=${encodeURIComponent('HUMIQ – '+(c.types.find(x=>x[0]===d.type)||['',''])[1]+' – '+payload.company)}&body=${encodeURIComponent(`${payload.name}\n${payload.email}\n${payload.phone}\n${payload.company}\n\n${payload.message}`)}`:'';
+  box.innerHTML=`<div class="notice bad">${ic('alert',18)}<span>${c.demoNo}${mail?` <a href="${mail}" style="font-weight:700">${c.mailAlt}</a>`:''}</span></div>`;return}
+ const btn=document.getElementById('fsend');btn.disabled=true;btn.innerHTML=c.f.sending;
+ try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch(CFG.contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});clearTimeout(to);
+  let j={};try{j=await r.json()}catch(_){}
+  if(!r.ok||j.ok===false)throw new Error('bad');
+  const ref=j.reference||j.id||'';f.reset();
+  document.getElementById('formBox').innerHTML=`<div class="done" role="status"><span class="big">${ic('check',40)}</span><h3>${c.okH}</h3><p style="color:var(--mu)">${c.okP}</p>${ref?`<span class="ref">${c.ref}: ${esc(ref)}</span>`:''}<button class="btn g" type="button" data-again="1">${c.again}</button></div>`;
+  document.getElementById('formBox').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(_){box.innerHTML=`<div class="notice bad">${ic('alert',18)}<span>${c.errSend}</span></div>`;btn.disabled=false;btn.innerHTML=`${ic('send',18)} ${c.f.send}`}}
+
+/* ---------- Ask HUMIQ ---------- */
+let CHAT=[],busy=false;
+function askRender(keep){const t=T().ask,el=document.getElementById('ask'),live=!!CFG.assistantEndpoint;
+ el.innerHTML=`<header class="ask-h"><span class="bot">${BOT(34)}</span><div><b id="askTitle">${t.name}</b><small><i class="${live?'on':''}"></i>${live?t.ai:t.kb}</small></div><button class="ask-x" type="button" id="askX" aria-label="${t.close}">${ic('x',18)}</button></header>
+ <div class="ask-b" id="askB" aria-live="polite"></div><div class="ask-s" id="askS">${t.sug.map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+ <form class="ask-f" id="askF"><label for="askI" class="skip" style="position:absolute;inset-inline-start:-9999px">${t.ph}</label><input id="askI" autocomplete="off" maxlength="300" placeholder="${t.ph}"><button type="submit" aria-label="${t.send}"><span class="flip">${ic('send',18)}</span></button></form><p class="ask-d">${t.disc}</p>`;
+ if(!keep||!CHAT.length)CHAT=[{r:'b',t:t.hi}];drawChat()}
+function drawChat(){const t=T().ask,b=document.getElementById('askB');if(!b)return;
+ b.innerHTML=CHAT.map((m,i)=>m.r==='u'?`<div class="msg u">${esc(m.t)}</div>`:m.r==='typing'?`<div class="msg b"><span class="typing" aria-label="…"><i></i><i></i><i></i></span></div>`:
+  `<div class="msg b${m.nf?' nf':''}">${esc(m.t)}${m.src?`<span class="src">${t.src}: <a href="${m.src.url}" data-askgo="1">${esc(m.src.title)}</a></span>`:''}${m.note?`<span class="src">${esc(m.note)}</span>`:''}${m.nf?`<div class="acts"><a class="btn g" href="${R('contact')}" data-askgo="1">${t.contact}</a><button class="btn p" type="button" data-handoff="${i}">${t.handoff}</button></div>`:''}</div>`).join('');
+ b.scrollTop=b.scrollHeight;const s=document.getElementById('askS');if(s)s.hidden=CHAT.filter(m=>m.r==='u').length>0}
+function srcOf(e){const t=T(),nm=(t.nav.find(n=>n[0]===e.page)||t.nav[0])[1];const sol=e.anchor&&t.sol.items.find(s=>s[0]===e.anchor);return{title:sol?nm+' · '+sol[2]:nm,url:R(e.page)+(e.anchor?'?s='+e.anchor:'')}}
+async function ask(q){q=q.trim();if(!q||busy)return;busy=true;const t=T().ask;CHAT.push({r:'u',t:q});CHAT.push({r:'typing'});drawChat();
+ let ans=null;
+ if(CFG.assistantEndpoint){try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+   const r=await fetch(CFG.assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,lang:LANG,history:CHAT.filter(m=>m.r==='u'||(m.r==='b'&&!m.nf)).slice(-8).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}))}),signal:ctl.signal});clearTimeout(to);
+   const j=await r.json();if(!r.ok)throw 0;
+   ans=j.confident===false||!j.answer?{nf:true,t:t.nf,q}:{t:String(j.answer),src:j.sources&&j.sources[0]?{title:j.sources[0].title,url:j.sources[0].url}:null}}catch(_){ans=null;var failed=true}}
+ if(!ans){await new Promise(r=>setTimeout(r,450));const e=kbFind(q);
+  if(e){const a=typeof e.a==='function'?e.a():e.a;ans={t:a[LANG],src:srcOf(e),note:failed?t.err:null}}else ans={nf:true,t:t.nf,q}}
+ CHAT=CHAT.filter(m=>m.r!=='typing');CHAT.push({r:'b',...ans});busy=false;drawChat()}
+async function handoff(i){const t=T().ask,m=CHAT[i];if(!m)return;const q=m.q||'';
+ if(CFG.handoffEndpoint){try{const r=await fetch(CFG.handoffEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,lang:LANG,transcript:CHAT.filter(x=>x.r!=='typing').map(x=>({role:x.r==='u'?'user':'assistant',content:x.t}))})});if(r.ok){CHAT.push({r:'b',t:t.handedApi});drawChat();return}}catch(_){}}
+ PREFILL={type:'assistant',msg:q};CHAT.push({r:'b',t:t.handed});drawChat();
+ if(ROUTE==='contact')route();else location.hash='#/contact?type=assistant';
+ if(window.innerWidth<640)closeAsk()}
+function openAsk(){const el=document.getElementById('ask');if(el.hidden){el.hidden=false;askRender(true)}document.getElementById('askFab').hidden=true;setTimeout(()=>{const i=document.getElementById('askI');if(i)i.focus()},50)}
+function closeAsk(){document.getElementById('ask').hidden=true;const f=document.getElementById('askFab');f.hidden=false;f.focus()}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#langBtn')){setLang(LANG==='ar'?'en':'ar');return}
+ if(t.closest('#burger')){const m=document.getElementById('mnav'),b=document.getElementById('burger');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));return}
+ const bl=t.closest('[data-bill]');if(bl){BILL=bl.dataset.bill;route();return}
+ const j=t.closest('[data-jump]');if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth'});return}
+ if(t.closest('[data-again]')){route();return}
+ if(t.closest('#askFab')||t.closest('[data-askopen]')){e.preventDefault();openAsk();return}
+ if(t.closest('#askX')){closeAsk();return}
+ const sg=t.closest('[data-sug]');if(sg){ask(sg.dataset.sug);return}
+ const ho=t.closest('[data-handoff]');if(ho){handoff(Number(ho.dataset.handoff));return}
+ if(t.closest('[data-askgo]')&&window.innerWidth<640)closeAsk()});
+document.addEventListener('submit',e=>{if(e.target.id==='askF'){e.preventDefault();const i=document.getElementById('askI');const v=i.value;i.value='';ask(v)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.getElementById('ask').hidden)closeAsk();closeMenu()}});
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('sc',scrollY>8),{passive:true});
+
+/* ---------- التشغيل: نقرأ config.json إن وُجد (الأسعار والروابط قابلة للتعديل بدون لمس الكود) ---------- */
+(async()=>{try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok){const j=await r.json();CFG={...CFG,...j,currency:{...CFG.currency,...(j.currency||{})},priceNote:{...CFG.priceNote,...(j.priceNote||{})},plans:Array.isArray(j.plans)&&j.plans.length?j.plans:CFG.plans}}}catch(_){}
+ document.documentElement.lang=LANG;document.documentElement.dir=C[LANG].dir;shell();route()})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "contactEndpoint": "",
+  "assistantEndpoint": "",
+  "handoffEndpoint": "",
+  "salesEmail": "",
+  "demoUrl": "https://malghamdi-oss.github.io/HUMIQ/?as=hr",
+  "annualDiscount": 15,
+  "currency": { "ar": "ريال", "en": "SAR" },
+  "priceNote": {
+    "ar": "الأسعار شهرية بالريال السعودي ولا تشمل ضريبة القيمة المضافة. الأسعار والمزايا قابلة للتعديل من إعدادات النظام.",
+    "en": "Monthly prices in SAR, excluding VAT. Prices and features are configurable from system settings."
+  },
+  "plans": [
+    {
+      "id": "starter", "monthly": 1490, "limit": 50, "hot": false,
+      "name": { "ar": "Starter", "en": "Starter" },
+      "who": { "ar": "للمنشآت الصغيرة اللي تبدأ تنظّم مواردها البشرية", "en": "For small teams starting to organize HR" },
+      "features": {
+        "ar": ["حتى 50 موظف", "ملفات الموظفين والمستندات", "الإجازات والطلبات", "مسارات موافقات أساسية", "لوحة مؤشرات رئيسية", "دعم عبر البريد"],
+        "en": ["Up to 50 employees", "Employee files & documents", "Leave & requests", "Basic approval workflows", "Core KPI dashboard", "Email support"]
+      }
+    },
+    {
+      "id": "growth", "monthly": 3900, "limit": 200, "hot": true,
+      "name": { "ar": "Growth", "en": "Growth" },
+      "who": { "ar": "للشركات النامية اللي تبي تشغيل متكامل وتحليلات", "en": "For growing companies needing full operations & analytics" },
+      "features": {
+        "ar": ["حتى 200 موظف", "كل مزايا Starter", "التوظيف والانضمام", "العقود وفترة التجربة", "التوطين ومتابعة النسب", "People Analytics وOrganizational Health", "مسارات موافقات مخصّصة"],
+        "en": ["Up to 200 employees", "Everything in Starter", "Hiring & onboarding", "Contracts & probation", "Saudization tracking", "People Analytics & Organizational Health", "Custom approval workflows"]
+      }
+    },
+    {
+      "id": "intelligence", "monthly": 7900, "limit": 500, "hot": false,
+      "name": { "ar": "Intelligence", "en": "Intelligence" },
+      "who": { "ar": "للإدارات التنفيذية اللي تبني قراراتها على البيانات", "en": "For leadership teams making data-driven decisions" },
+      "features": {
+        "ar": ["حتى 500 موظف", "كل مزايا Growth", "Workforce وPredictive Intelligence", "Financial Impact", "Executive Insights والرؤى الاستراتيجية", "تقارير قابلة للتصدير", "مدير نجاح مخصّص"],
+        "en": ["Up to 500 employees", "Everything in Growth", "Workforce & Predictive Intelligence", "Financial Impact", "Executive & Strategic Insights", "Exportable reports", "Dedicated success manager"]
+      }
+    },
+    {
+      "id": "enterprise", "monthly": null, "limit": null, "hot": false,
+      "name": { "ar": "Enterprise", "en": "Enterprise" },
+      "who": { "ar": "للمجموعات والمنشآت الكبيرة بمتطلبات خاصة", "en": "For large organizations with custom needs" },
+      "features": {
+        "ar": ["عدد موظفين غير محدود", "كل مزايا Intelligence", "ربط مع أنظمة الرواتب والحضور", "صلاحيات وهيكل متعدد الكيانات", "اتفاقية مستوى خدمة", "تهيئة وتدريب مخصّص"],
+        "en": ["Unlimited employees", "Everything in Intelligence", "Payroll & attendance integrations", "Multi-entity structure & permissions", "Service level agreement", "Tailored onboarding & training"]
+      }
+    }
+  ]
+}
