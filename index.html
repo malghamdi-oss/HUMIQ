@@ -4200,7 +4200,7 @@ const listPage=()=>{const O=Object.values(WF.OB).sort((a,b)=>a.at<b.at?1:-1),lin
 const probPage=()=>{const PL=WF.prList(),due=WF.prDue().filter(x=>WF.prCan(x.e));return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">فترة التجربة${due.length?' · '+due.length+' تحتاج قرار':''}</h2><label class="pbdef" for="prAl">تنبيه المدير قبل <select id="prAl" class="fin" style="width:auto;height:40px">${[14,21,30].map(d=>`<option value="${d}"${d===WF.PROB.alert?' selected':''}>${d} يوم</option>`).join('')}</select></label></div>${PL.length?PL.map(WF.prRow).join(''):'<p class="muted">ما فيه موظفين في فترة التجربة.</p>'}</div>`};
 const onbPrev=WF.PG.onb;
 WF.PG.onb=()=>{if(me.role!=='hr_admin'||WF.obMine())return onbPrev();const PL=WF.prList().length;
-  return`<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <span>التوظيف والانضمام</span></nav><div class="head"><div><h1>التوظيف والانضمام</h1><p class="sub">العرض الوظيفي ← قبول المرشح ← فتح الملف ← الترحيب ← إشعار المدير والتقنية ← المتابعة</p></div></div>${WF.asBar()}<div class="of-tabs" role="tablist">${[['list','حالات التوظيف'],['prob','فترة التجربة',PL]].map(t=>`<button type="button" role="tab" class="of-tab${HT===t[0]?' on':''}" data-h="tab" data-t="${t[0]}" aria-selected="${HT===t[0]}">${t[1]}${t[2]!=null?` <span>${t[2]}</span>`:''}</button>`).join('')}</div>${HT==='prob'?probPage():listPage()}`};
+  return`<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <span>التوظيف والانضمام</span></nav><div class="head"><div><h1>التوظيف والانضمام</h1><p class="sub">العرض الوظيفي ← قبول المرشح ← فتح الملف ← الترحيب ← إشعار المدير والتقنية ← المتابعة</p></div></div>${WF.asBar()}${listPage()}`};
 const prevV=()=>{document.body.insertAdjacentHTML('beforeend',`<div id="ofv" class="ofv" role="dialog" aria-modal="true" aria-label="معاينة الخطاب"><div class="ofv-bar"><b style="align-self:center">معاينة: هذا شكل الخطاب قبل الإصدار</b><button type="button" class="btn" data-of="close">إغلاق ✕</button></div><div class="ofv-sc">${WF.ofLetter(F.draft())}</div></div>`)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h;
   if(k==='tab'){HT=b.dataset.t;render();return}
@@ -4213,6 +4213,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b
   if(k==='reopen'){ob.st='offer';delete ob.decAt;render();return}
   if(k==='file'){WF.neStart(prefill(ob),ob.id);return}
   if(k==='openfile'){try{openE(ob.emp)}catch(_){location.hash='#affairs-files'}}});
+
+/* Contract & Probation: صفحة مستقلة للعقود وفترة التجربة ونهاية الخدمة */
+let CPT='contracts';
+WF.PG.cp=()=>{if(me.role!=='hr_admin'&&me.role!=='manager'&&me.role!=='gm')return'<div class="card"><b>هذي الصفحة للموارد البشرية والمدراء.</b></div>';
+  const PLn=WF.prList().length,T=[['contracts','تجديد أو إنهاء العقد'],['prob','فترة التجربة',PLn],['eos','نهاية الخدمة']];let body='';
+  try{body=CPT==='prob'?probPage():CPT==='eos'?P.eos():P.contracts()}catch(e){console.error(e);body='<div class="card"><p class="muted">ما قدرنا نعرض هذا القسم.</p></div>'}
+  body=body.replace(/<nav class="crumb"[\s\S]*?<\/nav>/,'');
+  return`<nav class="crumb" aria-label="المسار"><a href="#home">الرئيسية</a> ‹ <span>Contract &amp; Probation</span></nav><div class="head"><div><h1>Contract &amp; Probation</h1><p class="sub">طلبات تجديد العقود أو إنهائها، وفترة التجربة، ونهاية الخدمة في مكان واحد</p></div></div><div class="of-tabs" role="tablist">${T.map(t=>`<button type="button" role="tab" class="of-tab${CPT===t[0]?' on':''}" data-cpt="${t[0]}" aria-selected="${CPT===t[0]}">${t[1]}${t[2]!=null?` <span>${t[2]}</span>`:''}</button>`).join('')}</div><div class="cp-body">${body}</div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpt]');if(!b)return;CPT=b.dataset.cpt;render()});
+{const tb=document.getElementById('tabs');if(tb){
+  tb.querySelectorAll('a[data-k="onb-af"],a[data-k="obx-af"]').forEach(a=>a.remove());
+  tb.querySelectorAll('a.sn[href="#onb"]').forEach(a=>a.remove());
+  const ic=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const wf=[...tb.querySelectorAll('.sh2')].find(x=>x.textContent.trim()==='سير العمل والموافقات');
+  const html=`<div class="sh2">دورة حياة الموظف</div><a class="sn" href="#onb" data-k="onb">${ic('<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M19 8v6M16 11h6"/>')}التوظيف والانضمام</a><a class="sn" href="#cp" data-k="cp">${ic('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 15l2 2 4-4"/>')}<span dir="ltr">Contract &amp; Probation</span></a>`;
+  if(wf)wf.insertAdjacentHTML('beforebegin',html);else tb.insertAdjacentHTML('beforeend',html);
+  const GI={affairs:'<path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/>',learning:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',performance:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',od:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/>',relations:'<path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/>',talent:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',rewards:'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>',tawteen:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
+  tb.querySelectorAll('.dep2').forEach(d=>{const dot=d.querySelector('.dot2');if(dot)dot.outerHTML=ic(GI[d.dataset.g2]||'<circle cx="12" cy="12" r="4"/>');const all=d.querySelector('.sl[style]');if(all)all.removeAttribute('style')})}}
 document.head.insertAdjacentHTML('beforeend',`<style id="hire-style">
 .hb7{grid-template-columns:repeat(7,minmax(0,1fr))!important}.hb7 small{font-size:11px!important}.hb7 b{font-size:13px!important}
 @media(max-width:900px){.hb7 small{display:none}.hb7 b{font-size:11px!important}.hb7 i{width:30px!important;height:30px!important;font-size:13px!important}.hb7 li:not(:last-child)::after{top:14px!important;inset-inline-start:calc(50% + 19px)!important;width:calc(100% - 38px)!important}}
@@ -4224,6 +4242,8 @@ html body:not(#z) .ox-emp>.hst{margin-inline-start:auto;width:auto;height:auto;b
 .ocf-add{display:grid;grid-template-columns:1.6fr 1.1fr 1.4fr auto;gap:8px}
 html body:not(#z) .ocf-box h3{color:#0B1D55!important;font-size:15px;margin:18px 0 10px}@media(max-width:640px){.ocf-add{grid-template-columns:1fr}}
 .ocf-box{max-height:84vh;overflow:auto;background:#fff;max-width:640px;margin:8vh auto;border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(15,30,61,.3)}.ocf-h{display:flex;justify-content:space-between;align-items:center;gap:10px}html body:not(#z) .ocf-h h2{margin:0;font-size:19px;color:#0B1D55!important}.ocf-box p.muted{margin:8px 0 14px}
+html body:not(#z) .top .dep2 summary svg{color:#A9C2F0!important;flex:none}
+.cp-body>.head:first-child{display:none}
 .hsec+.hsec{margin-top:26px;padding-top:22px;border-top:1px dashed #DCE6F5}
 .hk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .hkc{background:#fff;border:1px solid #E3EAF6;border-radius:16px;padding:16px;border-top:4px solid #2563EB;box-shadow:0 4px 14px rgba(30,58,138,.05)}.hkc b{display:block;font:700 28px Inter,sans-serif;color:#0B1D55}.hkc small{color:#5B6B85;font-size:13px}
