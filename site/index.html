@@ -70,6 +70,7 @@ main{display:block;min-height:60vh}
 .hero h1{font-family:var(--fe);font-size:clamp(36px,4.6vw,60px);font-weight:800;line-height:1.08;margin:18px 0 14px;direction:ltr;text-align:start;letter-spacing:-.03em}
 html[dir=rtl] .hero h1{text-align:right}
 .hero h1 span{display:block}
+.hero h1 .h1ar{font-family:var(--fa,inherit);letter-spacing:0;line-height:1.35;margin-bottom:4px}
 .hero .ar-line{font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--navy);margin-bottom:14px}
 .hero .lead{font-size:18px;color:var(--mu);max-width:560px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -575,7 +576,7 @@ function pHome(){const t=T(),h=t.hero,hv=t.hv,MODS=t.sol.items.filter(s=>['peopl
  const pts=[30,31,31,34,36,36,35,38,39,40,41,45],prv=[24,24,25,25,26,26,27,28,28,29,30,31],X=i=>10+i*(300/11),Y=v=>110-(v-20)/28*96,path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
  return`<section class="hero"><div class="wrap"><div class="rv">
   <span class="eyb"><i></i>${h.eyb}</span>
-  <h1 class="en"><span>Beyond HR Management.</span><span class="grad">Into HR Intelligence.</span></h1>
+  <h1 class="en"><span${LANG==='ar'?' class="h1ar" dir="rtl" lang="ar"':''}>${LANG==='ar'?'أبعد من إدارة الموارد البشرية.':'Beyond HR Management.'}</span><span class="grad">Into HR Intelligence.</span></h1>
   ${h.ar?`<p class="ar-line">${h.ar}</p>`:''}
   <p class="lead">${h.lead}</p>
   <div class="ctas"><a class="btn p" href="${esc(CFG.demoUrl)}" target="_blank" rel="noopener">${h.c1} ${arrow}</a><a class="btn g" href="${R('contact')}">${h.c2}</a></div>
